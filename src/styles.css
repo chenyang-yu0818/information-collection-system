@@ -2372,8 +2372,35 @@ legend {
     flex-direction: column;
   }
 
+  .sidebar {
+    padding: 14px;
+    gap: 8px;
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  .brand {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    padding-bottom: 4px;
+  }
+
   .nav {
-    grid-template-columns: 1fr;
+    display: flex;
+    width: 100%;
+    overflow-x: auto;
+    padding-bottom: 4px;
+  }
+
+  .nav a {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+
+  .caq-wizard-heading {
+    flex-direction: column;
+    gap: 8px;
   }
 
   .summary-strip,
