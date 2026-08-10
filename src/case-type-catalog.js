@@ -71,6 +71,36 @@ const STUDY_PERMIT_DOCUMENT_IDS = [
   "doc-study-permit-bank-balance-proof"
 ];
 
+function documentTemplate(id, code, titleZh, descriptionZh, categoryZh, sortOrder, validityDays) {
+  return {
+    id,
+    code,
+    title_en: "",
+    title_zh: titleZh,
+    description_en: "",
+    description_zh: descriptionZh,
+    category_en: "",
+    category_zh: categoryZh,
+    is_required_default: true,
+    is_reusable: true,
+    client_can_provide: true,
+    company_can_prepare: false,
+    validity_days: validityDays,
+    max_file_size_mb: 25,
+    allowed_file_types: ["pdf", "jpg", "jpeg", "png", "doc", "docx"],
+    is_active: true,
+    sort_order: sortOrder
+  };
+}
+
+export function studyPermitAdditionalDocumentCatalog() {
+  return [
+    documentTemplate("doc-pal", "pal", "院校 PAL", "上传院校签发的 PAL 文件。", "核心材料", 13.1, 365),
+    documentTemplate("doc-national-id-translation", "national_id_translation", "身份证及翻译或公证", "上传身份证及所需的翻译或公证文件。", "核心材料", 13.2, 3650),
+    documentTemplate("doc-study-permit-bank-balance-proof", "study_permit_bank_balance_proof", "银行存款证明", "提供能够覆盖学费及生活费的银行存款证明。", "财务材料", 21.1, 90)
+  ];
+}
+
 function referenceMatches(sourceReference, requestedReference) {
   if (sourceReference === requestedReference) return true;
   return !requestedReference.includes(".") && sourceReference.startsWith(`${requestedReference}.`);
@@ -412,5 +442,51 @@ function caqRuleSet(sections) {
 }
 
 export function decisionRuleCatalog(sections = []) {
-  return [caqRuleSet(sections), postSecondaryRuleSet(sections), k12RuleSet(sections)];
+  return [caqRuleSet(sections), postSecondaryRuleSet(sections), k12RuleSet(sections)]
+    .map((ruleSet) => ({
+      ...ruleSet,
+      questions: ruleSet.questions.map((item) => ({
+        ...item,
+        id: `question-${ruleSet.case_type_code}-${item.key}`
+      }))
+    }));
+}
+
+function migrateLegacyCaqQuestion(defaultQuestion, legacyQuestion) {
+  if (!legacyQuestion) return defaultQuestion;
+  const effects = { ...(defaultQuestion.effects || {}) };
+  for (const [answer, legacyEffect] of Object.entries(legacyQuestion.document_rules || {})) {
+    effects[answer] = {
+      document_ids: [...(legacyEffect.document_ids || [])],
+      information_field_keys: [...(legacyEffect.information_field_keys || [])],
+      reason: legacyEffect.reason_zh || ""
+    };
+  }
+  return {
+    ...defaultQuestion,
+    title_zh: legacyQuestion.title_zh || defaultQuestion.title_zh,
+    help_zh: legacyQuestion.help_zh || defaultQuestion.help_zh,
+    type: legacyQuestion.question_type || defaultQuestion.type,
+    options: legacyQuestion.options_json?.length ? [...legacyQuestion.options_json] : defaultQuestion.options,
+    required: legacyQuestion.required !== false,
+    sort_order: legacyQuestion.sort_order ?? defaultQuestion.sort_order,
+    is_active: legacyQuestion.is_active !== false,
+    visibility_rule: legacyQuestion.condition_field
+      ? { key: legacyQuestion.condition_field, value: legacyQuestion.condition_value }
+      : defaultQuestion.visibility_rule,
+    effects
+  };
+}
+
+export function buildDecisionCollections(sections = [], legacyCaqQuestions = []) {
+  const legacyByKey = new Map(legacyCaqQuestions.map((item) => [item.key, item]));
+  const catalogs = decisionRuleCatalog(sections);
+  const ruleSets = catalogs.map(({ questions, ...ruleSet }) => ({ ...ruleSet }));
+  const questions = catalogs.flatMap((ruleSet) => ruleSet.questions.map((questionItem) => {
+    const migrated = ruleSet.case_type_code === CASE_TYPE_CODES.CAQ
+      ? migrateLegacyCaqQuestion(questionItem, legacyByKey.get(questionItem.key))
+      : questionItem;
+    return { ...migrated, rule_set_id: ruleSet.id };
+  }));
+  return { ruleSets, questions };
 }

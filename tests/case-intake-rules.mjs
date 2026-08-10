@@ -9,6 +9,7 @@ import {
 } from "../src/case-intake-rules.js";
 import {
   CASE_TYPE_CODES,
+  buildDecisionCollections,
   caseTypeCatalog,
   decisionRuleCatalog,
   fieldKeysForSourceRefs
@@ -178,6 +179,25 @@ assert.deepEqual(caseTypes.map((item) => item.code), [
 
 const ruleSets = decisionRuleCatalog(sections);
 assert.equal(ruleSets.length, 3);
+
+const migratedRules = buildDecisionCollections(sections, [{
+  key: "first_caq_application",
+  title_zh: "顾问自定义的 CAQ 首题",
+  help_zh: "保留旧配置",
+  question_type: "yes_no",
+  options_json: [{ value: "Yes", label_zh: "是" }, { value: "No", label_zh: "否" }],
+  required: true,
+  sort_order: 1,
+  is_active: true,
+  document_rules: {
+    Yes: { document_ids: ["doc-letter-of-acceptance"], information_field_keys: [], reason_zh: "保留旧材料规则" }
+  }
+}]);
+assert.equal(migratedRules.ruleSets.length, 3);
+assert.equal(new Set(migratedRules.questions.map((item) => item.id)).size, migratedRules.questions.length);
+const migratedCaqFirst = migratedRules.questions.find((item) => item.rule_set_id === "rules-caq-v1" && item.key === "first_caq_application");
+assert.equal(migratedCaqFirst.title_zh, "顾问自定义的 CAQ 首题");
+assert.equal(migratedCaqFirst.effects.Yes.reason, "保留旧材料规则");
 
 const postType = caseTypes.find((item) => item.code === CASE_TYPE_CODES.POST_SECONDARY);
 const postRules = ruleSets.find((item) => item.case_type_code === CASE_TYPE_CODES.POST_SECONDARY);
