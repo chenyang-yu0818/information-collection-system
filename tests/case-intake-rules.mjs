@@ -7,6 +7,13 @@ import {
   validateRuleSet,
   visibleQuestions
 } from "../src/case-intake-rules.js";
+import {
+  CASE_TYPE_CODES,
+  caseTypeCatalog,
+  decisionRuleCatalog,
+  fieldKeysForSourceRefs
+} from "../src/case-type-catalog.js";
+import { informationSectionCatalog } from "../src/information-sections.js";
 
 const ruleSet = {
   id: "rules-study-v1",
@@ -137,5 +144,156 @@ assert(invalid.errors.some((error) => error.includes("循环")));
 assert(invalid.errors.some((error) => error.includes("选项")));
 assert(invalid.errors.some((error) => error.includes("材料")));
 assert(invalid.errors.some((error) => error.includes("信息问题")));
+
+const sections = informationSectionCatalog((key, titleEn, titleZh, fieldType, required, sortOrder, extras = {}) => ({
+  field_key: key,
+  title_en: titleEn,
+  title_zh: titleZh,
+  field_type: fieldType,
+  is_required: required,
+  is_active: true,
+  sort_order: sortOrder,
+  ...extras
+}));
+
+const federalBaseKeys = fieldKeysForSourceRefs(sections, [
+  "1.1", "1.2", "1.3", "1.4", "1.5", "1.6", "1.7", "1.8",
+  "2.1", "2.2", "3", "4.2", "4.3"
+]);
+assert(federalBaseKeys.includes("last_name"));
+assert(federalBaseKeys.includes("email"));
+assert(federalBaseKeys.includes("education_from"));
+assert(federalBaseKeys.includes("activity_1_from"));
+assert(federalBaseKeys.includes("tb_contact"));
+assert(federalBaseKeys.includes("original_entry_date"));
+assert(federalBaseKeys.includes("study_school_name"));
+assert(!federalBaseKeys.includes("visit_purpose"));
+
+const caseTypes = caseTypeCatalog(sections);
+assert.deepEqual(caseTypes.map((item) => item.code), [
+  CASE_TYPE_CODES.CAQ,
+  CASE_TYPE_CODES.POST_SECONDARY,
+  CASE_TYPE_CODES.K12
+]);
+
+const ruleSets = decisionRuleCatalog(sections);
+assert.equal(ruleSets.length, 3);
+
+const postType = caseTypes.find((item) => item.code === CASE_TYPE_CODES.POST_SECONDARY);
+const postRules = ruleSets.find((item) => item.case_type_code === CASE_TYPE_CODES.POST_SECONDARY);
+assert(postType.base_information_field_keys.includes("last_name"));
+assert(postType.base_information_field_keys.includes("study_school_name"));
+assert(!postRules.questions.find((question) => question.key === "current_status").options.some((option) => option.value === "Visitor"));
+
+const postStudyPermit = evaluateRuleSet(postRules, postType, {
+  quebec_school: "Yes",
+  pal_issued: "Yes",
+  has_direct_relatives_canada: "Yes",
+  relative_count: 2,
+  medical_last_12_months: "Yes",
+  current_status: "StudyPermit",
+  study_situation: "NewOrChanged",
+  outside_canada: "Yes",
+  first_year_tuition: 18000,
+  tuition_paid: "Yes",
+  funds_owner: "Father"
+});
+[
+  "doc-current-caq",
+  "doc-pal",
+  "doc-relative-canada-status",
+  "doc-relative-passport",
+  "doc-relationship-proof",
+  "doc-medical-receipt",
+  "doc-passport",
+  "doc-photo",
+  "doc-representative-form",
+  "doc-current-status-proof",
+  "doc-letter-of-acceptance",
+  "doc-enrollment-letter",
+  "doc-transcript",
+  "doc-police",
+  "doc-tuition-receipt",
+  "doc-father-passport",
+  "doc-birth-certificate-translation",
+  "doc-study-permit-bank-balance-proof"
+].forEach((id) => assert(postStudyPermit.documentIds.includes(id), `Post-secondary flow missing ${id}`));
+assert(postStudyPermit.informationFieldKeys.includes("mother_last_name"));
+assert(postStudyPermit.informationFieldKeys.includes("sponsor_last_name"));
+
+const postWorkPermit = evaluateRuleSet(postRules, postType, {
+  quebec_school: "No",
+  pal_issued: "No",
+  has_direct_relatives_canada: "No",
+  medical_last_12_months: "No",
+  current_status: "WorkPermit",
+  owns_property: "Yes",
+  first_year_tuition: 16000,
+  tuition_paid: "No",
+  funds_owner: "Self"
+});
+assert(postWorkPermit.documentIds.includes("doc-national-id-translation"));
+assert(!postWorkPermit.documentIds.includes("doc-property-proof"));
+assert.equal(nextQuestion(postRules, {
+  quebec_school: "No",
+  pal_issued: "No",
+  has_direct_relatives_canada: "No",
+  medical_last_12_months: "No",
+  current_status: "WorkPermit",
+  owns_property: "No"
+}, "owns_property")?.key, "first_year_tuition");
+
+const k12Type = caseTypes.find((item) => item.code === CASE_TYPE_CODES.K12);
+const k12Rules = ruleSets.find((item) => item.case_type_code === CASE_TYPE_CODES.K12);
+assert(!k12Rules.questions.find((question) => question.key === "current_status").options.some((option) => option.value === "Visitor"));
+
+const k12MinorCustodian = evaluateRuleSet(k12Rules, k12Type, {
+  quebec_school: "Yes",
+  applicant_18_or_older: "No",
+  guardian_arrangement: "CanadianCustodian",
+  has_direct_relatives_canada: "No",
+  medical_last_12_months: "No",
+  current_status: "StudyPermit",
+  study_situation: "Continue",
+  outside_canada: "No",
+  first_year_tuition: 12000,
+  tuition_paid: "No",
+  funds_owner: "Mother"
+});
+[
+  "doc-father-passport",
+  "doc-mother-passport",
+  "doc-custodian-status-proof",
+  "doc-imm-5646",
+  "doc-enrollment-letter",
+  "doc-transcript",
+  "doc-birth-certificate-translation",
+  "doc-study-permit-bank-balance-proof"
+].forEach((id) => assert(k12MinorCustodian.documentIds.includes(id), `K-12 flow missing ${id}`));
+assert(k12MinorCustodian.informationFieldKeys.includes("minor_custodian_plan"));
+
+const k12Father = evaluateRuleSet(k12Rules, k12Type, {
+  quebec_school: "No",
+  applicant_18_or_older: "No",
+  guardian_arrangement: "Father",
+  has_direct_relatives_canada: "No",
+  medical_last_12_months: "No",
+  current_status: "StudyPermit",
+  non_accompanying_parent: "Yes",
+  study_situation: "Continue",
+  outside_canada: "No",
+  first_year_tuition: 10000,
+  tuition_paid: "No",
+  funds_owner: "Self"
+});
+assert(k12Father.documentIds.includes("doc-father-canada-status"));
+assert(k12Father.documentIds.includes("doc-non-accompanying-parent-proof"));
+
+const allDocumentIds = new Set(caseTypes.flatMap((item) => item.document_ids));
+const allInformationFieldKeys = new Set(sections.flatMap((section) => section.fields.map((field) => field.field_key)));
+ruleSets.forEach((configuredRuleSet) => {
+  const result = validateRuleSet(configuredRuleSet, { documentIds: allDocumentIds, informationFieldKeys: allInformationFieldKeys });
+  assert.equal(result.valid, true, `${configuredRuleSet.case_type_code}: ${result.errors.join("\n")}`);
+});
 
 console.log("Generic case intake rules passed.");
