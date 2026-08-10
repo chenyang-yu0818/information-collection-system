@@ -11,6 +11,12 @@ import {
   studyPermitAdditionalDocumentCatalog
 } from "./case-type-catalog.js";
 import { buildCaseWizardState } from "./case-wizard-state.js";
+import {
+  createRuleDraft,
+  moveDecisionQuestion,
+  publishRuleDraft,
+  saveDecisionQuestion
+} from "./rule-admin.js";
 import { informationCategories } from "./information-translations.js";
 
 const STORAGE_KEY = "ai_case_mgmt_phase1_mvp";
@@ -150,7 +156,10 @@ let state = {
   documentCategoryFilter: "",
   sectionCategoryCode: "",
   selectedSectionId: "",
-  selectedCaqQuestionId: "",
+  selectedRuleCaseTypeId: db.caseTypes[0]?.id || "",
+  selectedRuleSetId: "",
+  selectedDecisionQuestionId: "",
+  ruleValidationErrors: [],
   createCaseCustomerId: db.customers[0]?.id || "",
   clientSearch: "",
   clientCaseStatus: "",
@@ -1256,15 +1265,22 @@ async function flushWorkspaceSave() {
 
 function reconcileWorkspaceState() {
   if (!db.caseTypes.some((item) => item.id === state.createCaseTypeId)) state.createCaseTypeId = db.caseTypes[0]?.id || "";
+  if (!db.caseTypes.some((item) => item.id === state.selectedRuleCaseTypeId)) state.selectedRuleCaseTypeId = db.caseTypes[0]?.id || "";
+  const ruleType = byId("caseTypes", state.selectedRuleCaseTypeId);
+  const availableRuleSets = db.decisionRuleSets.filter((item) => item.case_type_code === ruleType?.code);
+  if (!availableRuleSets.some((item) => item.id === state.selectedRuleSetId)) {
+    state.selectedRuleSetId = ruleType?.current_rule_set_id || availableRuleSets[0]?.id || "";
+  }
+  const availableQuestions = db.decisionQuestions.filter((item) => item.rule_set_id === state.selectedRuleSetId);
+  if (!availableQuestions.some((item) => item.id === state.selectedDecisionQuestionId)) {
+    state.selectedDecisionQuestionId = availableQuestions.sort((a, b) => (a.sort_order || 0) - (b.sort_order || 0))[0]?.id || "";
+  }
   if (!db.documentTemplates.some((item) => item.id === state.guideDocId)) state.guideDocId = db.documentTemplates[0]?.id || "";
   if (!db.customers.some((item) => item.id === state.createCaseCustomerId)) state.createCaseCustomerId = db.customers[0]?.id || "";
   const groups = groupedInformationSections();
   if (!groups.some((item) => item.code === state.sectionCategoryCode)) state.sectionCategoryCode = groups[0]?.code || "";
   const categorySections = groups.find((item) => item.code === state.sectionCategoryCode)?.sections || [];
   if (!categorySections.some((item) => item.id === state.selectedSectionId)) state.selectedSectionId = categorySections[0]?.id || "";
-  if (!(db.caqQuestions || []).some((item) => item.id === state.selectedCaqQuestionId)) {
-    state.selectedCaqQuestionId = (db.caqQuestions || []).slice().sort((a, b) => (a.sort_order || 0) - (b.sort_order || 0))[0]?.id || "";
-  }
 }
 
 function applyWorkspace(payload, source, token = "") {
@@ -2386,7 +2402,7 @@ function renderContentManagement() {
   const tabs = [
     ["sections", "信息问题"],
     ["documents", "材料、指南与样本"],
-    ["case-types", "CAQ 配置"]
+    ["case-types", "Case 流程配置"]
   ];
   const body = state.contentTab === "documents" ? renderDocumentManagement() : state.contentTab === "case-types" ? renderCaseTypeManagement() : renderSectionManagement();
   return `<div class="content-tabs">${tabs.map(([id, label]) => `<button class="${state.contentTab === id ? "active" : ""}" data-action="content-tab" data-tab="${id}">${label}</button>`).join("")}</div>${body}`;
@@ -2578,66 +2594,89 @@ function renderCaseTypeManagement() {
     }
     group.docs.push(docItem);
   });
-  const type = db.caseTypes.find((item) => item.id === "ct-caq");
-  if (!type) return `<div class="panel"><div class="empty">CAQ 配置尚未初始化，请刷新页面。</div></div>`;
-  const questions = (db.caqQuestions || []).slice().sort((a, b) => (a.sort_order || 0) - (b.sort_order || 0));
-  const selectedQuestion = questions.find((item) => item.id === state.selectedCaqQuestionId) || questions[0] || null;
-  if (selectedQuestion) state.selectedCaqQuestionId = selectedQuestion.id;
+  const activeTypes = db.caseTypes.filter((item) => item.is_active !== false).sort((a, b) => (a.sort_order || 0) - (b.sort_order || 0));
+  const type = activeTypes.find((item) => item.id === state.selectedRuleCaseTypeId) || activeTypes[0];
+  if (!type) return `<div class="panel"><div class="empty">尚未配置案件类型。</div></div>`;
+  state.selectedRuleCaseTypeId = type.id;
+  const ruleSets = db.decisionRuleSets
+    .filter((item) => item.case_type_code === type.code)
+    .sort((a, b) => (b.version || 0) - (a.version || 0));
+  const selectedRuleSet = ruleSets.find((item) => item.id === state.selectedRuleSetId)
+    || ruleSets.find((item) => item.id === type.current_rule_set_id)
+    || ruleSets[0];
+  if (selectedRuleSet) state.selectedRuleSetId = selectedRuleSet.id;
+  const questions = db.decisionQuestions
+    .filter((item) => item.rule_set_id === selectedRuleSet?.id)
+    .sort((a, b) => (a.sort_order || 0) - (b.sort_order || 0));
+  const selectedQuestion = questions.find((item) => item.id === state.selectedDecisionQuestionId) || questions[0] || null;
+  if (selectedQuestion) state.selectedDecisionQuestionId = selectedQuestion.id;
+  const isDraft = selectedRuleSet && !selectedRuleSet.is_published;
+  const validationErrors = state.ruleValidationErrors || [];
+  const configuredSectionIds = new Set(type.section_ids || []);
+  const defaultInformationKeys = sectionOptions
+    .filter((sectionItem) => configuredSectionIds.has(sectionItem.id))
+    .flatMap((sectionItem) => (sectionItem.fields || []).filter((fieldItem) => fieldItem.is_active !== false).map((fieldItem) => fieldItem.field_key));
+  const availableInformationKeys = new Set(type.information_field_keys?.length ? type.information_field_keys : defaultInformationKeys);
   return `<div class="panel">
-    <div class="section-title"><div><h2>CAQ 配置</h2><p class="muted">系统目前只保留 CAQ。顾问创建案件时先完成判断问题，再从这里配置的完整材料库生成清单。</p></div></div>
+    <div class="section-title"><div><h2>Case 流程配置</h2><p class="muted">一次只编辑一个案件类型、一个版本和一个问题。已发布版本保持只读，修改请创建下一版草稿。</p></div></div>
+    <div class="form-grid compact-form rule-scope-picker">
+      <label>案件类型<select data-action="select-rule-case-type">${activeTypes.map((item) => `<option value="${item.id}" ${item.id === type.id ? "selected" : ""}>${esc(item.title_zh || item.code)}</option>`).join("")}</select></label>
+      <label>规则版本<select data-action="select-rule-set">${ruleSets.map((item) => `<option value="${item.id}" ${item.id === selectedRuleSet?.id ? "selected" : ""}>第 ${item.version} 版 · ${item.is_published ? "已发布" : "草稿"}</option>`).join("")}</select></label>
+      <div class="row-actions rule-version-actions">
+        ${selectedRuleSet?.is_published ? `<button type="button" class="secondary" data-action="create-rule-draft" data-id="${selectedRuleSet.id}">创建下一版草稿</button>` : ""}
+        ${isDraft ? `<button type="button" class="primary" data-action="publish-rule-draft" data-id="${selectedRuleSet.id}">验证并发布</button>` : ""}
+      </div>
+    </div>
+    ${validationErrors.length ? `<div class="validation-errors"><strong>暂时不能发布：</strong><ul>${validationErrors.map((message) => `<li>${esc(message)}</li>`).join("")}</ul></div>` : ""}
     <section class="caq-rule-admin">
-      <div class="section-title"><div><h3>CAQ 判断问题</h3><p class="muted">这些问题会按顺序逐题显示。可设置出现条件，以及每个答案自动推荐的材料。</p></div></div>
+      <div class="section-title"><div><h3>${esc(type.title_zh || type.code)} 判断问题</h3><p class="muted">问题按顺序逐题显示；每个答案可以选择客户信息问题和材料。</p></div></div>
       <div class="section-picker">
         <label>选择要编辑的问题
-          <select data-action="select-caq-question">
+          <select data-action="select-decision-question">
             ${questions.map((question, index) => `<option value="${question.id}" ${question.id === selectedQuestion?.id ? "selected" : ""}>${index + 1}. ${esc(question.title_zh || question.key)}</option>`).join("")}
           </select>
         </label>
-        <div class="question-order-actions">
-          <button type="button" class="secondary" data-action="move-caq-question" data-id="${selectedQuestion?.id || ""}" data-direction="-1" ${questions[0]?.id === selectedQuestion?.id ? "disabled" : ""}>上移</button>
-          <button type="button" class="secondary" data-action="move-caq-question" data-id="${selectedQuestion?.id || ""}" data-direction="1" ${questions.at(-1)?.id === selectedQuestion?.id ? "disabled" : ""}>下移</button>
-        </div>
+        ${isDraft ? `<div class="question-order-actions"><button type="button" class="secondary" data-action="move-decision-question" data-id="${selectedQuestion?.id || ""}" data-direction="-1" ${questions[0]?.id === selectedQuestion?.id ? "disabled" : ""}>上移</button><button type="button" class="secondary" data-action="move-decision-question" data-id="${selectedQuestion?.id || ""}" data-direction="1" ${questions.at(-1)?.id === selectedQuestion?.id ? "disabled" : ""}>下移</button></div>` : ""}
       </div>
-      ${selectedQuestion ? renderCaqQuestionEditor(selectedQuestion, questions, documentGroups, sectionGroups) : `<div class="empty">还没有判断问题。</div>`}
-      <details class="config-create-panel"><summary>新增判断问题</summary>
-        <form id="add-caq-question" class="form-grid compact-form">
+      ${selectedQuestion ? renderDecisionQuestionEditor(selectedQuestion, questions, documentGroups, sectionGroups, !isDraft) : `<div class="empty">该版本还没有判断问题。</div>`}
+      ${isDraft ? `<details class="config-create-panel"><summary>新增判断问题</summary>
+        <form id="add-decision-question" data-rule-set-id="${selectedRuleSet.id}" class="form-grid compact-form">
           <label>问题内容<input name="title_zh" required></label>
-          <label>问题类型<select name="question_type">${caqQuestionTypeOptions("yes_no")}</select></label>
+          <label>问题类型<select name="question_type">${decisionQuestionTypeOptions("yes_no")}</select></label>
           <label class="full">补充说明（可选）<textarea name="help_zh"></textarea></label>
           <label class="full">下拉选项（每行：系统值 | 中文显示）<textarea name="options_text" placeholder="Father | 父亲&#10;Mother | 母亲"></textarea></label>
           <label>插入位置<select name="insert_before_id"><option value="">放在最后</option>${questions.map((question, index) => `<option value="${question.id}">放在第 ${index + 1} 题之前</option>`).join("")}</select></label>
           <div class="full"><button class="primary">新增问题</button></div>
         </form>
-      </details>
+      </details>` : ""}
     </section>
     <form class="edit-case-type" data-id="${type.id}">
-      <input type="hidden" name="code" value="caq">
-      <input type="hidden" name="title_zh" value="CAQ">
-      <fieldset><legend>客户信息部分</legend>${sectionGroups.map((group) => `<details class="config-selection-group"><summary>${esc(group.title_zh)} <span>${group.sections.filter((section) => (type.section_ids || []).includes(section.id)).length}/${group.sections.length}</span></summary><div class="check-grid">${group.sections.map((section) => `<label><span><input type="checkbox" name="section_ids" value="${section.id}" ${(type.section_ids || []).includes(section.id) ? "checked" : ""}> ${esc(section.title_zh || section.title_en)}</span></label>`).join("")}</div></details>`).join("")}</fieldset>
+      <fieldset><legend>始终需要的客户信息</legend>${renderDecisionInformationGroups(sectionGroups, new Set(type.base_information_field_keys || []), "base_information_field_keys")}</fieldset>
+      <fieldset><legend>${esc(type.title_zh || type.code)} 完整客户信息库</legend><p class="muted">顾问创建案件时，可以从这里启用的问题中补充选择。</p>${renderDecisionInformationGroups(sectionGroups, availableInformationKeys, "information_field_keys")}</fieldset>
       <fieldset><legend>始终推荐的基础材料</legend><p class="muted">无论顾问如何回答判断问题，这些材料都会默认勾选。</p>${documentGroups.map((group) => `<details class="config-selection-group"><summary>${esc(group.category)} <span>${group.docs.filter((docItem) => (type.base_document_ids || []).includes(docItem.id)).length}/${group.docs.length}</span></summary><div class="check-grid">${group.docs.map((docItem) => `<label><span><input type="checkbox" name="base_document_ids" value="${docItem.id}" ${(type.base_document_ids || []).includes(docItem.id) ? "checked" : ""}> ${esc(docItem.title_zh || docItem.title_en)}</span></label>`).join("")}</div></details>`).join("")}</fieldset>
-      <fieldset><legend>CAQ 完整材料库</legend>${documentGroups.map((group) => `<details class="config-selection-group"><summary>${esc(group.category)} <span>${group.docs.filter((docItem) => (type.document_ids || []).includes(docItem.id)).length}/${group.docs.length}</span></summary><div class="check-grid">${group.docs.map((docItem) => `<label><span><input type="checkbox" name="document_ids" value="${docItem.id}" ${(type.document_ids || []).includes(docItem.id) ? "checked" : ""}> ${esc(docItem.title_zh || docItem.title_en)}</span></label>`).join("")}</div></details>`).join("") || `<div class="empty">还没有材料。</div>`}</fieldset>
-      <div class="row-actions"><button class="primary">保存 CAQ 配置</button></div>
+      <fieldset><legend>${esc(type.title_zh || type.code)} 完整材料库</legend>${documentGroups.map((group) => `<details class="config-selection-group"><summary>${esc(group.category)} <span>${group.docs.filter((docItem) => (type.document_ids || []).includes(docItem.id)).length}/${group.docs.length}</span></summary><div class="check-grid">${group.docs.map((docItem) => `<label><span><input type="checkbox" name="document_ids" value="${docItem.id}" ${(type.document_ids || []).includes(docItem.id) ? "checked" : ""}> ${esc(docItem.title_zh || docItem.title_en)}</span></label>`).join("")}</div></details>`).join("") || `<div class="empty">还没有材料。</div>`}</fieldset>
+      <div class="row-actions"><button class="primary">保存案件类型配置</button></div>
     </form>
   </div>`;
 }
 
-function caqQuestionTypeOptions(selected) {
+function decisionQuestionTypeOptions(selected) {
   return [["yes_no", "是 / 否"], ["select", "下拉选择"], ["number", "数字"], ["text", "单行文字"]]
     .map(([value, label]) => `<option value="${value}" ${selected === value ? "selected" : ""}>${label}</option>`)
     .join("");
 }
 
-function caqQuestionOptionsText(question) {
-  return (question.options_json || []).map((item) => `${item.value} | ${item.label_zh || item.value}`).join("\n");
+function decisionQuestionOptionsText(question) {
+  return (question.options || []).map((item) => `${item.value} | ${item.label_zh || item.value}`).join("\n");
 }
 
-function caqQuestionAnswerOptions(question) {
-  if (question.question_type === "yes_no") return [{ value: "Yes", label_zh: "是" }, { value: "No", label_zh: "否" }];
-  if (question.question_type === "select") return question.options_json || [];
+function decisionQuestionAnswerOptions(question) {
+  if (question.type === "yes_no") return [{ value: "Yes", label_zh: "是" }, { value: "No", label_zh: "否" }];
+  if (question.type === "select") return question.options || [];
   return [];
 }
 
-function renderCaqInformationRuleGroups(sectionGroups, selectedKeys, inputName) {
+function renderDecisionInformationGroups(sectionGroups, selectedKeys, inputName) {
   return sectionGroups.map((group) => {
     const groupFields = group.sections.flatMap((sectionItem) => (sectionItem.fields || []).filter((fieldItem) => fieldItem.is_active !== false));
     const groupSelected = groupFields.filter((fieldItem) => selectedKeys.has(fieldItem.field_key)).length;
@@ -2653,36 +2692,42 @@ function renderCaqInformationRuleGroups(sectionGroups, selectedKeys, inputName) 
   }).join("");
 }
 
-function renderCaqQuestionEditor(question, questions, documentGroups, sectionGroups) {
-  const answers = caqQuestionAnswerOptions(question);
-  return `<form id="edit-caq-question" data-id="${question.id}" class="selected-config-form">
+function renderDecisionQuestionEditor(question, questions, documentGroups, sectionGroups, readOnly = false) {
+  const answers = decisionQuestionAnswerOptions(question);
+  const visibility = question.visibility_rule || {};
+  const complexVisibility = Array.isArray(visibility.all) || Array.isArray(visibility.any);
+  const disabled = readOnly ? "disabled" : "";
+  return `<form id="edit-decision-question" data-id="${question.id}" class="selected-config-form">
+    <fieldset class="plain-fieldset" ${disabled}>
     <div class="form-grid compact-form">
       <label>问题内容<input name="title_zh" value="${esc(question.title_zh || "")}" required></label>
-      <label>问题类型<select name="question_type">${caqQuestionTypeOptions(question.question_type)}</select></label>
+      <label>问题类型<select name="question_type">${decisionQuestionTypeOptions(question.type)}</select></label>
       <label class="full">补充说明（可选）<textarea name="help_zh">${esc(question.help_zh || "")}</textarea></label>
-      <label class="full">下拉选项（每行：系统值 | 中文显示）<textarea name="options_text">${esc(caqQuestionOptionsText(question))}</textarea></label>
+      <label class="full">下拉选项（每行：系统值 | 中文显示）<textarea name="options_text">${esc(decisionQuestionOptionsText(question))}</textarea></label>
       <label>仅在回答了这个问题后显示
-        <select name="condition_field"><option value="">始终显示</option>${questions.filter((item) => item.id !== question.id).map((item) => `<option value="${esc(item.key)}" ${item.key === question.condition_field ? "selected" : ""}>${esc(item.title_zh || item.key)}</option>`).join("")}</select>
+        <select name="condition_field"><option value="">始终显示</option>${questions.filter((item) => item.id !== question.id).map((item) => `<option value="${esc(item.key)}" ${item.key === visibility.key ? "selected" : ""}>${esc(item.title_zh || item.key)}</option>`).join("")}</select>
       </label>
-      <label>触发答案<input name="condition_value" value="${esc(question.condition_value || "")}" placeholder="例如 Yes、No 或选项系统值"></label>
+      <label>触发答案<input name="condition_value" value="${esc(visibility.value || "")}" placeholder="例如 Yes、No 或选项系统值"></label>
+      ${complexVisibility ? `<input type="hidden" name="preserve_complex_visibility" value="on"><p class="full muted">当前问题使用组合显示条件；保存其他内容时会保留原条件。</p>` : ""}
       <label><span><input type="checkbox" name="required" ${question.required !== false ? "checked" : ""}> 必须回答</span></label>
       <label><span><input type="checkbox" name="is_active" ${question.is_active !== false ? "checked" : ""}> 启用</span></label>
     </div>
     ${answers.length ? `<div class="caq-answer-rules"><h4>答案自动生成的任务</h4><p class="muted">每个答案可以同时决定客户要上传哪些材料，以及要填写联邦或特殊情况信息表中的哪些问题。</p>${answers.map((answer, index) => {
-      const rule = question.document_rules?.[answer.value] || {};
+      const rule = question.effects?.[answer.value] || {};
       const selectedIds = new Set(rule.document_ids || []);
       const selectedInformationKeys = new Set(rule.information_field_keys || []);
       return `<details class="caq-answer-rule">
         <summary>回答“${esc(answer.label_zh || answer.value)}” <span>${selectedIds.size} 项材料 · ${selectedInformationKeys.size} 个信息问题</span></summary>
         <input type="hidden" name="rule_value_${index}" value="${esc(answer.value)}">
-        <label>推荐依据（可选）<input name="rule_reason_${index}" value="${esc(rule.reason_zh || "")}" placeholder="顾问查看清单时会显示"></label>
+        <label>推荐依据（可选）<input name="rule_reason_${index}" value="${esc(rule.reason || "")}" placeholder="顾问查看清单时会显示"></label>
         <h5>材料清单</h5>
         ${documentGroups.map((group) => `<details class="config-selection-group"><summary>${esc(group.category)} <span>${group.docs.filter((item) => selectedIds.has(item.id)).length}/${group.docs.length}</span></summary><div class="check-grid">${group.docs.map((item) => `<label><span><input type="checkbox" name="rule_docs_${index}" value="${item.id}" ${selectedIds.has(item.id) ? "checked" : ""}> ${esc(item.title_zh || item.title_en)}</span></label>`).join("")}</div></details>`).join("")}
         <h5>客户信息问题</h5>
-        ${renderCaqInformationRuleGroups(sectionGroups, selectedInformationKeys, `rule_info_${index}`)}
+        ${renderDecisionInformationGroups(sectionGroups, selectedInformationKeys, `rule_info_${index}`)}
       </details>`;
     }).join("")}</div>` : `<p class="muted">文字或数字问题暂不按具体答案自动勾选材料；它仍可用于收集判断信息。</p>`}
-    <div class="row-actions"><button class="primary">保存判断问题</button><button type="button" class="danger" data-action="delete-caq-question" data-id="${question.id}">删除问题</button></div>
+    </fieldset>
+    ${readOnly ? `<p class="muted">这是已发布版本。如需修改，请先创建下一版草稿。</p>` : `<div class="row-actions"><button class="primary">保存判断问题</button><button type="button" class="danger" data-action="delete-decision-question" data-id="${question.id}">删除问题</button></div>`}
   </form>`;
 }
 
@@ -3856,12 +3901,27 @@ function bindBackofficeForms() {
     state.documentSearch = "";
     render();
   }));
-  document.querySelectorAll("[data-action='select-caq-question']").forEach((el) => el.addEventListener("change", (eventObj) => {
-    state.selectedCaqQuestionId = eventObj.target.value;
+  document.querySelectorAll("[data-action='select-rule-case-type']").forEach((el) => el.addEventListener("change", (eventObj) => {
+    state.selectedRuleCaseTypeId = eventObj.target.value;
+    state.selectedRuleSetId = "";
+    state.selectedDecisionQuestionId = "";
+    state.ruleValidationErrors = [];
     render();
   }));
-  document.querySelectorAll("[data-action='move-caq-question']").forEach((button) => button.addEventListener("click", () => moveCaqQuestion(button.dataset.id, Number(button.dataset.direction))));
-  document.querySelectorAll("[data-action='delete-caq-question']").forEach((button) => button.addEventListener("click", () => deleteCaqQuestion(button.dataset.id)));
+  document.querySelectorAll("[data-action='select-rule-set']").forEach((el) => el.addEventListener("change", (eventObj) => {
+    state.selectedRuleSetId = eventObj.target.value;
+    state.selectedDecisionQuestionId = "";
+    state.ruleValidationErrors = [];
+    render();
+  }));
+  document.querySelectorAll("[data-action='select-decision-question']").forEach((el) => el.addEventListener("change", (eventObj) => {
+    state.selectedDecisionQuestionId = eventObj.target.value;
+    render();
+  }));
+  document.querySelectorAll("[data-action='create-rule-draft']").forEach((button) => button.addEventListener("click", () => createDecisionRuleDraft(button.dataset.id)));
+  document.querySelectorAll("[data-action='publish-rule-draft']").forEach((button) => button.addEventListener("click", () => publishDecisionRuleDraft(button.dataset.id)));
+  document.querySelectorAll("[data-action='move-decision-question']").forEach((button) => button.addEventListener("click", () => moveDecisionQuestionInDb(button.dataset.id, Number(button.dataset.direction))));
+  document.querySelectorAll("[data-action='delete-decision-question']").forEach((button) => button.addEventListener("click", () => deleteDecisionQuestion(button.dataset.id)));
   document.querySelectorAll("[data-action='doc-source']").forEach((el) => el.addEventListener("change", (e) => {
     const status = document.querySelector(`[name="status_${el.dataset.doc}"]`);
     if (!status) return;
@@ -3935,8 +3995,8 @@ function bindBackofficeForms() {
   document.getElementById("edit-document")?.addEventListener("submit", onEditDocument);
   document.querySelectorAll("[data-action='delete-document']").forEach((button) => button.addEventListener("click", () => deleteDocument(button.dataset.id)));
   document.querySelectorAll(".edit-case-type").forEach((form) => form.addEventListener("submit", onEditCaseType));
-  document.getElementById("add-caq-question")?.addEventListener("submit", onAddCaqQuestion);
-  document.getElementById("edit-caq-question")?.addEventListener("submit", onEditCaqQuestion);
+  document.getElementById("add-decision-question")?.addEventListener("submit", onAddDecisionQuestion);
+  document.getElementById("edit-decision-question")?.addEventListener("submit", onEditDecisionQuestion);
   document.getElementById("system-settings")?.addEventListener("submit", onSaveSettings);
   document.getElementById("add-reminder-rule")?.addEventListener("submit", onAddReminderRule);
   document.getElementById("add-guide")?.addEventListener("submit", onAddGuide);
@@ -4664,7 +4724,7 @@ function deleteDocument(id) {
   notify("材料已删除。");
 }
 
-function parseCaqQuestionOptions(text, questionType) {
+function parseDecisionQuestionOptions(text, questionType) {
   if (questionType === "yes_no") return [{ value: "Yes", label_zh: "是" }, { value: "No", label_zh: "否" }];
   if (questionType !== "select") return [];
   const seen = new Set();
@@ -4680,113 +4740,192 @@ function parseCaqQuestionOptions(text, questionType) {
   });
 }
 
-function uniqueCaqQuestionKey(title) {
+function decisionQuestionsForRuleSet(ruleSetId) {
+  return (db.decisionQuestions || [])
+    .filter((item) => item.rule_set_id === ruleSetId)
+    .slice()
+    .sort((a, b) => (a.sort_order || 0) - (b.sort_order || 0));
+}
+
+function uniqueDecisionQuestionKey(title, ruleSetId) {
   const base = String(title || "question").normalize("NFKD").replace(/[^\w]+/g, "_").replace(/^_+|_+$/g, "").toLowerCase() || `question_${Date.now()}`;
   let key = base;
   let suffix = 2;
-  while ((db.caqQuestions || []).some((item) => item.key === key)) key = `${base}_${suffix++}`;
+  while (decisionQuestionsForRuleSet(ruleSetId).some((item) => item.key === key)) key = `${base}_${suffix++}`;
   return key;
 }
 
-function onAddCaqQuestion(eventObj) {
+function mergeRuleSetQuestions(ruleSetId, questions) {
+  db.decisionQuestions = [
+    ...(db.decisionQuestions || []).filter((item) => item.rule_set_id !== ruleSetId),
+    ...questions
+  ];
+}
+
+function onAddDecisionQuestion(eventObj) {
   eventObj.preventDefault();
+  const ruleSetId = eventObj.target.dataset.ruleSetId;
+  const ruleSet = byId("decisionRuleSets", ruleSetId);
+  if (!ruleSet || ruleSet.is_published) return;
   const data = formData(eventObj.target);
-  const questions = (db.caqQuestions || []).slice().sort((a, b) => (a.sort_order || 0) - (b.sort_order || 0));
+  const questions = decisionQuestionsForRuleSet(ruleSetId);
   const insertIndex = data.insert_before_id ? Math.max(0, questions.findIndex((item) => item.id === data.insert_before_id)) : questions.length;
+  const key = uniqueDecisionQuestionKey(data.title_zh, ruleSetId);
   const item = {
     id: uid(),
-    key: uniqueCaqQuestionKey(data.title_zh),
+    rule_set_id: ruleSetId,
+    key,
     title_zh: String(data.title_zh || "").trim(),
     help_zh: data.help_zh || "",
-    question_type: data.question_type || "yes_no",
-    options_json: parseCaqQuestionOptions(data.options_text, data.question_type),
+    type: data.question_type || "yes_no",
+    options: parseDecisionQuestionOptions(data.options_text, data.question_type),
     required: true,
-    min: "",
-    condition_field: "",
-    condition_value: "",
-    document_rules: {},
+    visibility_rule: {},
+    effects: {},
     is_active: true,
     sort_order: insertIndex + 1,
     created_at: new Date().toISOString()
   };
   questions.splice(insertIndex, 0, item);
   questions.forEach((question, index) => { question.sort_order = index + 1; });
-  db.caqQuestions = questions;
-  state.selectedCaqQuestionId = item.id;
-  recordAudit("create", "caq_question", item.id, `新增 CAQ 判断问题：${item.title_zh}`);
+  mergeRuleSetQuestions(ruleSetId, questions);
+  state.selectedDecisionQuestionId = item.id;
+  state.ruleValidationErrors = [];
+  recordAudit("create", "decision_question", item.id, `新增判断问题：${item.title_zh}`);
   saveDb();
   render();
-  notify("判断问题已新增，请继续配置出现条件和推荐材料。");
+  notify("判断问题已新增，请继续设置显示条件和生成任务。");
 }
 
-function onEditCaqQuestion(eventObj) {
+function onEditDecisionQuestion(eventObj) {
   eventObj.preventDefault();
-  const question = byId("caqQuestions", eventObj.target.dataset.id);
-  if (!question) return;
+  const question = byId("decisionQuestions", eventObj.target.dataset.id);
+  const ruleSet = byId("decisionRuleSets", question?.rule_set_id);
+  if (!question || !ruleSet || ruleSet.is_published) return;
   const data = formData(eventObj.target);
-  const options = parseCaqQuestionOptions(data.options_text, data.question_type);
-  const previousRules = question.document_rules || {};
-  const typeChanged = data.question_type !== question.question_type;
-  const documentRules = {};
-  const answerOptions = data.question_type === "yes_no"
-    ? [{ value: "Yes" }, { value: "No" }]
-    : data.question_type === "select" ? options : [];
+  const options = parseDecisionQuestionOptions(data.options_text, data.question_type);
+  const typeChanged = data.question_type !== question.type;
+  const effects = {};
   const fd = new FormData(eventObj.target);
-  if (!typeChanged) answerOptions.forEach((answer, index) => {
-    const value = String(answer.value);
-    documentRules[value] = {
+  if (!typeChanged) decisionQuestionAnswerOptions(question).forEach((answer, index) => {
+    const value = String(fd.get(`rule_value_${index}`) || answer.value);
+    effects[value] = {
       document_ids: [...new Set(fd.getAll(`rule_docs_${index}`))],
       information_field_keys: [...new Set(fd.getAll(`rule_info_${index}`))],
-      reason_zh: String(fd.get(`rule_reason_${index}`) || previousRules[value]?.reason_zh || "").trim()
+      reason: String(fd.get(`rule_reason_${index}`) || "").trim()
     };
   });
-  Object.assign(question, {
+  const conditionField = String(data.condition_field || "").trim();
+  const visibilityRule = conditionField
+    ? { key: conditionField, value: normalizedConditionValue(data.condition_value) }
+    : data.preserve_complex_visibility === "on"
+      ? structuredClone(question.visibility_rule || {})
+      : {};
+  const updatedQuestion = {
+    ...question,
     title_zh: String(data.title_zh || "").trim(),
     help_zh: data.help_zh || "",
-    question_type: data.question_type || "yes_no",
-    options_json: options,
+    type: data.question_type || "yes_no",
+    options,
     required: data.required === "on",
     is_active: data.is_active === "on",
-    condition_field: data.condition_field || "",
-    condition_value: normalizedConditionValue(data.condition_value),
-    document_rules: documentRules,
+    visibility_rule: visibilityRule,
+    effects,
     updated_at: new Date().toISOString()
-  });
-  recordAudit("update", "caq_question", question.id, `更新 CAQ 判断问题：${question.title_zh}`);
+  };
+  mergeRuleSetQuestions(ruleSet.id, saveDecisionQuestion(decisionQuestionsForRuleSet(ruleSet.id), updatedQuestion));
+  state.ruleValidationErrors = [];
+  recordAudit("update", "decision_question", question.id, `更新判断问题：${updatedQuestion.title_zh}`);
   saveDb();
   render();
-  notify("判断问题和材料规则已保存。");
+  notify("判断问题和生成任务已保存。");
 }
 
-function moveCaqQuestion(id, direction) {
-  const questions = (db.caqQuestions || []).slice().sort((a, b) => (a.sort_order || 0) - (b.sort_order || 0));
-  const index = questions.findIndex((item) => item.id === id);
-  const nextIndex = index + direction;
-  if (index < 0 || nextIndex < 0 || nextIndex >= questions.length) return;
-  [questions[index], questions[nextIndex]] = [questions[nextIndex], questions[index]];
-  questions.forEach((question, questionIndex) => { question.sort_order = questionIndex + 1; });
-  db.caqQuestions = questions;
-  recordAudit("reorder", "caq_question", id, "调整 CAQ 判断问题顺序");
+function moveDecisionQuestionInDb(id, direction) {
+  const question = byId("decisionQuestions", id);
+  const ruleSet = byId("decisionRuleSets", question?.rule_set_id);
+  if (!question || !ruleSet || ruleSet.is_published) return;
+  mergeRuleSetQuestions(ruleSet.id, moveDecisionQuestion(decisionQuestionsForRuleSet(ruleSet.id), id, direction));
+  recordAudit("reorder", "decision_question", id, "调整判断问题顺序");
   saveDb();
   render();
 }
 
-function deleteCaqQuestion(id) {
-  const question = byId("caqQuestions", id);
+function visibilityUsesQuestion(rule, questionKey) {
+  if (!rule || !Object.keys(rule).length) return false;
+  if (Array.isArray(rule.all)) return rule.all.some((item) => visibilityUsesQuestion(item, questionKey));
+  if (Array.isArray(rule.any)) return rule.any.some((item) => visibilityUsesQuestion(item, questionKey));
+  return rule.key === questionKey;
+}
+
+function deleteDecisionQuestion(id) {
+  const question = byId("decisionQuestions", id);
+  const ruleSet = byId("decisionRuleSets", question?.rule_set_id);
+  if (!question || !ruleSet || ruleSet.is_published) return;
+  const questions = decisionQuestionsForRuleSet(ruleSet.id);
+  if (questions.some((item) => item.id !== id && visibilityUsesQuestion(item.visibility_rule, question.key))) {
+    notify("请先修改依赖这个问题的显示条件，再删除该问题。", "danger");
+    return;
+  }
   if (!question || !confirm(`删除判断问题“${question.title_zh}”？`)) return;
-  db.caqQuestions = (db.caqQuestions || []).filter((item) => item.id !== id);
-  db.caqQuestions.forEach((item, index) => {
-    item.sort_order = index + 1;
-    if (item.condition_field === question.key) {
-      item.condition_field = "";
-      item.condition_value = "";
-    }
-  });
-  state.selectedCaqQuestionId = db.caqQuestions[0]?.id || "";
-  recordAudit("delete", "caq_question", id, `删除 CAQ 判断问题：${question.title_zh}`);
+  const remaining = questions.filter((item) => item.id !== id);
+  remaining.forEach((item, index) => { item.sort_order = index + 1; });
+  mergeRuleSetQuestions(ruleSet.id, remaining);
+  state.selectedDecisionQuestionId = remaining[0]?.id || "";
+  state.ruleValidationErrors = [];
+  recordAudit("delete", "decision_question", id, `删除判断问题：${question.title_zh}`);
   saveDb();
   render();
-  notify("判断问题已删除，依赖它的显示条件已自动清除。");
+  notify("判断问题已删除。");
+}
+
+function createDecisionRuleDraft(ruleSetId) {
+  const sourceRuleSet = byId("decisionRuleSets", ruleSetId);
+  if (!sourceRuleSet || !sourceRuleSet.is_published) return;
+  const existingDraft = (db.decisionRuleSets || []).find((item) => item.case_type_code === sourceRuleSet.case_type_code && !item.is_published);
+  if (existingDraft) {
+    state.selectedRuleSetId = existingDraft.id;
+    state.selectedDecisionQuestionId = decisionQuestionsForRuleSet(existingDraft.id)[0]?.id || "";
+    state.ruleValidationErrors = [];
+    render();
+    notify("已打开现有草稿。");
+    return;
+  }
+  const draft = createRuleDraft({ ...sourceRuleSet, questions: decisionQuestionsForRuleSet(sourceRuleSet.id) });
+  const { questions, ...draftRow } = draft;
+  db.decisionRuleSets.push(draftRow);
+  db.decisionQuestions.push(...questions);
+  state.selectedRuleSetId = draft.id;
+  state.selectedDecisionQuestionId = questions[0]?.id || "";
+  state.ruleValidationErrors = [];
+  recordAudit("create", "decision_rule_set", draft.id, `创建 ${sourceRuleSet.case_type_code} 第 ${draft.version} 版草稿`);
+  saveDb();
+  render();
+  notify("下一版草稿已创建，可以开始修改。");
+}
+
+function publishDecisionRuleDraft(ruleSetId) {
+  const draftRow = byId("decisionRuleSets", ruleSetId);
+  if (!draftRow || draftRow.is_published) return;
+  const draft = { ...draftRow, questions: decisionQuestionsForRuleSet(draftRow.id) };
+  try {
+    const published = publishRuleDraft(draft, {
+      documentIds: new Set((db.documentTemplates || []).map((item) => item.id)),
+      informationFieldKeys: new Set((db.sections || []).flatMap((sectionItem) => (sectionItem.fields || []).map((fieldItem) => fieldItem.field_key)))
+    });
+    const { questions, ...publishedRow } = published;
+    Object.assign(draftRow, publishedRow);
+    const caseTypeItem = (db.caseTypes || []).find((item) => item.code === draftRow.case_type_code);
+    if (caseTypeItem) caseTypeItem.current_rule_set_id = draftRow.id;
+    state.ruleValidationErrors = [];
+    recordAudit("publish", "decision_rule_set", draftRow.id, `发布 ${draftRow.case_type_code} 第 ${draftRow.version} 版规则`);
+    saveDb();
+    render();
+    notify("规则已发布，新案件将使用这个版本。");
+  } catch (error) {
+    state.ruleValidationErrors = String(error.message || error).split("\n").filter(Boolean);
+    render();
+  }
 }
 
 function onEditCaseType(eventObj) {
@@ -4794,20 +4933,26 @@ function onEditCaseType(eventObj) {
   const item = byId("caseTypes", eventObj.target.dataset.id);
   if (!item) return;
   const fd = new FormData(eventObj.target);
-  item.code = "caq";
-  item.title_en = "CAQ";
-  item.title_zh = "CAQ";
-  item.sort_order = 1;
-  item.is_active = true;
   item.intake_flow = "decision-rules";
-  item.section_ids = fd.getAll("section_ids");
+  const baseInformationKeys = fd.getAll("base_information_field_keys");
+  const effectInformationKeys = (db.decisionRuleSets || [])
+    .filter((ruleSet) => ruleSet.case_type_code === item.code)
+    .flatMap((ruleSet) => decisionQuestionsForRuleSet(ruleSet.id))
+    .flatMap((question) => Object.values(question.effects || {}))
+    .flatMap((effect) => effect.information_field_keys || []);
+  item.base_information_field_keys = [...new Set(baseInformationKeys)];
+  item.information_field_keys = [...new Set([...fd.getAll("information_field_keys"), ...baseInformationKeys, ...effectInformationKeys])];
+  const informationKeys = new Set(item.information_field_keys);
+  item.section_ids = (db.sections || [])
+    .filter((sectionItem) => (sectionItem.fields || []).some((fieldItem) => informationKeys.has(fieldItem.field_key)))
+    .map((sectionItem) => sectionItem.id);
   item.base_document_ids = [...new Set(fd.getAll("base_document_ids"))];
   item.document_ids = [...new Set([...fd.getAll("document_ids"), ...item.base_document_ids])];
   item.updated_at = new Date().toISOString();
-  recordAudit("update", "case_type", item.id, "更新 CAQ 配置");
+  recordAudit("update", "case_type", item.id, `更新案件类型配置：${item.title_zh || item.code}`);
   saveDb();
   render();
-  notify("CAQ 配置已保存。");
+  notify("案件类型配置已保存。");
 }
 
 function onSaveSettings(eventObj) {
