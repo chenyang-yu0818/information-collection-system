@@ -6,8 +6,8 @@
   "scripts": {
     "start": "node server.mjs",
     "reset-admin-password": "node scripts/reset-admin-password.mjs",
-    "check": "node --check src/information-translations.js && node --check src/information-sections.js && node --check src/case-intake-rules.js && node --check src/case-type-catalog.js && node --check src/caq-intake.js && node --check src/app.js && node --check storage.mjs && node --check server.mjs && node --check scripts/bootstrap-deployment.mjs && node --check scripts/create-sanitized-seed.mjs && node --check scripts/reset-admin-password.mjs && node --check tests/case-intake-rules.mjs && node --check tests/caq-intake.mjs && node --check tests/auth-smoke.mjs && node --check tests/seed-smoke.mjs && sh -n scripts/backup.sh",
-    "test": "npm run check && node tests/case-intake-rules.mjs && node tests/caq-intake.mjs && node tests/auth-smoke.mjs && node tests/seed-smoke.mjs"
+    "check": "node --check src/information-translations.js && node --check src/information-sections.js && node --check src/case-intake-rules.js && node --check src/case-wizard-state.js && node --check src/case-type-catalog.js && node --check src/caq-intake.js && node --check src/app.js && node --check storage.mjs && node --check server.mjs && node --check scripts/bootstrap-deployment.mjs && node --check scripts/create-sanitized-seed.mjs && node --check scripts/reset-admin-password.mjs && node --check tests/case-intake-rules.mjs && node --check tests/case-wizard-state.mjs && node --check tests/caq-intake.mjs && node --check tests/auth-smoke.mjs && node --check tests/seed-smoke.mjs && sh -n scripts/backup.sh",
+    "test": "npm run check && node tests/case-intake-rules.mjs && node tests/case-wizard-state.mjs && node tests/caq-intake.mjs && node tests/auth-smoke.mjs && node tests/seed-smoke.mjs"
   },
   "dependencies": {
     "pg": "^8.22.0"

@@ -10,6 +10,7 @@ import {
   caseTypeCatalog,
   studyPermitAdditionalDocumentCatalog
 } from "./case-type-catalog.js";
+import { buildCaseWizardState } from "./case-wizard-state.js";
 import { informationCategories } from "./information-translations.js";
 
 const STORAGE_KEY = "ai_case_mgmt_phase1_mvp";
@@ -2023,12 +2024,13 @@ function renderClientDetail(id) {
 
 function renderCreateCase(preselectedCustomerId = "") {
   if (preselectedCustomerId && visibleCustomers().some((item) => item.id === preselectedCustomerId)) state.createCaseCustomerId = preselectedCustomerId;
-  const selectedType = db.caseTypes.find((item) => item.id === "ct-caq") || db.caseTypes.find((item) => item.is_active !== false);
+  const activeCaseTypes = db.caseTypes.filter((item) => item.is_active !== false).sort((a, b) => (a.sort_order || 0) - (b.sort_order || 0));
+  const selectedType = activeCaseTypes.find((item) => item.id === state.createCaseTypeId) || activeCaseTypes[0];
   state.createCaseTypeId = selectedType?.id || "";
   const customers = visibleCustomers();
   if (!customers.some((item) => item.id === state.createCaseCustomerId)) state.createCaseCustomerId = customers[0]?.id || "";
-  const intakeAnswers = defaultCaqIntakeAnswers();
-  const intakeResult = evaluateConfiguredCaqIntake(intakeAnswers);
+  const ruleSet = configuredDecisionRuleSet(selectedType);
+  const intakeResult = buildCaseWizardState(selectedType, ruleSet, {}, "").summary;
   const docs = (selectedType?.document_ids || [])
     .map((id) => byId("documentTemplates", id))
     .filter((item) => item && item.is_active !== false && !onlineFormDocumentIds().has(item.id));
@@ -2042,19 +2044,20 @@ function renderCreateCase(preselectedCustomerId = "") {
             </select>
           </label>
           <label>案件类型
-            <input type="hidden" name="case_type_id" value="${esc(selectedType?.id || "")}">
-            <input value="CAQ" disabled>
+            <select name="case_type_id" data-action="select-create-case-type" required>
+              ${activeCaseTypes.map((item) => `<option value="${item.id}" ${item.id === selectedType?.id ? "selected" : ""}>${esc(item.title_zh || item.code)}</option>`).join("")}
+            </select>
           </label>
           <label>截止日期<input name="due_date" type="date"></label>
           <label>负责顾问
             ${currentUser().role === "consultant" ? `<input type="hidden" name="assigned_consultant_id" value="${currentUser().id}"><input value="${esc(currentUser().name)}" disabled>` : `<select name="assigned_consultant_id">${activeConsultants().map((user) => `<option value="${user.id}">${esc(user.name)}</option>`).join("")}</select>`}
           </label>
         </div>
-        ${renderCaqIntake(intakeAnswers, intakeResult)}
-        <div data-caq-result class="is-hidden">
+        ${renderCaseIntakeWizard(selectedType, ruleSet)}
+        <div data-intake-result class="is-hidden">
           <div class="section-title"><div><h2>确认客户信息任务</h2><p class="muted">系统已从《联邦 CASE 信息表》和《SPECIAL 情况》中选出客户需要填写的问题。顾问刚才回答过的判断题不会再次询问客户。</p></div></div>
           ${renderCreateCaseInformationSelection(selectedType, new Set(intakeResult.informationFieldKeys || []))}
-          <div class="section-title"><div><h2>确认本案材料</h2><p class="muted">系统根据刚才的回答从材料汇总中勾选默认材料。完整 CAQ 材料库仍然保留，顾问可以继续手动勾选或取消。</p></div></div>
+          <div class="section-title"><div><h2>确认本案材料</h2><p class="muted">系统根据回答从该案件类型的完整材料库中生成默认清单。顾问可以继续手动勾选、取消或修改来源。</p></div></div>
           <table class="table create-case-docs">
             <thead><tr><th class="select-column">选择</th><th>材料</th><th>来源</th><th>初始状态</th><th>推荐依据</th></tr></thead>
             <tbody>
@@ -2068,48 +2071,53 @@ function renderCreateCase(preselectedCustomerId = "") {
   `;
 }
 
-function defaultCaqIntakeAnswers() {
-  return Object.fromEntries(configuredCaqQuestions().map((question) => [question.key, ""]));
+function configuredDecisionRuleSet(caseTypeItem) {
+  const ruleSet = db.decisionRuleSets.find((item) => item.id === caseTypeItem?.current_rule_set_id)
+    || db.decisionRuleSets.find((item) => item.case_type_code === caseTypeItem?.code && item.is_published);
+  return {
+    ...(ruleSet || {}),
+    questions: db.decisionQuestions
+      .filter((item) => item.rule_set_id === ruleSet?.id && item.is_active !== false)
+      .sort((a, b) => (a.sort_order || 0) - (b.sort_order || 0))
+  };
 }
 
-function renderCaqIntake(answers, result) {
-  const questions = configuredCaqQuestions();
-  const control = (question, unavailable = false) => {
-    const value = answers[question.key] || "";
-    const disabled = unavailable ? "disabled" : "";
-    if (question.type === "yes_no") {
-      return `<select name="intake_${question.key}" ${question.required ? "required" : ""} ${disabled}><option value="">请选择</option><option value="Yes" ${value === "Yes" ? "selected" : ""}>是</option><option value="No" ${value === "No" ? "selected" : ""}>否</option></select>`;
-    }
-    if (question.type === "select") {
-      return `<select name="intake_${question.key}" ${question.required ? "required" : ""} ${disabled}><option value="">请选择</option>${question.options.map(([optionValue, label]) => `<option value="${esc(optionValue)}" ${value === optionValue ? "selected" : ""}>${esc(label)}</option>`).join("")}</select>`;
-    }
-    return `<input name="intake_${question.key}" type="${question.type}" value="${esc(value)}" ${question.min ? `min="${question.min}"` : ""} ${question.required ? "required" : ""} ${disabled}>`;
-  };
-  return `<section class="case-intake caq-wizard" data-caq-intake>
+function renderDecisionQuestionControl(question, value = "") {
+  if (question.type === "yes_no") {
+    return `<select name="intake_${question.key}" ${question.required ? "required" : ""}><option value="">请选择</option><option value="Yes" ${value === "Yes" ? "selected" : ""}>是</option><option value="No" ${value === "No" ? "selected" : ""}>否</option></select>`;
+  }
+  if (question.type === "select") {
+    return `<select name="intake_${question.key}" ${question.required ? "required" : ""}><option value="">请选择</option>${(question.options || []).map((option) => `<option value="${esc(option.value)}" ${value === option.value ? "selected" : ""}>${esc(option.label_zh || option.value)}</option>`).join("")}</select>`;
+  }
+  return `<input name="intake_${question.key}" type="${question.type === "number" ? "number" : "text"}" value="${esc(value)}" ${question.min ? `min="${question.min}"` : ""} ${question.required ? "required" : ""}>`;
+}
+
+function renderCaseIntakeWizard(caseTypeItem, ruleSet) {
+  const wizard = buildCaseWizardState(caseTypeItem, ruleSet, {}, "");
+  return `<section class="case-intake caq-wizard" data-case-intake data-rule-set-id="${esc(ruleSet.id || "")}">
     <div class="caq-wizard-heading">
-      <div><h2>CAQ 顾问判断问题</h2><p class="muted">一次回答一个问题，完成后系统再生成材料清单。</p></div>
-      <strong data-caq-progress>第 1 题</strong>
+      <div><h2>${esc(caseTypeItem?.title_zh || "")} 顾问判断问题</h2><p class="muted">一次回答一个问题，完成后系统生成客户信息任务和材料清单。</p></div>
+      <strong data-intake-progress>第 1 题</strong>
     </div>
     <input type="hidden" name="intake_wizard_complete" value="">
-    <div class="caq-wizard-track"><span data-caq-progress-bar></span></div>
+    <div class="caq-wizard-track"><span data-intake-progress-bar></span></div>
     <div class="caq-wizard-questions">
-      ${questions.map((question, index) => {
-        const unavailable = Boolean(question.condition);
-        return `<label class="caq-wizard-question ${index === 0 ? "is-current" : "is-hidden"}" data-intake-question="${question.key}" data-intake-index="${index}" ${question.condition ? `data-intake-parent="${question.condition.key}" data-intake-value="${question.condition.value}"` : ""}>
-          <span class="caq-question-label">${esc(question.label)}</span>
-          ${question.help ? `<small>${esc(question.help)}</small>` : ""}
-          ${control(question, unavailable)}
+      ${(ruleSet.questions || []).map((question) => {
+        const isCurrent = question.key === wizard.currentQuestion?.key;
+        return `<label class="caq-wizard-question ${isCurrent ? "is-current" : "is-hidden"}" data-intake-question="${question.key}">
+          <span class="caq-question-label">${esc(question.title_zh || question.key)}</span>
+          ${question.help_zh ? `<small>${esc(question.help_zh)}</small>` : ""}
+          ${renderDecisionQuestionControl(question)}
         </label>`;
       }).join("")}
     </div>
     <div class="caq-wizard-actions">
-      <button type="button" class="secondary is-hidden" data-action="caq-back">上一题</button>
-      <button type="button" class="primary" data-action="caq-next">下一题</button>
+      <button type="button" class="secondary is-hidden" data-action="intake-back">上一题</button>
+      <button type="button" class="primary" data-action="intake-next">下一题</button>
     </div>
-    <div class="caq-wizard-summary is-hidden" data-caq-summary>
-      <div class="section-title"><div><h3>判断问题已完成</h3><p class="muted">请先核对回答，再确认系统生成的材料清单。</p></div><button type="button" class="secondary" data-action="caq-edit-answers">修改回答</button></div>
-      <dl data-caq-summary-list></dl>
-      <div class="funds-threshold"><span>建议的最低资金覆盖金额</span><strong data-funds-threshold>${Number(result.requiredFundsCad || 25000).toLocaleString("en-CA")} CAD</strong><small>学费加上按家庭人数计算的生活费，仅作材料收集提示，最终由顾问确认。</small></div>
+    <div class="caq-wizard-summary is-hidden" data-intake-summary>
+      <div class="section-title"><div><h3>判断问题已完成</h3><p class="muted">请核对回答，再确认系统生成的任务清单。</p></div><button type="button" class="secondary" data-action="intake-edit-answers">修改回答</button></div>
+      <dl data-intake-summary-list></dl>
     </div>
   </section>`;
 }
@@ -2165,6 +2173,7 @@ function renderCreateCaseDocumentRows(docs, recommendedIds = new Set(), reasons 
     const included = ruleMode ? recommendedIds.has(docItem.id) : true;
     const defaultSource = docItem.client_can_provide !== false ? "client" : "company";
     const defaultStatus = defaultSource === "company" ? "Company Preparing" : "Not Completed";
+    const configuredReason = Array.isArray(reasons[docItem.id]) ? reasons[docItem.id].join("；") : reasons[docItem.id];
     return `<tr data-create-doc-row="${docItem.id}" class="${included ? "recommended-row" : ""}">
       <td class="select-column"><input type="checkbox" name="include_${docItem.id}" data-create-doc-check="${docItem.id}" ${included ? "checked" : ""}></td>
       <td><strong>${esc(docItem.title_zh || docItem.title_en || docItem.code)}</strong>${docItem.reference_code ? ` <span class="reference-code">${esc(docItem.reference_code)}</span>` : ""}<br><span class="muted tiny">${esc(docItem.description_zh || docItem.description_en || "")}</span></td>
@@ -2175,7 +2184,7 @@ function renderCreateCaseDocumentRows(docs, recommendedIds = new Set(), reasons 
       <td><select name="status_${docItem.id}">
         ${["Not Completed", "Company Preparing"].map((status) => `<option value="${status}" ${defaultStatus === status ? "selected" : ""}>${documentStatusLabel(status)}</option>`).join("")}
       </select></td>
-      <td><span class="recommendation-reason" data-recommendation-reason="${docItem.id}">${esc(reasons[docItem.id] || (ruleMode ? "当前答案未自动要求，顾问可手动选择。" : docItem.description_zh || docItem.description_en || ""))}</span></td>
+      <td><span class="recommendation-reason" data-recommendation-reason="${docItem.id}">${esc(configuredReason || (included && ruleMode ? "该案件类型默认需要。" : ruleMode ? "当前答案未自动要求，顾问可手动选择。" : docItem.description_zh || docItem.description_en || ""))}</span></td>
       <input type="hidden" name="required_${docItem.id}" value="on">
       <input type="hidden" name="doc_${index}" value="${docItem.id}">
     </tr>`;
@@ -2254,7 +2263,7 @@ function renderCaseDetail(id) {
           <a href="#/portal/${esc(item.portal_token)}/welcome"><button>${L("open")}</button></a>
           <button data-action="copy-followup" data-case="${item.id}">复制客户提醒</button>
         </div>
-        ${item.intake_flow === CAQ_INTAKE_FLOW ? renderCaqIntakeSummary(item) : ""}
+        ${Object.keys(item.intake_answers || {}).length ? renderCaseIntakeSummary(item) : ""}
       </div>
       <div class="panel">
         <div class="section-title"><h2>案件设置</h2></div>
@@ -2289,22 +2298,23 @@ function renderCaseDetail(id) {
   `;
 }
 
-function renderCaqIntakeSummary(caseItem) {
+function renderCaseIntakeSummary(caseItem) {
   const answers = caseItem.intake_answers || {};
   const questions = caseItem.intake_question_snapshot || configuredCaqQuestions();
-  const result = { requiredFundsCad: caqFundsThreshold(answers.first_year_tuition, answers.canada_family_count) };
   return `<details class="case-intake-summary">
-    <summary>查看创建案件时的 CAQ 判断答案</summary>
+    <summary>查看创建案件时的顾问判断答案</summary>
     <dl>${questions.filter((question) => {
-      if (!question.condition) return answers[question.key] !== undefined;
+      if (answers[question.key] === undefined || answers[question.key] === "") return false;
+      if (question.visibility_rule) return true;
+      if (!question.condition) return true;
       return answers[question.condition.key] === question.condition.value;
     }).map((question) => {
       const raw = answers[question.key];
-      const option = question.options?.find(([value]) => value === raw);
-      const display = option?.[1] || (raw === "Yes" ? "是" : raw === "No" ? "否" : raw || "未填写");
-      return `<div><dt>${esc(question.label)}</dt><dd>${esc(display)}</dd></div>`;
+      const option = question.options?.find((candidate) => (Array.isArray(candidate) ? candidate[0] : candidate.value) === raw);
+      const display = (Array.isArray(option) ? option[1] : option?.label_zh) || (raw === "Yes" ? "是" : raw === "No" ? "否" : raw || "未填写");
+      return `<div><dt>${esc(question.title_zh || question.label || question.key)}</dt><dd>${esc(display)}</dd></div>`;
     }).join("")}</dl>
-    <p><strong>资金覆盖提示：</strong>${Number(result.requiredFundsCad || 25000).toLocaleString("en-CA")} CAD</p>
+    ${caseItem.case_type_id === "ct-caq" ? `<p><strong>资金覆盖提示：</strong>${Number(caqFundsThreshold(answers.first_year_tuition, answers.canada_family_count) || 25000).toLocaleString("en-CA")} CAD</p>` : ""}
   </details>`;
 }
 
@@ -3817,6 +3827,10 @@ function bindBackofficeForms() {
   document.querySelectorAll("[data-action='select-create-customer']").forEach((el) => el.addEventListener("change", (e) => {
     state.createCaseCustomerId = e.target.value;
   }));
+  document.querySelectorAll("[data-action='select-create-case-type']").forEach((el) => el.addEventListener("change", (eventObj) => {
+    state.createCaseTypeId = eventObj.target.value;
+    render();
+  }));
   document.querySelectorAll("[data-action='select-guide-doc']").forEach((el) => el.addEventListener("change", (e) => {
     state.guideDocId = e.target.value;
     render();
@@ -3853,15 +3867,17 @@ function bindBackofficeForms() {
     if (!status) return;
     status.value = e.target.value === "company" ? "Company Preparing" : "Not Completed";
   }));
-  document.querySelectorAll("[data-caq-intake] input, [data-caq-intake] select").forEach((el) => el.addEventListener("change", (eventObj) => {
+  document.querySelectorAll("[data-case-intake] input, [data-case-intake] select").forEach((el) => el.addEventListener("change", (eventObj) => {
     const form = eventObj.target.closest("form");
-    clearUnavailableCaqAnswers(form);
-    updateCaqIntakeRecommendations(eventObj);
-    if (eventObj.target.tagName === "SELECT" && eventObj.target.value) advanceCaqWizard(form);
+    updateCaseIntakeRecommendations(form);
+    if (eventObj.target.tagName === "SELECT" && eventObj.target.value) advanceCaseWizard(form);
   }));
-  document.querySelectorAll("[data-action='caq-next']").forEach((button) => button.addEventListener("click", () => advanceCaqWizard(button.closest("form"))));
-  document.querySelectorAll("[data-action='caq-back']").forEach((button) => button.addEventListener("click", () => goBackCaqWizard(button.closest("form"))));
-  document.querySelectorAll("[data-action='caq-edit-answers']").forEach((button) => button.addEventListener("click", () => showCaqWizardQuestion(button.closest("form"), configuredCaqQuestions()[0]?.key)));
+  document.querySelectorAll("[data-action='intake-next']").forEach((button) => button.addEventListener("click", () => advanceCaseWizard(button.closest("form"))));
+  document.querySelectorAll("[data-action='intake-back']").forEach((button) => button.addEventListener("click", () => goBackCaseWizard(button.closest("form"))));
+  document.querySelectorAll("[data-action='intake-edit-answers']").forEach((button) => button.addEventListener("click", () => {
+    const form = button.closest("form");
+    showCaseWizardQuestion(form, caseIntakeContext(form).ruleSet.questions[0]?.key);
+  }));
   document.querySelectorAll("[data-create-doc-check]").forEach((el) => el.addEventListener("change", () => {
     el.dataset.manual = "true";
     el.closest("[data-create-doc-row]")?.classList.toggle("recommended-row", el.checked);
@@ -3931,7 +3947,7 @@ function bindBackofficeForms() {
   document.querySelectorAll("[data-action='delete-guide']").forEach((button) => button.addEventListener("click", () => deleteGuide(button.dataset.id)));
   document.querySelectorAll("[data-action='delete-sample']").forEach((button) => button.addEventListener("click", () => deleteSample(button.dataset.id)));
   bindFieldSorting();
-  initializeCaqWizard(document.getElementById("create-case"));
+  initializeCaseWizard(document.getElementById("create-case"));
 }
 
 function bindPortalForms() {
@@ -4046,78 +4062,63 @@ function addRepeatInstance(button) {
   else updateRepeatButtonState(block);
 }
 
-function caqIntakeAnswersFromForm(form) {
-  const questions = configuredCaqQuestions();
-  const rawAnswers = {};
-  questions.forEach((question) => {
-    rawAnswers[question.key] = form.elements[`intake_${question.key}`]?.value || "";
-  });
-  const answers = {};
-  questions.forEach((question) => {
-    const applicable = !question.condition || rawAnswers[question.condition.key] === question.condition.value;
-    answers[question.key] = applicable ? rawAnswers[question.key] : "";
-  });
-  return answers;
+function caseIntakeContext(form) {
+  const caseTypeItem = byId("caseTypes", form.elements.case_type_id?.value);
+  return { caseTypeItem, ruleSet: configuredDecisionRuleSet(caseTypeItem) };
 }
 
-function applicableCaqQuestions(answers) {
-  return configuredCaqQuestions().filter((question) => !question.condition || answers[question.condition.key] === question.condition.value);
+function caseIntakeAnswersFromForm(form, ruleSet = caseIntakeContext(form).ruleSet) {
+  return Object.fromEntries((ruleSet.questions || []).map((question) => [
+    question.key,
+    form.elements[`intake_${question.key}`]?.value || ""
+  ]));
 }
 
-function caqAnswerLabel(question, value) {
+function caseIntakeAnswerLabel(question, value) {
   if (question.type === "yes_no") return value === "Yes" ? "是" : value === "No" ? "否" : "";
-  if (question.type === "select") return question.options.find(([optionValue]) => optionValue === value)?.[1] || value;
-  if (question.key === "first_year_tuition") return value ? `${Number(value).toLocaleString("en-CA")} CAD` : "";
+  if (question.type === "select") return question.options?.find((option) => option.value === value)?.label_zh || value;
+  if (question.type === "number") return value ? Number(value).toLocaleString("en-CA") : "";
   return value;
 }
 
-function clearUnavailableCaqAnswers(form) {
-  const questions = configuredCaqQuestions();
-  let changed = true;
-  while (changed) {
-    changed = false;
-    const answers = Object.fromEntries(questions.map((question) => [question.key, form.elements[`intake_${question.key}`]?.value || ""]));
-    questions.forEach((question) => {
-      if (!question.condition || answers[question.condition.key] === question.condition.value) return;
-      const control = form.elements[`intake_${question.key}`];
-      if (control?.value) {
-        control.value = "";
-        changed = true;
-      }
-    });
+function caseWizardStateFromForm(form, currentKey = form.dataset.intakeCurrentKey || "") {
+  const { caseTypeItem, ruleSet } = caseIntakeContext(form);
+  const wizard = buildCaseWizardState(caseTypeItem, ruleSet, caseIntakeAnswersFromForm(form, ruleSet), currentKey);
+  for (const question of ruleSet.questions || []) {
+    if (Object.hasOwn(wizard.answers, question.key)) continue;
+    const control = form.elements[`intake_${question.key}`];
+    if (control) control.value = "";
   }
+  return { caseTypeItem, ruleSet, wizard };
 }
 
-function showCaqWizardQuestion(form, questionKey) {
-  const questions = configuredCaqQuestions();
-  clearUnavailableCaqAnswers(form);
-  const answers = caqIntakeAnswersFromForm(form);
-  const applicable = applicableCaqQuestions(answers);
-  const question = applicable.find((item) => item.key === questionKey) || applicable[0];
+function showCaseWizardQuestion(form, questionKey) {
+  const { ruleSet, wizard } = caseWizardStateFromForm(form, questionKey);
+  const question = wizard.currentQuestion;
   if (!question) return;
-  form.dataset.caqCurrentKey = question.key;
+  form.dataset.intakeCurrentKey = question.key;
   form.elements.intake_wizard_complete.value = "";
-  form.querySelector("[data-caq-summary]")?.classList.add("is-hidden");
-  form.querySelector("[data-caq-result]")?.classList.add("is-hidden");
+  form.querySelector("[data-intake-summary]")?.classList.add("is-hidden");
+  form.querySelector("[data-intake-result]")?.classList.add("is-hidden");
   form.querySelector(".caq-wizard-actions")?.classList.remove("is-hidden");
   form.querySelectorAll("[data-intake-question]").forEach((label) => {
-    const item = questions.find((candidate) => candidate.key === label.dataset.intakeQuestion);
-    const isApplicable = applicable.some((candidate) => candidate.key === item?.key);
-    const isCurrent = item?.key === question.key;
+    const item = ruleSet.questions.find((candidate) => candidate.key === label.dataset.intakeQuestion);
+    const isApplicable = wizard.questions.some((candidate) => candidate.key === item?.key);
+    const isCurrent = item?.key === wizard.currentQuestion.key;
     label.classList.toggle("is-hidden", !isCurrent);
     label.classList.toggle("is-current", isCurrent);
     label.querySelectorAll("input, select").forEach((control) => {
       control.disabled = !isApplicable;
     });
   });
-  const index = applicable.findIndex((item) => item.key === question.key);
-  const progress = form.querySelector("[data-caq-progress]");
-  if (progress) progress.textContent = `第 ${index + 1} 题，共 ${applicable.length} 题`;
-  const bar = form.querySelector("[data-caq-progress-bar]");
-  if (bar) bar.style.width = `${Math.max(5, ((index + 1) / applicable.length) * 100)}%`;
-  form.querySelector("[data-action='caq-back']")?.classList.toggle("is-hidden", index === 0);
-  const nextButton = form.querySelector("[data-action='caq-next']");
-  if (nextButton) nextButton.textContent = index === applicable.length - 1 ? "生成任务清单" : "下一题";
+  const index = wizard.questions.findIndex((item) => item.key === wizard.currentQuestion.key);
+  const progress = form.querySelector("[data-intake-progress]");
+  if (progress) progress.textContent = `第 ${index + 1} 题，共 ${wizard.questions.length} 题`;
+  const bar = form.querySelector("[data-intake-progress-bar]");
+  if (bar) bar.style.width = `${Math.max(5, ((index + 1) / wizard.questions.length) * 100)}%`;
+  form.querySelector("[data-action='intake-back']")?.classList.toggle("is-hidden", !wizard.previousQuestion);
+  const nextButton = form.querySelector("[data-action='intake-next']");
+  if (nextButton) nextButton.textContent = wizard.nextQuestion ? "下一题" : "生成任务清单";
   labelFocus(form, question.key);
 }
 
@@ -4125,62 +4126,55 @@ function labelFocus(form, questionKey) {
   window.setTimeout(() => form.querySelector(`[data-intake-question="${questionKey}"] input, [data-intake-question="${questionKey}"] select`)?.focus(), 0);
 }
 
-function completeCaqWizard(form) {
-  const answers = caqIntakeAnswersFromForm(form);
-  const applicable = applicableCaqQuestions(answers);
-  const firstMissing = applicable.find((question) => !String(answers[question.key] || "").trim());
+function completeCaseWizard(form) {
+  const { wizard } = caseWizardStateFromForm(form);
+  const firstMissing = wizard.questions.find((question) => wizard.summary.missingRequiredKeys.includes(question.key));
   if (firstMissing) {
-    notify(`请先回答：${firstMissing.label}`, "danger");
-    showCaqWizardQuestion(form, firstMissing.key);
+    notify(`请先回答：${firstMissing.title_zh || firstMissing.key}`, "danger");
+    showCaseWizardQuestion(form, firstMissing.key);
     return;
   }
   form.elements.intake_wizard_complete.value = "yes";
   form.querySelectorAll("[data-intake-question]").forEach((label) => label.classList.add("is-hidden"));
   form.querySelector(".caq-wizard-actions")?.classList.add("is-hidden");
-  const summary = form.querySelector("[data-caq-summary]");
+  const summary = form.querySelector("[data-intake-summary]");
   summary?.classList.remove("is-hidden");
-  const summaryList = form.querySelector("[data-caq-summary-list]");
+  const summaryList = form.querySelector("[data-intake-summary-list]");
   if (summaryList) {
-    summaryList.innerHTML = applicable.map((question) => `<div><dt>${esc(question.label)}</dt><dd>${esc(caqAnswerLabel(question, answers[question.key]))}</dd></div>`).join("");
+    summaryList.innerHTML = wizard.questions.map((question) => `<div><dt>${esc(question.title_zh || question.key)}</dt><dd>${esc(caseIntakeAnswerLabel(question, wizard.answers[question.key]))}</dd></div>`).join("");
   }
-  form.querySelector("[data-caq-result]")?.classList.remove("is-hidden");
-  updateCaqIntakeRecommendations({ target: form });
-  form.querySelector("[data-caq-summary]")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  form.querySelector("[data-intake-result]")?.classList.remove("is-hidden");
+  updateCaseIntakeRecommendations(form);
+  summary?.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
-function advanceCaqWizard(form) {
-  const answers = caqIntakeAnswersFromForm(form);
-  const applicable = applicableCaqQuestions(answers);
-  const currentKey = form.dataset.caqCurrentKey || applicable[0]?.key;
-  const currentIndex = applicable.findIndex((question) => question.key === currentKey);
-  const currentQuestion = applicable[currentIndex];
-  if (!currentQuestion || !String(answers[currentQuestion.key] || "").trim()) {
+function advanceCaseWizard(form) {
+  const { wizard } = caseWizardStateFromForm(form);
+  const currentQuestion = wizard.currentQuestion;
+  if (!currentQuestion || !String(wizard.answers[currentQuestion.key] ?? "").trim()) {
     notify("请先回答当前问题。", "danger");
     return;
   }
-  const nextQuestion = applicable[currentIndex + 1];
-  if (nextQuestion) showCaqWizardQuestion(form, nextQuestion.key);
-  else completeCaqWizard(form);
+  if (wizard.nextQuestion) showCaseWizardQuestion(form, wizard.nextQuestion.key);
+  else completeCaseWizard(form);
 }
 
-function goBackCaqWizard(form) {
-  const answers = caqIntakeAnswersFromForm(form);
-  const applicable = applicableCaqQuestions(answers);
-  const currentIndex = applicable.findIndex((question) => question.key === form.dataset.caqCurrentKey);
-  showCaqWizardQuestion(form, applicable[Math.max(0, currentIndex - 1)]?.key || applicable[0]?.key);
+function goBackCaseWizard(form) {
+  const { wizard } = caseWizardStateFromForm(form);
+  showCaseWizardQuestion(form, wizard.previousQuestion?.key || wizard.questions[0]?.key);
 }
 
-function initializeCaqWizard(form) {
-  if (!form?.querySelector("[data-caq-intake]")) return;
-  showCaqWizardQuestion(form, configuredCaqQuestions()[0]?.key);
-  updateCaqIntakeRecommendations({ target: form });
+function initializeCaseWizard(form) {
+  if (!form?.querySelector("[data-case-intake]")) return;
+  const { ruleSet } = caseIntakeContext(form);
+  showCaseWizardQuestion(form, ruleSet.questions[0]?.key);
+  updateCaseIntakeRecommendations(form);
 }
 
-function updateCaqIntakeRecommendations(eventObj) {
-  const form = eventObj?.target?.closest?.("form") || (eventObj?.target?.matches?.("form") ? eventObj.target : document.getElementById("create-case"));
+function updateCaseIntakeRecommendations(form) {
   if (!form) return;
-  const normalizedAnswers = caqIntakeAnswersFromForm(form);
-  const result = evaluateConfiguredCaqIntake(normalizedAnswers);
+  const { wizard } = caseWizardStateFromForm(form);
+  const result = wizard.summary;
   const recommended = new Set(result.documentIds);
   const recommendedInformation = new Set(result.informationFieldKeys || []);
   form.querySelectorAll("[data-create-doc-check]").forEach((checkbox) => {
@@ -4189,7 +4183,7 @@ function updateCaqIntakeRecommendations(eventObj) {
     const row = checkbox.closest("[data-create-doc-row]");
     row?.classList.toggle("recommended-row", checkbox.checked);
     const reason = row?.querySelector(`[data-recommendation-reason="${docId}"]`);
-    if (reason) reason.textContent = result.reasons[docId] || "当前答案未自动要求，顾问可手动选择。";
+    if (reason) reason.textContent = (result.reasons[docId] || []).join("；") || (recommended.has(docId) ? "该案件类型默认需要。" : "当前答案未自动要求，顾问可手动选择。");
   });
   form.querySelectorAll("[data-create-info-check]").forEach((checkbox) => {
     const fieldKey = checkbox.dataset.createInfoCheck;
@@ -4197,8 +4191,6 @@ function updateCaqIntakeRecommendations(eventObj) {
     checkbox.closest("[data-create-info-row]")?.classList.toggle("is-recommended", checkbox.checked);
   });
   updateCreateInformationCounts(form);
-  const threshold = form.querySelector("[data-funds-threshold]");
-  if (threshold) threshold.textContent = `${Number(result.requiredFundsCad || 25000).toLocaleString("en-CA")} CAD`;
 }
 
 function updateCreateInformationCounts(form) {
@@ -4351,16 +4343,17 @@ function onCreateCase(eventObj) {
   const data = formData(form);
   const selectedType = byId("caseTypes", data.case_type_id);
   if (!selectedType) return;
-  if (selectedType.intake_flow === CAQ_INTAKE_FLOW && data.intake_wizard_complete !== "yes") {
-    notify("请先完成全部 CAQ 判断问题并生成材料清单。", "danger");
+  const ruleSet = configuredDecisionRuleSet(selectedType);
+  const intakeAnswers = caseIntakeAnswersFromForm(form, ruleSet);
+  const recommendation = buildCaseWizardState(selectedType, ruleSet, intakeAnswers).summary;
+  if (selectedType.intake_flow === "decision-rules" && (data.intake_wizard_complete !== "yes" || !recommendation.completed)) {
+    notify("请先完成全部顾问判断问题并生成任务清单。", "danger");
     return;
   }
   const availableDocIds = (selectedType.document_ids || []).filter((id) => !onlineFormDocumentIds().has(id));
   const docIds = availableDocIds.filter((docId) => data[`include_${docId}`] === "on");
   const submittedFormData = new FormData(form);
   const informationFieldKeys = expandInformationFieldDependencies(submittedFormData.getAll("include_info_field"));
-  const intakeAnswers = selectedType.intake_flow === CAQ_INTAKE_FLOW ? caqIntakeAnswersFromForm(form) : {};
-  const recommendation = selectedType.intake_flow === CAQ_INTAKE_FLOW ? evaluateConfiguredCaqIntake(intakeAnswers) : { documentIds: docIds, informationFieldKeys };
   if (!docIds.length) {
     notify("请至少勾选一项本案材料。", "danger");
     return;
@@ -4383,13 +4376,15 @@ function onCreateCase(eventObj) {
     storage_provider: "local",
     google_drive_folder_id: "",
     intake_flow: selectedType.intake_flow || "",
-    intake_answers: intakeAnswers,
-    intake_question_snapshot: configuredCaqQuestions().map(({ id, key, label, help, type, options, required, min, condition }) => ({
-      id, key, label, help, type, options, required, min, condition
-    })),
-    recommended_document_ids: recommendation.documentIds,
+    intake_answers: structuredClone(intakeAnswers),
+    decision_rule_set_id: ruleSet.id,
+    decision_rule_snapshot: structuredClone(ruleSet),
+    intake_question_snapshot: structuredClone(ruleSet.questions || []),
+    generated_document_ids: [...recommendation.documentIds],
+    recommended_document_ids: [...recommendation.documentIds],
+    generated_information_field_keys: [...recommendation.informationFieldKeys],
     information_field_keys: informationFieldKeys,
-    recommended_information_field_keys: recommendation.informationFieldKeys || [],
+    recommended_information_field_keys: [...recommendation.informationFieldKeys],
     created_at: new Date().toISOString(),
     updated_at: new Date().toISOString()
   };
@@ -4804,7 +4799,7 @@ function onEditCaseType(eventObj) {
   item.title_zh = "CAQ";
   item.sort_order = 1;
   item.is_active = true;
-  item.intake_flow = CAQ_INTAKE_FLOW;
+  item.intake_flow = "decision-rules";
   item.section_ids = fd.getAll("section_ids");
   item.base_document_ids = [...new Set(fd.getAll("base_document_ids"))];
   item.document_ids = [...new Set([...fd.getAll("document_ids"), ...item.base_document_ids])];
