@@ -11,6 +11,7 @@ import {
   studyPermitAdditionalDocumentCatalog
 } from "./case-type-catalog.js";
 import { buildCaseWizardState } from "./case-wizard-state.js";
+import { buildCaseTasks, replaceCurrentRequirementFile } from "./case-task-generation.js";
 import {
   createRuleDraft,
   moveDecisionQuestion,
@@ -2208,13 +2209,17 @@ function renderCreateCaseDocumentRows(docs, recommendedIds = new Set(), reasons 
 }
 
 function renderCreateCaseInformationSelection(caseTypeItem, recommendedKeys = new Set()) {
+  const availableKeys = caseTypeItem?.information_field_keys?.length
+    ? new Set(caseTypeItem.information_field_keys)
+    : null;
   const sections = (caseTypeItem?.section_ids || [])
     .map((sectionId) => byId("sections", sectionId))
     .filter((sectionItem) => sectionItem?.is_active !== false);
   const groups = groupedInformationSections(sections);
   const visibleFieldCount = groups.flatMap((group) => group.sections)
     .flatMap((sectionItem) => sectionItem.fields || [])
-    .filter((fieldItem) => fieldItem.is_active !== false && !CONSULTANT_PREFILL_FIELD_KEYS.has(fieldItem.field_key)).length;
+    .filter((fieldItem) => fieldItem.is_active !== false && !CONSULTANT_PREFILL_FIELD_KEYS.has(fieldItem.field_key))
+    .filter((fieldItem) => !availableKeys || availableKeys.has(fieldItem.field_key)).length;
   return `<div class="create-case-information">
     <div class="generated-task-count"><strong data-create-info-count>${[...recommendedKeys].filter((key) => !CONSULTANT_PREFILL_FIELD_KEYS.has(key)).length}</strong><span>个客户信息问题已选中</span></div>
     <details class="manual-task-adjustment">
@@ -2222,12 +2227,14 @@ function renderCreateCaseInformationSelection(caseTypeItem, recommendedKeys = ne
       <p class="muted">未命中的问题保持不选；如本案有特殊情况，顾问可以在这里补充。共 ${visibleFieldCount} 个可选问题。</p>
       ${groups.map((group) => {
         const groupFields = group.sections.flatMap((sectionItem) => (sectionItem.fields || [])
-          .filter((fieldItem) => fieldItem.is_active !== false && !CONSULTANT_PREFILL_FIELD_KEYS.has(fieldItem.field_key)));
+          .filter((fieldItem) => fieldItem.is_active !== false && !CONSULTANT_PREFILL_FIELD_KEYS.has(fieldItem.field_key))
+          .filter((fieldItem) => !availableKeys || availableKeys.has(fieldItem.field_key)));
         const selectedCount = groupFields.filter((fieldItem) => recommendedKeys.has(fieldItem.field_key)).length;
         return `<details class="config-selection-group"><summary>${esc(group.title_zh)} <span data-create-info-group-count>${selectedCount}/${groupFields.length}</span></summary>
           ${group.sections.map((sectionItem) => {
             const fields = (sectionItem.fields || [])
               .filter((fieldItem) => fieldItem.is_active !== false && !CONSULTANT_PREFILL_FIELD_KEYS.has(fieldItem.field_key))
+              .filter((fieldItem) => !availableKeys || availableKeys.has(fieldItem.field_key))
               .sort((a, b) => (a.sort_order || 0) - (b.sort_order || 0));
             if (!fields.length) return "";
             return `<div class="create-info-section"><h4>${esc(sectionItem.title_zh || sectionItem.title_en)}</h4><div class="check-grid">${fields.map((fieldItem) => `<label data-create-info-row="${esc(fieldItem.field_key)}" class="${recommendedKeys.has(fieldItem.field_key) ? "is-recommended" : ""}"><span><input type="checkbox" name="include_info_field" value="${esc(fieldItem.field_key)}" data-create-info-check="${esc(fieldItem.field_key)}" ${recommendedKeys.has(fieldItem.field_key) ? "checked" : ""}> ${esc(fieldItem.title_zh || fieldItem.title_en)}${fieldItem.source_refs?.length ? ` <small>${esc(fieldItem.source_refs.join(" / "))}</small>` : ""}</span></label>`).join("")}</div></div>`;
@@ -4410,10 +4417,15 @@ function onCreateCase(eventObj) {
     notify("请先完成全部顾问判断问题并生成任务清单。", "danger");
     return;
   }
-  const availableDocIds = (selectedType.document_ids || []).filter((id) => !onlineFormDocumentIds().has(id));
-  const docIds = availableDocIds.filter((docId) => data[`include_${docId}`] === "on");
   const submittedFormData = new FormData(form);
-  const informationFieldKeys = expandInformationFieldDependencies(submittedFormData.getAll("include_info_field"));
+  const availableDocIds = (selectedType.document_ids || []).filter((id) => !onlineFormDocumentIds().has(id));
+  const tasks = buildCaseTasks(selectedType, recommendation, {
+    enabledInformationFieldKeys: submittedFormData.getAll("include_info_field"),
+    enabledDocumentIds: availableDocIds.filter((docId) => data[`include_${docId}`] === "on")
+  }, { excludedInformationKeys: CONSULTANT_PREFILL_FIELD_KEYS });
+  const docIds = tasks.documentIds;
+  const informationFieldKeys = expandInformationFieldDependencies(tasks.informationFieldKeys)
+    .filter((fieldKey) => !CONSULTANT_PREFILL_FIELD_KEYS.has(fieldKey));
   if (!docIds.length) {
     notify("请至少勾选一项本案材料。", "danger");
     return;
@@ -4440,11 +4452,11 @@ function onCreateCase(eventObj) {
     decision_rule_set_id: ruleSet.id,
     decision_rule_snapshot: structuredClone(ruleSet),
     intake_question_snapshot: structuredClone(ruleSet.questions || []),
-    generated_document_ids: [...recommendation.documentIds],
-    recommended_document_ids: [...recommendation.documentIds],
-    generated_information_field_keys: [...recommendation.informationFieldKeys],
+    generated_document_ids: tasks.generatedDocumentIds,
+    recommended_document_ids: tasks.generatedDocumentIds,
+    generated_information_field_keys: tasks.generatedInformationFieldKeys,
     information_field_keys: informationFieldKeys,
-    recommended_information_field_keys: [...recommendation.informationFieldKeys],
+    recommended_information_field_keys: tasks.generatedInformationFieldKeys,
     created_at: new Date().toISOString(),
     updated_at: new Date().toISOString()
   };
@@ -5382,8 +5394,7 @@ async function handlePortalUpload(input, file) {
   try {
     const newFile = await uploadPortalBinary({ caseItem, requirementId: reqItem.id, documentTemplateId: docItem.id, normalizedFilename: normalized, file });
     const sharedFileIds = new Set(db.documentRequirements.filter((item) => item.id !== reqItem.id).map((item) => item.final_file_version_id).filter(Boolean));
-    db.fileVersions = db.fileVersions.filter((item) => item.requirement_id !== reqItem.id || sharedFileIds.has(item.id));
-    db.fileVersions.push(newFile);
+    db.fileVersions = replaceCurrentRequirementFile(db.fileVersions, reqItem.id, newFile, sharedFileIds);
     reqItem.final_file_version_id = newFile.id;
     reqItem.reused_from_file_id = null;
     reqItem.status = "Uploaded";
