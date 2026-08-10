@@ -12,7 +12,16 @@
       "section_ids": [
         "sec-personal",
         "sec-contact",
-        "sec-caq-details"
+        "sec-caq-details",
+        "sec-residence-family",
+        "sec-passport",
+        "sec-education",
+        "sec-employment",
+        "sec-background",
+        "sec-visit-details",
+        "sec-canada-entry",
+        "sec-study-details",
+        "sec-family-information"
       ],
       "document_ids": [
         "doc-passport",
@@ -62,7 +71,19 @@
       "title_en": "",
       "description_zh": "",
       "description_en": "",
-      "section_ids": [],
+      "section_ids": [
+        "sec-personal",
+        "sec-contact",
+        "sec-residence-family",
+        "sec-passport",
+        "sec-education",
+        "sec-employment",
+        "sec-background",
+        "sec-canada-entry",
+        "sec-study-details",
+        "sec-caq-details",
+        "sec-family-information"
+      ],
       "document_ids": [
         "doc-passport",
         "doc-photo",
@@ -94,7 +115,139 @@
       "base_document_ids": [
         "doc-study-permit-bank-balance-proof"
       ],
-      "base_information_field_keys": [],
+      "base_information_field_keys": [
+        "last_name",
+        "first_name",
+        "used_other_name",
+        "other_last_name",
+        "other_first_name",
+        "sex",
+        "date_of_birth",
+        "birth_city",
+        "birth_country",
+        "citizenship",
+        "marital_status",
+        "residential_apt",
+        "residential_street_no",
+        "residential_street_name",
+        "residential_city",
+        "residential_country",
+        "residential_province",
+        "residential_post_code",
+        "residential_district",
+        "mailing_same_as_residential",
+        "mailing_apt",
+        "mailing_street_no",
+        "mailing_street_name",
+        "mailing_city",
+        "mailing_country",
+        "mailing_province",
+        "mailing_post_code",
+        "mailing_district",
+        "phone_type",
+        "phone_number",
+        "has_fax",
+        "fax_number",
+        "email",
+        "current_residence_country",
+        "current_residence_status",
+        "current_residence_status_other",
+        "current_status_from",
+        "current_status_to",
+        "lived_other_country_5_years",
+        "previous_residence_1_country",
+        "previous_residence_1_status",
+        "previous_residence_1_status_other",
+        "previous_residence_1_from",
+        "previous_residence_1_to",
+        "marital_status_detail",
+        "current_relationship_date",
+        "current_partner_last_name",
+        "current_partner_first_name",
+        "had_previous_relationship",
+        "previous_partner_1_last_name",
+        "previous_partner_1_first_name",
+        "previous_partner_1_dob",
+        "previous_partner_1_type",
+        "previous_partner_1_from",
+        "previous_partner_1_to",
+        "passport_number",
+        "passport_country",
+        "passport_issue_date",
+        "passport_expiry_date",
+        "taiwan_mofa_passport",
+        "israeli_national_passport",
+        "has_national_id",
+        "national_id_number",
+        "national_id_country",
+        "national_id_issue_date",
+        "national_id_expiry_date",
+        "us_permanent_resident",
+        "us_pr_document_number",
+        "us_pr_expiry_date",
+        "native_language",
+        "official_language_ability",
+        "language_most_at_ease",
+        "has_language_test",
+        "has_post_secondary",
+        "education_from",
+        "education_to",
+        "education_field",
+        "education_city",
+        "education_school",
+        "education_country",
+        "education_province",
+        "activity_1_from",
+        "activity_1_to",
+        "activity_1_occupation",
+        "activity_1_employer",
+        "activity_1_city",
+        "activity_1_country",
+        "activity_1_province",
+        "tb_contact",
+        "medical_services_needed",
+        "medical_details",
+        "unauthorized_stay_study_work",
+        "visa_refusal_or_removal",
+        "previous_canada_application",
+        "immigration_history_details",
+        "criminal_offence",
+        "criminal_offence_details",
+        "military_or_security_service",
+        "military_service_details",
+        "violent_or_criminal_organization",
+        "ill_treatment_or_looting",
+        "security_background_details",
+        "future_contact_consent",
+        "original_entry_date",
+        "original_entry_city",
+        "original_entry_purpose",
+        "original_entry_purpose_other",
+        "latest_entry_different",
+        "latest_entry_date",
+        "latest_entry_city",
+        "study_school_name",
+        "study_level",
+        "study_field",
+        "study_school_province",
+        "study_school_city",
+        "study_school_address",
+        "study_dli_number",
+        "study_student_id",
+        "study_from",
+        "study_to",
+        "study_tuition",
+        "study_room_board",
+        "study_other_cost",
+        "study_available_funds",
+        "study_expenses_paid_by",
+        "study_expenses_paid_by_other",
+        "also_applying_work_permit",
+        "work_permit_type",
+        "has_pal_tal",
+        "pal_tal_document_number",
+        "pal_tal_expiry_date"
+      ],
       "intake_flow": "decision-rules",
       "current_rule_set_id": "rules-study_permit_post_secondary-v1",
       "is_active": true,
@@ -107,7 +260,19 @@
       "title_en": "",
       "description_zh": "",
       "description_en": "",
-      "section_ids": [],
+      "section_ids": [
+        "sec-personal",
+        "sec-contact",
+        "sec-residence-family",
+        "sec-passport",
+        "sec-education",
+        "sec-employment",
+        "sec-background",
+        "sec-canada-entry",
+        "sec-study-details",
+        "sec-caq-details",
+        "sec-family-information"
+      ],
       "document_ids": [
         "doc-passport",
         "doc-photo",
@@ -139,7 +304,139 @@
       "base_document_ids": [
         "doc-study-permit-bank-balance-proof"
       ],
-      "base_information_field_keys": [],
+      "base_information_field_keys": [
+        "last_name",
+        "first_name",
+        "used_other_name",
+        "other_last_name",
+        "other_first_name",
+        "sex",
+        "date_of_birth",
+        "birth_city",
+        "birth_country",
+        "citizenship",
+        "marital_status",
+        "residential_apt",
+        "residential_street_no",
+        "residential_street_name",
+        "residential_city",
+        "residential_country",
+        "residential_province",
+        "residential_post_code",
+        "residential_district",
+        "mailing_same_as_residential",
+        "mailing_apt",
+        "mailing_street_no",
+        "mailing_street_name",
+        "mailing_city",
+        "mailing_country",
+        "mailing_province",
+        "mailing_post_code",
+        "mailing_district",
+        "phone_type",
+        "phone_number",
+        "has_fax",
+        "fax_number",
+        "email",
+        "current_residence_country",
+        "current_residence_status",
+        "current_residence_status_other",
+        "current_status_from",
+        "current_status_to",
+        "lived_other_country_5_years",
+        "previous_residence_1_country",
+        "previous_residence_1_status",
+        "previous_residence_1_status_other",
+        "previous_residence_1_from",
+        "previous_residence_1_to",
+        "marital_status_detail",
+        "current_relationship_date",
+        "current_partner_last_name",
+        "current_partner_first_name",
+        "had_previous_relationship",
+        "previous_partner_1_last_name",
+        "previous_partner_1_first_name",
+        "previous_partner_1_dob",
+        "previous_partner_1_type",
+        "previous_partner_1_from",
+        "previous_partner_1_to",
+        "passport_number",
+        "passport_country",
+        "passport_issue_date",
+        "passport_expiry_date",
+        "taiwan_mofa_passport",
+        "israeli_national_passport",
+        "has_national_id",
+        "national_id_number",
+        "national_id_country",
+        "national_id_issue_date",
+        "national_id_expiry_date",
+        "us_permanent_resident",
+        "us_pr_document_number",
+        "us_pr_expiry_date",
+        "native_language",
+        "official_language_ability",
+        "language_most_at_ease",
+        "has_language_test",
+        "has_post_secondary",
+        "education_from",
+        "education_to",
+        "education_field",
+        "education_city",
+        "education_school",
+        "education_country",
+        "education_province",
+        "activity_1_from",
+        "activity_1_to",
+        "activity_1_occupation",
+        "activity_1_employer",
+        "activity_1_city",
+        "activity_1_country",
+        "activity_1_province",
+        "tb_contact",
+        "medical_services_needed",
+        "medical_details",
+        "unauthorized_stay_study_work",
+        "visa_refusal_or_removal",
+        "previous_canada_application",
+        "immigration_history_details",
+        "criminal_offence",
+        "criminal_offence_details",
+        "military_or_security_service",
+        "military_service_details",
+        "violent_or_criminal_organization",
+        "ill_treatment_or_looting",
+        "security_background_details",
+        "future_contact_consent",
+        "original_entry_date",
+        "original_entry_city",
+        "original_entry_purpose",
+        "original_entry_purpose_other",
+        "latest_entry_different",
+        "latest_entry_date",
+        "latest_entry_city",
+        "study_school_name",
+        "study_level",
+        "study_field",
+        "study_school_province",
+        "study_school_city",
+        "study_school_address",
+        "study_dli_number",
+        "study_student_id",
+        "study_from",
+        "study_to",
+        "study_tuition",
+        "study_room_board",
+        "study_other_cost",
+        "study_available_funds",
+        "study_expenses_paid_by",
+        "study_expenses_paid_by_other",
+        "also_applying_work_permit",
+        "work_permit_type",
+        "has_pal_tal",
+        "pal_tal_document_number",
+        "pal_tal_expiry_date"
+      ],
       "intake_flow": "decision-rules",
       "current_rule_set_id": "rules-study_permit_k12-v1",
       "is_active": true,
@@ -172,7 +469,10 @@
           "is_active": true,
           "sort_order": 1,
           "subsection_en": "Legal name",
-          "subsection_zh": "法定姓名"
+          "subsection_zh": "法定姓名",
+          "source_refs": [
+            "1.1"
+          ]
         },
         {
           "id": "ce6a2f2c-a50d-4a9a-a26f-75972fdc5793",
@@ -188,7 +488,10 @@
           "is_active": true,
           "sort_order": 2,
           "subsection_en": "Legal name",
-          "subsection_zh": "法定姓名"
+          "subsection_zh": "法定姓名",
+          "source_refs": [
+            "1.1"
+          ]
         },
         {
           "id": "4fe05572-fbab-492c-8f3e-0602bcf860f7",
@@ -215,7 +518,10 @@
           "is_active": true,
           "sort_order": 3,
           "subsection_en": "Other names",
-          "subsection_zh": "曾用名"
+          "subsection_zh": "曾用名",
+          "source_refs": [
+            "1.1"
+          ]
         },
         {
           "id": "a11862bc-cafc-421d-ad5c-90c40d507491",
@@ -233,7 +539,10 @@
           "subsection_en": "Other names",
           "subsection_zh": "曾用名",
           "condition_field": "used_other_name",
-          "condition_value": "Yes"
+          "condition_value": "Yes",
+          "source_refs": [
+            "1.1"
+          ]
         },
         {
           "id": "adb6907d-a857-4888-ab41-8d2100faef61",
@@ -251,7 +560,10 @@
           "subsection_en": "Other names",
           "subsection_zh": "曾用名",
           "condition_field": "used_other_name",
-          "condition_value": "Yes"
+          "condition_value": "Yes",
+          "source_refs": [
+            "1.1"
+          ]
         },
         {
           "id": "8de103ef-912b-4803-867a-96d4812244e5",
@@ -288,7 +600,10 @@
           "is_active": true,
           "sort_order": 6,
           "subsection_en": "Birth and identity",
-          "subsection_zh": "出生与身份"
+          "subsection_zh": "出生与身份",
+          "source_refs": [
+            "1.1"
+          ]
         },
         {
           "id": "06c8c74a-f3c4-4ffc-87e8-c92bf266404c",
@@ -304,7 +619,10 @@
           "is_active": true,
           "sort_order": 7,
           "subsection_en": "Birth and identity",
-          "subsection_zh": "出生与身份"
+          "subsection_zh": "出生与身份",
+          "source_refs": [
+            "1.1"
+          ]
         },
         {
           "id": "1a89cf33-9cb2-4ff2-93e4-02fc6bb0913a",
@@ -320,7 +638,10 @@
           "is_active": true,
           "sort_order": 8,
           "subsection_en": "Birth and identity",
-          "subsection_zh": "出生与身份"
+          "subsection_zh": "出生与身份",
+          "source_refs": [
+            "1.1"
+          ]
         },
         {
           "id": "d62cc574-658b-43b5-a294-4637e5af684e",
@@ -336,7 +657,10 @@
           "is_active": true,
           "sort_order": 9,
           "subsection_en": "Birth and identity",
-          "subsection_zh": "出生与身份"
+          "subsection_zh": "出生与身份",
+          "source_refs": [
+            "1.1"
+          ]
         },
         {
           "id": "2c754a28-408a-4f1d-b0cf-46266cb5f858",
@@ -352,7 +676,10 @@
           "is_active": true,
           "sort_order": 10,
           "subsection_en": "Birth and identity",
-          "subsection_zh": "出生与身份"
+          "subsection_zh": "出生与身份",
+          "source_refs": [
+            "1.1"
+          ]
         },
         {
           "id": "b06d82a1-4050-46ad-bcb5-d6f269e0dc0f",
@@ -409,7 +736,10 @@
           "is_active": true,
           "sort_order": 11,
           "subsection_en": "Birth and identity",
-          "subsection_zh": "出生与身份"
+          "subsection_zh": "出生与身份",
+          "source_refs": [
+            "1.1"
+          ]
         }
       ],
       "category_code": "federal-1",
@@ -442,7 +772,10 @@
           "is_active": true,
           "sort_order": 1,
           "subsection_en": "Current residential address",
-          "subsection_zh": "当前居住地址"
+          "subsection_zh": "当前居住地址",
+          "source_refs": [
+            "1.2"
+          ]
         },
         {
           "id": "9f1e84d0-41cc-472b-ba5f-035691b923bc",
@@ -458,7 +791,10 @@
           "is_active": true,
           "sort_order": 2,
           "subsection_en": "Current residential address",
-          "subsection_zh": "当前居住地址"
+          "subsection_zh": "当前居住地址",
+          "source_refs": [
+            "1.2"
+          ]
         },
         {
           "id": "d476249c-e489-44d5-a484-792c3c84374f",
@@ -474,7 +810,10 @@
           "is_active": true,
           "sort_order": 3,
           "subsection_en": "Current residential address",
-          "subsection_zh": "当前居住地址"
+          "subsection_zh": "当前居住地址",
+          "source_refs": [
+            "1.2"
+          ]
         },
         {
           "id": "71785fa0-ce90-47b6-88b7-a2f4b91b1bc9",
@@ -490,7 +829,10 @@
           "is_active": true,
           "sort_order": 4,
           "subsection_en": "Current residential address",
-          "subsection_zh": "当前居住地址"
+          "subsection_zh": "当前居住地址",
+          "source_refs": [
+            "1.2"
+          ]
         },
         {
           "id": "3d8d2fc3-6b1b-48df-bc99-5b6919296592",
@@ -506,7 +848,10 @@
           "is_active": true,
           "sort_order": 5,
           "subsection_en": "Current residential address",
-          "subsection_zh": "当前居住地址"
+          "subsection_zh": "当前居住地址",
+          "source_refs": [
+            "1.2"
+          ]
         },
         {
           "id": "a9e27b87-4195-4f5f-bb81-f48e52ea3915",
@@ -522,7 +867,10 @@
           "is_active": true,
           "sort_order": 6,
           "subsection_en": "Current residential address",
-          "subsection_zh": "当前居住地址"
+          "subsection_zh": "当前居住地址",
+          "source_refs": [
+            "1.2"
+          ]
         },
         {
           "id": "31122012-e576-42b0-b2db-3c8b58b4fff2",
@@ -538,7 +886,10 @@
           "is_active": true,
           "sort_order": 7,
           "subsection_en": "Current residential address",
-          "subsection_zh": "当前居住地址"
+          "subsection_zh": "当前居住地址",
+          "source_refs": [
+            "1.2"
+          ]
         },
         {
           "id": "bb068c19-deee-4d1a-840c-008b17ddb385",
@@ -554,7 +905,10 @@
           "is_active": true,
           "sort_order": 8,
           "subsection_en": "Current residential address",
-          "subsection_zh": "当前居住地址"
+          "subsection_zh": "当前居住地址",
+          "source_refs": [
+            "1.2"
+          ]
         },
         {
           "id": "299f79d2-5be5-4ef3-af67-715a9f32f10f",
@@ -581,7 +935,10 @@
           "is_active": true,
           "sort_order": 9,
           "subsection_en": "Mailing address",
-          "subsection_zh": "邮寄地址"
+          "subsection_zh": "邮寄地址",
+          "source_refs": [
+            "1.2"
+          ]
         },
         {
           "id": "c32ab1c0-ec39-402e-9125-4cb1d442ac6a",
@@ -599,7 +956,10 @@
           "subsection_en": "Mailing address",
           "subsection_zh": "邮寄地址",
           "condition_field": "mailing_same_as_residential",
-          "condition_value": "No"
+          "condition_value": "No",
+          "source_refs": [
+            "1.2"
+          ]
         },
         {
           "id": "d4d57ada-cb45-45c3-b1fc-8900efc49480",
@@ -617,7 +977,10 @@
           "subsection_en": "Mailing address",
           "subsection_zh": "邮寄地址",
           "condition_field": "mailing_same_as_residential",
-          "condition_value": "No"
+          "condition_value": "No",
+          "source_refs": [
+            "1.2"
+          ]
         },
         {
           "id": "282146ed-6c20-405c-8caf-f1d88785fb70",
@@ -635,7 +998,10 @@
           "subsection_en": "Mailing address",
           "subsection_zh": "邮寄地址",
           "condition_field": "mailing_same_as_residential",
-          "condition_value": "No"
+          "condition_value": "No",
+          "source_refs": [
+            "1.2"
+          ]
         },
         {
           "id": "06a962ca-3b21-4cf4-b052-b9ab0b46e09d",
@@ -653,7 +1019,10 @@
           "subsection_en": "Mailing address",
           "subsection_zh": "邮寄地址",
           "condition_field": "mailing_same_as_residential",
-          "condition_value": "No"
+          "condition_value": "No",
+          "source_refs": [
+            "1.2"
+          ]
         },
         {
           "id": "08f5da3f-248c-4c68-b814-2b621914e832",
@@ -671,7 +1040,10 @@
           "subsection_en": "Mailing address",
           "subsection_zh": "邮寄地址",
           "condition_field": "mailing_same_as_residential",
-          "condition_value": "No"
+          "condition_value": "No",
+          "source_refs": [
+            "1.2"
+          ]
         },
         {
           "id": "ba3dc0fd-1def-4ce4-8ccc-6c22a8b5f547",
@@ -689,7 +1061,10 @@
           "subsection_en": "Mailing address",
           "subsection_zh": "邮寄地址",
           "condition_field": "mailing_same_as_residential",
-          "condition_value": "No"
+          "condition_value": "No",
+          "source_refs": [
+            "1.2"
+          ]
         },
         {
           "id": "56aa8a0b-479b-4cf6-a019-687ea5671343",
@@ -707,7 +1082,10 @@
           "subsection_en": "Mailing address",
           "subsection_zh": "邮寄地址",
           "condition_field": "mailing_same_as_residential",
-          "condition_value": "No"
+          "condition_value": "No",
+          "source_refs": [
+            "1.2"
+          ]
         },
         {
           "id": "8301620c-31f0-40de-959f-3175b4dafa03",
@@ -725,7 +1103,10 @@
           "subsection_en": "Mailing address",
           "subsection_zh": "邮寄地址",
           "condition_field": "mailing_same_as_residential",
-          "condition_value": "No"
+          "condition_value": "No",
+          "source_refs": [
+            "1.2"
+          ]
         },
         {
           "id": "3d8b391d-b7f5-4448-a332-b298d07c4348",
@@ -757,7 +1138,10 @@
           "is_active": true,
           "sort_order": 18,
           "subsection_en": "Telephone and email",
-          "subsection_zh": "电话与电子邮箱"
+          "subsection_zh": "电话与电子邮箱",
+          "source_refs": [
+            "1.2"
+          ]
         },
         {
           "id": "750638dc-2b11-4708-8c14-53ea35d705eb",
@@ -773,7 +1157,10 @@
           "is_active": true,
           "sort_order": 19,
           "subsection_en": "Telephone and email",
-          "subsection_zh": "电话与电子邮箱"
+          "subsection_zh": "电话与电子邮箱",
+          "source_refs": [
+            "1.2"
+          ]
         },
         {
           "id": "a75cf11b-26d4-4852-839e-92a5ec47b820",
@@ -800,7 +1187,10 @@
           "is_active": true,
           "sort_order": 20,
           "subsection_en": "Telephone and email",
-          "subsection_zh": "电话与电子邮箱"
+          "subsection_zh": "电话与电子邮箱",
+          "source_refs": [
+            "1.2"
+          ]
         },
         {
           "id": "661552f6-618a-4838-b45a-38b7e90ad946",
@@ -818,7 +1208,10 @@
           "subsection_en": "Telephone and email",
           "subsection_zh": "电话与电子邮箱",
           "condition_field": "has_fax",
-          "condition_value": "Yes"
+          "condition_value": "Yes",
+          "source_refs": [
+            "1.2"
+          ]
         },
         {
           "id": "b52d6edf-d500-446c-b4e1-417df8a3907d",
@@ -834,7 +1227,10 @@
           "is_active": true,
           "sort_order": 22,
           "subsection_en": "Telephone and email",
-          "subsection_zh": "电话与电子邮箱"
+          "subsection_zh": "电话与电子邮箱",
+          "source_refs": [
+            "1.2"
+          ]
         }
       ],
       "category_code": "federal-1",
@@ -867,7 +1263,10 @@
           "is_active": true,
           "sort_order": 1,
           "subsection_en": "Current residence status",
-          "subsection_zh": "当前居留身份"
+          "subsection_zh": "当前居留身份",
+          "source_refs": [
+            "1.3"
+          ]
         },
         {
           "id": "916a63b6-82a7-4a7f-8e7d-c9f6ad477773",
@@ -929,7 +1328,10 @@
           "is_active": true,
           "sort_order": 2,
           "subsection_en": "Current residence status",
-          "subsection_zh": "当前居留身份"
+          "subsection_zh": "当前居留身份",
+          "source_refs": [
+            "1.3"
+          ]
         },
         {
           "id": "cef0e9af-8ab4-4bc8-b0c1-26ba542a3cf7",
@@ -947,7 +1349,10 @@
           "subsection_en": "Current residence status",
           "subsection_zh": "当前居留身份",
           "condition_field": "current_residence_status",
-          "condition_value": "Other"
+          "condition_value": "Other",
+          "source_refs": [
+            "1.3"
+          ]
         },
         {
           "id": "26643091-5a78-4310-a706-36b52b79bfc2",
@@ -965,7 +1370,10 @@
           "subsection_en": "Current residence status",
           "subsection_zh": "当前居留身份",
           "condition_field": "current_residence_status",
-          "condition_value": "Visitor|Worker|Student"
+          "condition_value": "Visitor|Worker|Student",
+          "source_refs": [
+            "1.3"
+          ]
         },
         {
           "id": "5e837a7e-6d7d-48fa-9e05-e17d952c216d",
@@ -983,7 +1391,10 @@
           "subsection_en": "Current residence status",
           "subsection_zh": "当前居留身份",
           "condition_field": "current_residence_status",
-          "condition_value": "Visitor|Worker|Student"
+          "condition_value": "Visitor|Worker|Student",
+          "source_refs": [
+            "1.3"
+          ]
         },
         {
           "id": "ff455745-e045-4936-89ac-92a701526600",
@@ -1010,7 +1421,10 @@
           "is_active": true,
           "sort_order": 6,
           "subsection_en": "Previous residence history",
-          "subsection_zh": "过去五年居住经历"
+          "subsection_zh": "过去五年居住经历",
+          "source_refs": [
+            "1.3"
+          ]
         },
         {
           "id": "7247ed71-332a-41cd-aa74-0e14d4682f7f",
@@ -1034,7 +1448,10 @@
           "repeat_label_zh": "过往居住经历",
           "repeat_base_key": "country",
           "repeat_min": 1,
-          "repeat_max": 10
+          "repeat_max": 10,
+          "source_refs": [
+            "1.3"
+          ]
         },
         {
           "id": "52a5674b-a040-4b01-aacb-c010fdfd3c55",
@@ -1104,7 +1521,10 @@
           "repeat_label_zh": "过往居住经历",
           "repeat_base_key": "status",
           "repeat_min": 1,
-          "repeat_max": 10
+          "repeat_max": 10,
+          "source_refs": [
+            "1.3"
+          ]
         },
         {
           "id": "09059327-f765-4e17-92a0-8b0d8561034f",
@@ -1130,7 +1550,10 @@
           "repeat_min": 1,
           "repeat_max": 10,
           "repeat_condition_base_key": "status",
-          "repeat_condition_value": "Other"
+          "repeat_condition_value": "Other",
+          "source_refs": [
+            "1.3"
+          ]
         },
         {
           "id": "a4eb4426-81e5-4383-9440-3508b9173575",
@@ -1154,7 +1577,10 @@
           "repeat_label_zh": "过往居住经历",
           "repeat_base_key": "from",
           "repeat_min": 1,
-          "repeat_max": 10
+          "repeat_max": 10,
+          "source_refs": [
+            "1.3"
+          ]
         },
         {
           "id": "28f8900d-9a8e-4c05-a583-ac14ea7e5078",
@@ -1178,7 +1604,10 @@
           "repeat_label_zh": "过往居住经历",
           "repeat_base_key": "to",
           "repeat_min": 1,
-          "repeat_max": 10
+          "repeat_max": 10,
+          "source_refs": [
+            "1.3"
+          ]
         },
         {
           "id": "25080b89-ad0f-4c58-a02a-d6ac5ac158e9",
@@ -1235,7 +1664,10 @@
           "is_active": true,
           "sort_order": 12,
           "subsection_en": "Current spouse or partner",
-          "subsection_zh": "当前配偶或伴侣"
+          "subsection_zh": "当前配偶或伴侣",
+          "source_refs": [
+            "1.4"
+          ]
         },
         {
           "id": "63b258e4-a673-4aa9-a463-f4c40bfd9850",
@@ -1253,7 +1685,10 @@
           "subsection_en": "Current spouse or partner",
           "subsection_zh": "当前配偶或伴侣",
           "condition_field": "marital_status_detail",
-          "condition_value": "Married|Common-law"
+          "condition_value": "Married|Common-law",
+          "source_refs": [
+            "1.4"
+          ]
         },
         {
           "id": "eb1e6300-f464-44eb-86bb-8079bbe69594",
@@ -1271,7 +1706,10 @@
           "subsection_en": "Current spouse or partner",
           "subsection_zh": "当前配偶或伴侣",
           "condition_field": "marital_status_detail",
-          "condition_value": "Married|Common-law"
+          "condition_value": "Married|Common-law",
+          "source_refs": [
+            "1.4"
+          ]
         },
         {
           "id": "4a73cdfc-9bdc-4107-9906-b42ff600bc25",
@@ -1289,7 +1727,10 @@
           "subsection_en": "Current spouse or partner",
           "subsection_zh": "当前配偶或伴侣",
           "condition_field": "marital_status_detail",
-          "condition_value": "Married|Common-law"
+          "condition_value": "Married|Common-law",
+          "source_refs": [
+            "1.4"
+          ]
         },
         {
           "id": "0e1a0853-2b71-4e4d-80cb-c6ade6037d96",
@@ -1316,7 +1757,10 @@
           "is_active": true,
           "sort_order": 16,
           "subsection_en": "Previous spouse or partner",
-          "subsection_zh": "以往配偶或伴侣"
+          "subsection_zh": "以往配偶或伴侣",
+          "source_refs": [
+            "1.4"
+          ]
         },
         {
           "id": "6ad24ced-a7d1-4dc2-8fd1-2921f5caf584",
@@ -1340,7 +1784,10 @@
           "repeat_label_zh": "以往婚姻或同居关系",
           "repeat_base_key": "last_name",
           "repeat_min": 1,
-          "repeat_max": 6
+          "repeat_max": 6,
+          "source_refs": [
+            "1.4"
+          ]
         },
         {
           "id": "1025c5ab-b590-48e3-a8cb-73fea67b58a7",
@@ -1364,7 +1811,10 @@
           "repeat_label_zh": "以往婚姻或同居关系",
           "repeat_base_key": "first_name",
           "repeat_min": 1,
-          "repeat_max": 6
+          "repeat_max": 6,
+          "source_refs": [
+            "1.4"
+          ]
         },
         {
           "id": "41d73859-8fb3-436a-833c-05377aa8da2a",
@@ -1388,7 +1838,10 @@
           "repeat_label_zh": "以往婚姻或同居关系",
           "repeat_base_key": "dob",
           "repeat_min": 1,
-          "repeat_max": 6
+          "repeat_max": 6,
+          "source_refs": [
+            "1.4"
+          ]
         },
         {
           "id": "19dfc7ce-c296-46f6-8d8b-526645aa4308",
@@ -1423,7 +1876,10 @@
           "repeat_label_zh": "以往婚姻或同居关系",
           "repeat_base_key": "type",
           "repeat_min": 1,
-          "repeat_max": 6
+          "repeat_max": 6,
+          "source_refs": [
+            "1.4"
+          ]
         },
         {
           "id": "ba0cc27b-fb24-4049-bc1c-a1afd869b743",
@@ -1447,7 +1903,10 @@
           "repeat_label_zh": "以往婚姻或同居关系",
           "repeat_base_key": "from",
           "repeat_min": 1,
-          "repeat_max": 6
+          "repeat_max": 6,
+          "source_refs": [
+            "1.4"
+          ]
         },
         {
           "id": "69366cff-4a62-482c-a292-690de823743e",
@@ -1471,7 +1930,10 @@
           "repeat_label_zh": "以往婚姻或同居关系",
           "repeat_base_key": "to",
           "repeat_min": 1,
-          "repeat_max": 6
+          "repeat_max": 6,
+          "source_refs": [
+            "1.4"
+          ]
         }
       ],
       "category_code": "federal-1",
@@ -1504,7 +1966,10 @@
           "is_active": true,
           "sort_order": 1,
           "subsection_en": "Passport",
-          "subsection_zh": "护照"
+          "subsection_zh": "护照",
+          "source_refs": [
+            "1.5"
+          ]
         },
         {
           "id": "dfeefbac-d6e0-4a18-a3a1-473816a08121",
@@ -1520,7 +1985,10 @@
           "is_active": true,
           "sort_order": 2,
           "subsection_en": "Passport",
-          "subsection_zh": "护照"
+          "subsection_zh": "护照",
+          "source_refs": [
+            "1.5"
+          ]
         },
         {
           "id": "feb867f9-81b4-4c5f-be1b-dfd6292e9e27",
@@ -1536,7 +2004,10 @@
           "is_active": true,
           "sort_order": 3,
           "subsection_en": "Passport",
-          "subsection_zh": "护照"
+          "subsection_zh": "护照",
+          "source_refs": [
+            "1.5"
+          ]
         },
         {
           "id": "03060fe9-7376-4bdd-bf9d-e4e0e27ba26f",
@@ -1552,7 +2023,10 @@
           "is_active": true,
           "sort_order": 4,
           "subsection_en": "Passport",
-          "subsection_zh": "护照"
+          "subsection_zh": "护照",
+          "source_refs": [
+            "1.5"
+          ]
         },
         {
           "id": "0f6e2752-41c5-480c-95ad-64a4ac757378",
@@ -1579,7 +2053,10 @@
           "is_active": true,
           "sort_order": 5,
           "subsection_en": "Passport",
-          "subsection_zh": "护照"
+          "subsection_zh": "护照",
+          "source_refs": [
+            "1.5"
+          ]
         },
         {
           "id": "257fcbe5-9e9d-4708-8fe7-e0c6ed1a3c86",
@@ -1606,7 +2083,10 @@
           "is_active": true,
           "sort_order": 6,
           "subsection_en": "Passport",
-          "subsection_zh": "护照"
+          "subsection_zh": "护照",
+          "source_refs": [
+            "1.5"
+          ]
         },
         {
           "id": "afceab9c-114f-4474-b7b5-b9909de52e21",
@@ -1633,7 +2113,10 @@
           "is_active": true,
           "sort_order": 7,
           "subsection_en": "National identity document",
-          "subsection_zh": "身份证件"
+          "subsection_zh": "身份证件",
+          "source_refs": [
+            "1.6"
+          ]
         },
         {
           "id": "5843aa6a-553a-4dbe-9aa2-c5b49c0ce65d",
@@ -1651,7 +2134,10 @@
           "subsection_en": "National identity document",
           "subsection_zh": "身份证件",
           "condition_field": "has_national_id",
-          "condition_value": "Yes"
+          "condition_value": "Yes",
+          "source_refs": [
+            "1.6"
+          ]
         },
         {
           "id": "06a4cc12-52d6-4957-ad52-260d13780599",
@@ -1669,7 +2155,10 @@
           "subsection_en": "National identity document",
           "subsection_zh": "身份证件",
           "condition_field": "has_national_id",
-          "condition_value": "Yes"
+          "condition_value": "Yes",
+          "source_refs": [
+            "1.6"
+          ]
         },
         {
           "id": "ecc8990f-bbbf-4239-be5a-efec892e961e",
@@ -1687,7 +2176,10 @@
           "subsection_en": "National identity document",
           "subsection_zh": "身份证件",
           "condition_field": "has_national_id",
-          "condition_value": "Yes"
+          "condition_value": "Yes",
+          "source_refs": [
+            "1.6"
+          ]
         },
         {
           "id": "7a11fe6b-8c72-478b-a507-c2d7dcddf036",
@@ -1705,7 +2197,10 @@
           "subsection_en": "National identity document",
           "subsection_zh": "身份证件",
           "condition_field": "has_national_id",
-          "condition_value": "Yes"
+          "condition_value": "Yes",
+          "source_refs": [
+            "1.6"
+          ]
         },
         {
           "id": "04adff81-8650-462d-ba4f-6bd6ec0a19cc",
@@ -1732,7 +2227,10 @@
           "is_active": true,
           "sort_order": 12,
           "subsection_en": "U.S. permanent resident card",
-          "subsection_zh": "美国永久居民卡"
+          "subsection_zh": "美国永久居民卡",
+          "source_refs": [
+            "1.7"
+          ]
         },
         {
           "id": "ed479fd7-752d-4271-ad1a-f8d20d7b9b71",
@@ -1750,7 +2248,10 @@
           "subsection_en": "U.S. permanent resident card",
           "subsection_zh": "美国永久居民卡",
           "condition_field": "us_permanent_resident",
-          "condition_value": "Yes"
+          "condition_value": "Yes",
+          "source_refs": [
+            "1.7"
+          ]
         },
         {
           "id": "56ee3a64-3cf2-4871-a57d-43ca9312550f",
@@ -1768,7 +2269,10 @@
           "subsection_en": "U.S. permanent resident card",
           "subsection_zh": "美国永久居民卡",
           "condition_field": "us_permanent_resident",
-          "condition_value": "Yes"
+          "condition_value": "Yes",
+          "source_refs": [
+            "1.7"
+          ]
         },
         {
           "id": "9d46e0ee-9855-4a15-8493-94bd29b3bb43",
@@ -1784,7 +2288,10 @@
           "is_active": true,
           "sort_order": 15,
           "subsection_en": "Language",
-          "subsection_zh": "语言"
+          "subsection_zh": "语言",
+          "source_refs": [
+            "1.8"
+          ]
         },
         {
           "id": "844bb49e-c3d2-4fe2-b65c-ed0f856f2a53",
@@ -1821,7 +2328,10 @@
           "is_active": true,
           "sort_order": 16,
           "subsection_en": "Language",
-          "subsection_zh": "语言"
+          "subsection_zh": "语言",
+          "source_refs": [
+            "1.8"
+          ]
         },
         {
           "id": "6ae5df96-9919-439e-b4b2-8085d5c845bb",
@@ -1850,7 +2360,10 @@
           "subsection_en": "Language",
           "subsection_zh": "语言",
           "condition_field": "official_language_ability",
-          "condition_value": "Both"
+          "condition_value": "Both",
+          "source_refs": [
+            "1.8"
+          ]
         },
         {
           "id": "d91a71a3-29c3-44bb-b100-adf6dd534c26",
@@ -1877,7 +2390,10 @@
           "is_active": true,
           "sort_order": 18,
           "subsection_en": "Language",
-          "subsection_zh": "语言"
+          "subsection_zh": "语言",
+          "source_refs": [
+            "1.8"
+          ]
         }
       ],
       "category_code": "federal-1",
@@ -1921,7 +2437,10 @@
           "is_active": true,
           "sort_order": 1,
           "subsection_en": "Post-secondary education",
-          "subsection_zh": "专上教育"
+          "subsection_zh": "专上教育",
+          "source_refs": [
+            "2.1"
+          ]
         },
         {
           "id": "5f3c9706-f768-47f7-a46b-028da354ab5f",
@@ -1939,7 +2458,10 @@
           "subsection_en": "Highest post-secondary education",
           "subsection_zh": "最高专上教育经历",
           "condition_field": "has_post_secondary",
-          "condition_value": "Yes"
+          "condition_value": "Yes",
+          "source_refs": [
+            "2.1"
+          ]
         },
         {
           "id": "f6e46621-7369-4eeb-b69d-89bd9afae3dc",
@@ -1957,7 +2479,10 @@
           "subsection_en": "Highest post-secondary education",
           "subsection_zh": "最高专上教育经历",
           "condition_field": "has_post_secondary",
-          "condition_value": "Yes"
+          "condition_value": "Yes",
+          "source_refs": [
+            "2.1"
+          ]
         },
         {
           "id": "9246625c-75bc-4364-aaed-ca56e224b4a7",
@@ -1975,7 +2500,10 @@
           "subsection_en": "Highest post-secondary education",
           "subsection_zh": "最高专上教育经历",
           "condition_field": "has_post_secondary",
-          "condition_value": "Yes"
+          "condition_value": "Yes",
+          "source_refs": [
+            "2.1"
+          ]
         },
         {
           "id": "623553d3-db4b-43d7-8bfd-47a8c6b3d9ed",
@@ -1993,7 +2521,10 @@
           "subsection_en": "Highest post-secondary education",
           "subsection_zh": "最高专上教育经历",
           "condition_field": "has_post_secondary",
-          "condition_value": "Yes"
+          "condition_value": "Yes",
+          "source_refs": [
+            "2.1"
+          ]
         },
         {
           "id": "4946b213-646d-44ae-a4b1-7c63523ab7ad",
@@ -2011,7 +2542,10 @@
           "subsection_en": "Highest post-secondary education",
           "subsection_zh": "最高专上教育经历",
           "condition_field": "has_post_secondary",
-          "condition_value": "Yes"
+          "condition_value": "Yes",
+          "source_refs": [
+            "2.1"
+          ]
         },
         {
           "id": "961591f0-10c3-46aa-8a97-716a035165ce",
@@ -2029,7 +2563,10 @@
           "subsection_en": "Highest post-secondary education",
           "subsection_zh": "最高专上教育经历",
           "condition_field": "has_post_secondary",
-          "condition_value": "Yes"
+          "condition_value": "Yes",
+          "source_refs": [
+            "2.1"
+          ]
         },
         {
           "id": "0cf3798d-65e0-43ad-bddb-0c2248491c47",
@@ -2047,7 +2584,10 @@
           "subsection_en": "Highest post-secondary education",
           "subsection_zh": "最高专上教育经历",
           "condition_field": "has_post_secondary",
-          "condition_value": "Yes"
+          "condition_value": "Yes",
+          "source_refs": [
+            "2.1"
+          ]
         }
       ],
       "category_code": "federal-2",
@@ -2086,7 +2626,10 @@
           "repeat_label_zh": "经历",
           "repeat_base_key": "from",
           "repeat_min": 1,
-          "repeat_max": 20
+          "repeat_max": 20,
+          "source_refs": [
+            "2.2"
+          ]
         },
         {
           "id": "db4db66a-b23d-4fad-a9f4-0d37e91d6202",
@@ -2108,7 +2651,10 @@
           "repeat_label_zh": "经历",
           "repeat_base_key": "to",
           "repeat_min": 1,
-          "repeat_max": 20
+          "repeat_max": 20,
+          "source_refs": [
+            "2.2"
+          ]
         },
         {
           "id": "986a2c70-19af-452c-a0b2-61e6c9cbed4d",
@@ -2130,7 +2676,10 @@
           "repeat_label_zh": "经历",
           "repeat_base_key": "occupation",
           "repeat_min": 1,
-          "repeat_max": 20
+          "repeat_max": 20,
+          "source_refs": [
+            "2.2"
+          ]
         },
         {
           "id": "27af1a5e-c4f7-41a3-b90c-8912c97d12b2",
@@ -2152,7 +2701,10 @@
           "repeat_label_zh": "经历",
           "repeat_base_key": "employer",
           "repeat_min": 1,
-          "repeat_max": 20
+          "repeat_max": 20,
+          "source_refs": [
+            "2.2"
+          ]
         },
         {
           "id": "1b1e27e1-d61f-42d0-9901-bbdad5016000",
@@ -2174,7 +2726,10 @@
           "repeat_label_zh": "经历",
           "repeat_base_key": "city",
           "repeat_min": 1,
-          "repeat_max": 20
+          "repeat_max": 20,
+          "source_refs": [
+            "2.2"
+          ]
         },
         {
           "id": "f3438f77-570f-42de-8d6c-af2054a6cf54",
@@ -2196,7 +2751,10 @@
           "repeat_label_zh": "经历",
           "repeat_base_key": "country",
           "repeat_min": 1,
-          "repeat_max": 20
+          "repeat_max": 20,
+          "source_refs": [
+            "2.2"
+          ]
         },
         {
           "id": "432f9593-b97d-4394-a16f-b29207c4e4a9",
@@ -2218,7 +2776,10 @@
           "repeat_label_zh": "经历",
           "repeat_base_key": "province",
           "repeat_min": 1,
-          "repeat_max": 20
+          "repeat_max": 20,
+          "source_refs": [
+            "2.2"
+          ]
         }
       ],
       "category_code": "federal-2",
@@ -2262,7 +2823,10 @@
           "is_active": true,
           "sort_order": 1,
           "subsection_en": "Medical history",
-          "subsection_zh": "医疗情况"
+          "subsection_zh": "医疗情况",
+          "source_refs": [
+            "3.1"
+          ]
         },
         {
           "id": "310c5653-ad40-4aab-8184-d497be1335e3",
@@ -2289,7 +2853,10 @@
           "is_active": true,
           "sort_order": 2,
           "subsection_en": "Medical history",
-          "subsection_zh": "医疗情况"
+          "subsection_zh": "医疗情况",
+          "source_refs": [
+            "3.1"
+          ]
         },
         {
           "id": "e86fa841-1648-4800-b697-328537da6392",
@@ -2307,7 +2874,10 @@
           "subsection_en": "Medical history",
           "subsection_zh": "医疗情况",
           "condition_field": "tb_contact,medical_services_needed",
-          "condition_value": "Yes"
+          "condition_value": "Yes",
+          "source_refs": [
+            "3.1"
+          ]
         },
         {
           "id": "1da38c62-ddf2-407d-93f2-d22976192216",
@@ -2334,7 +2904,10 @@
           "is_active": true,
           "sort_order": 4,
           "subsection_en": "Immigration history",
-          "subsection_zh": "移民记录"
+          "subsection_zh": "移民记录",
+          "source_refs": [
+            "3.2"
+          ]
         },
         {
           "id": "6d571c0c-1292-4e05-8166-8a67f69718ae",
@@ -2361,7 +2934,10 @@
           "is_active": true,
           "sort_order": 5,
           "subsection_en": "Immigration history",
-          "subsection_zh": "移民记录"
+          "subsection_zh": "移民记录",
+          "source_refs": [
+            "3.2"
+          ]
         },
         {
           "id": "3e89fc90-e42a-43ad-add9-bae833b8b2be",
@@ -2388,7 +2964,10 @@
           "is_active": true,
           "sort_order": 6,
           "subsection_en": "Immigration history",
-          "subsection_zh": "移民记录"
+          "subsection_zh": "移民记录",
+          "source_refs": [
+            "3.2"
+          ]
         },
         {
           "id": "2b3e4097-2321-485b-9f45-f5095f74aaca",
@@ -2406,7 +2985,10 @@
           "subsection_en": "Immigration history",
           "subsection_zh": "移民记录",
           "condition_field": "unauthorized_stay_study_work,visa_refusal_or_removal,previous_canada_application",
-          "condition_value": "Yes"
+          "condition_value": "Yes",
+          "source_refs": [
+            "3.2"
+          ]
         },
         {
           "id": "c500fe48-af91-4892-bc44-71ffefd2cac8",
@@ -2433,7 +3015,10 @@
           "is_active": true,
           "sort_order": 8,
           "subsection_en": "Criminal history",
-          "subsection_zh": "刑事记录"
+          "subsection_zh": "刑事记录",
+          "source_refs": [
+            "3.3"
+          ]
         },
         {
           "id": "6e98f9a5-cb3b-46fc-be76-af2230a9fbfc",
@@ -2451,7 +3036,10 @@
           "subsection_en": "Criminal history",
           "subsection_zh": "刑事记录",
           "condition_field": "criminal_offence",
-          "condition_value": "Yes"
+          "condition_value": "Yes",
+          "source_refs": [
+            "3.3"
+          ]
         },
         {
           "id": "0f1fcc58-b7c4-4f18-b1fb-631292e16995",
@@ -2478,7 +3066,12 @@
           "is_active": true,
           "sort_order": 10,
           "subsection_en": "Military and security",
-          "subsection_zh": "军事与安全"
+          "subsection_zh": "军事与安全",
+          "source_refs": [
+            "3.4",
+            "3.5",
+            "3.6"
+          ]
         },
         {
           "id": "424d3c8f-8fbf-44ee-be20-44ca73c99816",
@@ -2496,7 +3089,12 @@
           "subsection_en": "Military and security",
           "subsection_zh": "军事与安全",
           "condition_field": "military_or_security_service",
-          "condition_value": "Yes"
+          "condition_value": "Yes",
+          "source_refs": [
+            "3.4",
+            "3.5",
+            "3.6"
+          ]
         },
         {
           "id": "10b6c893-7517-49e3-bb08-67c6bf1cf900",
@@ -2523,7 +3121,12 @@
           "is_active": true,
           "sort_order": 12,
           "subsection_en": "Military and security",
-          "subsection_zh": "军事与安全"
+          "subsection_zh": "军事与安全",
+          "source_refs": [
+            "3.4",
+            "3.5",
+            "3.6"
+          ]
         },
         {
           "id": "c59f3b98-5698-4bf3-bd6c-6314cb263b94",
@@ -2550,7 +3153,12 @@
           "is_active": true,
           "sort_order": 13,
           "subsection_en": "Military and security",
-          "subsection_zh": "军事与安全"
+          "subsection_zh": "军事与安全",
+          "source_refs": [
+            "3.4",
+            "3.5",
+            "3.6"
+          ]
         },
         {
           "id": "3be2911e-7e15-45ee-ae04-5060fcdeb342",
@@ -2568,7 +3176,12 @@
           "subsection_en": "Military and security",
           "subsection_zh": "军事与安全",
           "condition_field": "violent_or_criminal_organization,ill_treatment_or_looting",
-          "condition_value": "Yes"
+          "condition_value": "Yes",
+          "source_refs": [
+            "3.4",
+            "3.5",
+            "3.6"
+          ]
         },
         {
           "id": "9e88415e-e2b5-4f24-a7af-4436a6d6a5e6",
@@ -2595,7 +3208,10 @@
           "is_active": true,
           "sort_order": 15,
           "subsection_en": "Consent",
-          "subsection_zh": "联系授权"
+          "subsection_zh": "联系授权",
+          "source_refs": [
+            "3.7"
+          ]
         }
       ],
       "category_code": "federal-3",
@@ -2674,7 +3290,10 @@
           "is_active": true,
           "sort_order": 1,
           "subsection_en": "Purpose and dates",
-          "subsection_zh": "访问目的与日期"
+          "subsection_zh": "访问目的与日期",
+          "source_refs": [
+            "4.1"
+          ]
         },
         {
           "id": "ca6add7b-977e-4774-96ce-09da72983510",
@@ -2692,7 +3311,10 @@
           "subsection_en": "Purpose and dates",
           "subsection_zh": "访问目的与日期",
           "condition_field": "visit_purpose",
-          "condition_value": "Other"
+          "condition_value": "Other",
+          "source_refs": [
+            "4.1"
+          ]
         },
         {
           "id": "73e7f5b2-4ded-4105-8152-946ffdd41ba1",
@@ -2708,7 +3330,10 @@
           "is_active": true,
           "sort_order": 3,
           "subsection_en": "Purpose and dates",
-          "subsection_zh": "访问目的与日期"
+          "subsection_zh": "访问目的与日期",
+          "source_refs": [
+            "4.1"
+          ]
         },
         {
           "id": "04c43f4a-e04b-46a4-9cd2-49af3a19fc4c",
@@ -2724,7 +3349,10 @@
           "is_active": true,
           "sort_order": 4,
           "subsection_en": "Purpose and dates",
-          "subsection_zh": "访问目的与日期"
+          "subsection_zh": "访问目的与日期",
+          "source_refs": [
+            "4.1"
+          ]
         },
         {
           "id": "5a641d51-9deb-4c0f-83ec-dcdddaee32e2",
@@ -2746,7 +3374,10 @@
           "repeat_label_zh": "联系人或机构",
           "repeat_base_key": "name",
           "repeat_min": 1,
-          "repeat_max": 10
+          "repeat_max": 10,
+          "source_refs": [
+            "4.1"
+          ]
         },
         {
           "id": "ae969762-c53e-466e-b63b-0d5b86bb1adf",
@@ -2768,7 +3399,10 @@
           "repeat_label_zh": "联系人或机构",
           "repeat_base_key": "relationship",
           "repeat_min": 1,
-          "repeat_max": 10
+          "repeat_max": 10,
+          "source_refs": [
+            "4.1"
+          ]
         },
         {
           "id": "a1ab3695-e62d-43c7-b611-d678ac8389be",
@@ -2790,7 +3424,10 @@
           "repeat_label_zh": "联系人或机构",
           "repeat_base_key": "address",
           "repeat_min": 1,
-          "repeat_max": 10
+          "repeat_max": 10,
+          "source_refs": [
+            "4.1"
+          ]
         }
       ],
       "category_code": "federal-4",
@@ -2823,7 +3460,10 @@
           "is_active": true,
           "sort_order": 1,
           "subsection_en": "Original entry",
-          "subsection_zh": "首次入境"
+          "subsection_zh": "首次入境",
+          "source_refs": [
+            "4.2"
+          ]
         },
         {
           "id": "01693409-a610-41f6-ac03-04f2993f699d",
@@ -2839,7 +3479,10 @@
           "is_active": true,
           "sort_order": 2,
           "subsection_en": "Original entry",
-          "subsection_zh": "首次入境"
+          "subsection_zh": "首次入境",
+          "source_refs": [
+            "4.2"
+          ]
         },
         {
           "id": "a4225afc-cd2e-4ce5-8d55-ce3eeceda08e",
@@ -2886,7 +3529,10 @@
           "is_active": true,
           "sort_order": 3,
           "subsection_en": "Original entry",
-          "subsection_zh": "首次入境"
+          "subsection_zh": "首次入境",
+          "source_refs": [
+            "4.2"
+          ]
         },
         {
           "id": "38c6fe50-f570-42df-8533-61bbfa9e2fdb",
@@ -2904,7 +3550,10 @@
           "subsection_en": "Original entry",
           "subsection_zh": "首次入境",
           "condition_field": "original_entry_purpose",
-          "condition_value": "Other"
+          "condition_value": "Other",
+          "source_refs": [
+            "4.2"
+          ]
         },
         {
           "id": "57aea13d-e7a3-4370-b57d-d2ce94814b68",
@@ -2931,7 +3580,10 @@
           "is_active": true,
           "sort_order": 5,
           "subsection_en": "Most recent entry",
-          "subsection_zh": "最近一次入境"
+          "subsection_zh": "最近一次入境",
+          "source_refs": [
+            "4.2"
+          ]
         },
         {
           "id": "16bd9a65-6cde-426f-bdf6-a3cd113763f3",
@@ -2949,7 +3601,10 @@
           "subsection_en": "Most recent entry",
           "subsection_zh": "最近一次入境",
           "condition_field": "latest_entry_different",
-          "condition_value": "Yes"
+          "condition_value": "Yes",
+          "source_refs": [
+            "4.2"
+          ]
         },
         {
           "id": "558d3e21-7e78-4de2-8300-a671c5059cd9",
@@ -2967,7 +3622,10 @@
           "subsection_en": "Most recent entry",
           "subsection_zh": "最近一次入境",
           "condition_field": "latest_entry_different",
-          "condition_value": "Yes"
+          "condition_value": "Yes",
+          "source_refs": [
+            "4.2"
+          ]
         }
       ],
       "category_code": "federal-4",
@@ -3000,7 +3658,10 @@
           "is_active": true,
           "sort_order": 1,
           "subsection_en": "School and program",
-          "subsection_zh": "学校与课程"
+          "subsection_zh": "学校与课程",
+          "source_refs": [
+            "4.3"
+          ]
         },
         {
           "id": "602f956c-f76f-40ee-8a95-8ec1eafa6bab",
@@ -3102,7 +3763,10 @@
           "is_active": true,
           "sort_order": 2,
           "subsection_en": "School and program",
-          "subsection_zh": "学校与课程"
+          "subsection_zh": "学校与课程",
+          "source_refs": [
+            "4.3"
+          ]
         },
         {
           "id": "ba6e7264-e3de-4d2c-a318-7ecde700b4a2",
@@ -3118,7 +3782,10 @@
           "is_active": true,
           "sort_order": 3,
           "subsection_en": "School and program",
-          "subsection_zh": "学校与课程"
+          "subsection_zh": "学校与课程",
+          "source_refs": [
+            "4.3"
+          ]
         },
         {
           "id": "05994005-8d02-4065-84cc-8db8668fa556",
@@ -3134,7 +3801,10 @@
           "is_active": true,
           "sort_order": 4,
           "subsection_en": "School address",
-          "subsection_zh": "学校地址"
+          "subsection_zh": "学校地址",
+          "source_refs": [
+            "4.3"
+          ]
         },
         {
           "id": "0c14c4c2-102b-47e1-81a2-2eb82df4a275",
@@ -3150,7 +3820,10 @@
           "is_active": true,
           "sort_order": 5,
           "subsection_en": "School address",
-          "subsection_zh": "学校地址"
+          "subsection_zh": "学校地址",
+          "source_refs": [
+            "4.3"
+          ]
         },
         {
           "id": "92d1edbd-c13e-4ac7-9a92-5c388223e9c2",
@@ -3166,7 +3839,10 @@
           "is_active": true,
           "sort_order": 6,
           "subsection_en": "School address",
-          "subsection_zh": "学校地址"
+          "subsection_zh": "学校地址",
+          "source_refs": [
+            "4.3"
+          ]
         },
         {
           "id": "815644fb-38c8-49ba-9f41-fba78ab32af2",
@@ -3182,7 +3858,10 @@
           "is_active": true,
           "sort_order": 7,
           "subsection_en": "School and program",
-          "subsection_zh": "学校与课程"
+          "subsection_zh": "学校与课程",
+          "source_refs": [
+            "4.3"
+          ]
         },
         {
           "id": "f7e1255d-0a08-41e5-9388-1ff57584e6e7",
@@ -3198,7 +3877,10 @@
           "is_active": true,
           "sort_order": 8,
           "subsection_en": "School and program",
-          "subsection_zh": "学校与课程"
+          "subsection_zh": "学校与课程",
+          "source_refs": [
+            "4.3"
+          ]
         },
         {
           "id": "5d246469-2ac6-46d2-8730-0df16c46072a",
@@ -3214,7 +3896,10 @@
           "is_active": true,
           "sort_order": 9,
           "subsection_en": "Study period and costs",
-          "subsection_zh": "学习期间与费用"
+          "subsection_zh": "学习期间与费用",
+          "source_refs": [
+            "4.3"
+          ]
         },
         {
           "id": "b3abf350-09c9-44c7-a387-320454121204",
@@ -3230,7 +3915,10 @@
           "is_active": true,
           "sort_order": 10,
           "subsection_en": "Study period and costs",
-          "subsection_zh": "学习期间与费用"
+          "subsection_zh": "学习期间与费用",
+          "source_refs": [
+            "4.3"
+          ]
         },
         {
           "id": "ff6490b0-86e6-4b4e-94d7-7c9546fec510",
@@ -3246,7 +3934,10 @@
           "is_active": true,
           "sort_order": 11,
           "subsection_en": "Study period and costs",
-          "subsection_zh": "学习期间与费用"
+          "subsection_zh": "学习期间与费用",
+          "source_refs": [
+            "4.3"
+          ]
         },
         {
           "id": "89c01dfc-50cd-429c-85d2-fa3abe8408c2",
@@ -3262,7 +3953,10 @@
           "is_active": true,
           "sort_order": 12,
           "subsection_en": "Study period and costs",
-          "subsection_zh": "学习期间与费用"
+          "subsection_zh": "学习期间与费用",
+          "source_refs": [
+            "4.3"
+          ]
         },
         {
           "id": "0e1ff02d-cf53-4401-a41f-f7f9b162aaf9",
@@ -3278,7 +3972,10 @@
           "is_active": true,
           "sort_order": 13,
           "subsection_en": "Study period and costs",
-          "subsection_zh": "学习期间与费用"
+          "subsection_zh": "学习期间与费用",
+          "source_refs": [
+            "4.3"
+          ]
         },
         {
           "id": "1f0b9b34-b140-4c74-93a7-9f32a8d4ed92",
@@ -3294,7 +3991,10 @@
           "is_active": true,
           "sort_order": 14,
           "subsection_en": "Funding and permits",
-          "subsection_zh": "资金与许可"
+          "subsection_zh": "资金与许可",
+          "source_refs": [
+            "4.3"
+          ]
         },
         {
           "id": "c3bf8b9a-19aa-426c-a22c-d9c3dafc0d86",
@@ -3326,7 +4026,10 @@
           "is_active": true,
           "sort_order": 15,
           "subsection_en": "Funding and permits",
-          "subsection_zh": "资金与许可"
+          "subsection_zh": "资金与许可",
+          "source_refs": [
+            "4.3"
+          ]
         },
         {
           "id": "cd58bad2-a614-47f2-9491-2163ba66eaa2",
@@ -3344,7 +4047,10 @@
           "subsection_en": "Funding and permits",
           "subsection_zh": "资金与许可",
           "condition_field": "study_expenses_paid_by",
-          "condition_value": "Other"
+          "condition_value": "Other",
+          "source_refs": [
+            "4.3"
+          ]
         },
         {
           "id": "724a5a22-716b-4804-8276-f10aa74ca6e5",
@@ -3371,7 +4077,10 @@
           "is_active": true,
           "sort_order": 17,
           "subsection_en": "Funding and permits",
-          "subsection_zh": "资金与许可"
+          "subsection_zh": "资金与许可",
+          "source_refs": [
+            "4.3"
+          ]
         },
         {
           "id": "393d88e6-39a6-463e-ac72-7464f3ad9361",
@@ -3405,7 +4114,10 @@
           "subsection_en": "Funding and permits",
           "subsection_zh": "资金与许可",
           "condition_field": "also_applying_work_permit",
-          "condition_value": "Yes"
+          "condition_value": "Yes",
+          "source_refs": [
+            "4.3"
+          ]
         },
         {
           "id": "b12b3faf-5fbb-4645-8769-35a3b9b1829e",
@@ -3432,7 +4144,10 @@
           "is_active": true,
           "sort_order": 19,
           "subsection_en": "PAL or TAL",
-          "subsection_zh": "PAL 或 TAL"
+          "subsection_zh": "PAL 或 TAL",
+          "source_refs": [
+            "4.3"
+          ]
         },
         {
           "id": "61a9feae-bd6b-429a-b3a3-1c90bb82e29b",
@@ -3450,7 +4165,10 @@
           "subsection_en": "PAL or TAL",
           "subsection_zh": "PAL 或 TAL",
           "condition_field": "has_pal_tal",
-          "condition_value": "Yes"
+          "condition_value": "Yes",
+          "source_refs": [
+            "4.3"
+          ]
         },
         {
           "id": "e43bf294-8d7b-4148-9854-35fb3f10bc09",
@@ -3468,7 +4186,10 @@
           "subsection_en": "PAL or TAL",
           "subsection_zh": "PAL 或 TAL",
           "condition_field": "has_pal_tal",
-          "condition_value": "Yes"
+          "condition_value": "Yes",
+          "source_refs": [
+            "4.3"
+          ]
         }
       ],
       "category_code": "federal-4",
@@ -3512,7 +4233,10 @@
           "is_active": true,
           "sort_order": 1,
           "subsection_en": "Previous CAQ and Quebec studies",
-          "subsection_zh": "以往 CAQ 与魁北克学习经历"
+          "subsection_zh": "以往 CAQ 与魁北克学习经历",
+          "source_refs": [
+            "A1.1"
+          ]
         },
         {
           "id": "20a8bd4c-ddc3-43d6-9b39-37925d4bb5c6",
@@ -3571,7 +4295,10 @@
           "subsection_en": "Previous CAQ and Quebec studies",
           "subsection_zh": "以往 CAQ 与魁北克学习经历",
           "condition_field": "caq_applied_before",
-          "condition_value": "Yes"
+          "condition_value": "Yes",
+          "source_refs": [
+            "A1.1"
+          ]
         },
         {
           "id": "d1fee1ca-bb0c-4882-8f6b-d0b4fa6cf526",
@@ -3598,7 +4325,10 @@
           "is_active": true,
           "sort_order": 3,
           "subsection_en": "Previous CAQ and Quebec studies",
-          "subsection_zh": "以往 CAQ 与魁北克学习经历"
+          "subsection_zh": "以往 CAQ 与魁北克学习经历",
+          "source_refs": [
+            "A1.1"
+          ]
         },
         {
           "id": "bec36533-f630-41b3-8c2d-9d322935f00f",
@@ -3625,7 +4355,10 @@
           "is_active": true,
           "sort_order": 4,
           "subsection_en": "Previous CAQ and Quebec studies",
-          "subsection_zh": "以往 CAQ 与魁北克学习经历"
+          "subsection_zh": "以往 CAQ 与魁北克学习经历",
+          "source_refs": [
+            "A1.1"
+          ]
         },
         {
           "id": "54e7db28-9940-4ca6-91fa-38bdad585f42",
@@ -3641,7 +4374,10 @@
           "is_active": true,
           "sort_order": 5,
           "subsection_en": "Accepted school and study plan",
-          "subsection_zh": "录取学校与学习计划"
+          "subsection_zh": "录取学校与学习计划",
+          "source_refs": [
+            "A1.2"
+          ]
         },
         {
           "id": "559a2400-71eb-4397-81d7-222427c39ec4",
@@ -3743,7 +4479,10 @@
           "is_active": true,
           "sort_order": 6,
           "subsection_en": "Accepted school and study plan",
-          "subsection_zh": "录取学校与学习计划"
+          "subsection_zh": "录取学校与学习计划",
+          "source_refs": [
+            "A1.2"
+          ]
         },
         {
           "id": "af3fb744-1ac2-4ce9-b821-7b91f8678ca8",
@@ -3759,7 +4498,10 @@
           "is_active": true,
           "sort_order": 7,
           "subsection_en": "Accepted school and study plan",
-          "subsection_zh": "录取学校与学习计划"
+          "subsection_zh": "录取学校与学习计划",
+          "source_refs": [
+            "A1.2"
+          ]
         },
         {
           "id": "2652888e-cb9e-4ec5-bc27-20913f5eed57",
@@ -3775,7 +4517,10 @@
           "is_active": true,
           "sort_order": 8,
           "subsection_en": "Accepted school and study plan",
-          "subsection_zh": "录取学校与学习计划"
+          "subsection_zh": "录取学校与学习计划",
+          "source_refs": [
+            "A1.2"
+          ]
         },
         {
           "id": "bd876009-e264-42d1-8675-c645668c2f3a",
@@ -3791,7 +4536,10 @@
           "is_active": true,
           "sort_order": 9,
           "subsection_en": "Accepted school and study plan",
-          "subsection_zh": "录取学校与学习计划"
+          "subsection_zh": "录取学校与学习计划",
+          "source_refs": [
+            "A1.2"
+          ]
         },
         {
           "id": "04eb77e2-14cf-4cbc-8ef0-61c834751fb2",
@@ -3807,7 +4555,10 @@
           "is_active": true,
           "sort_order": 10,
           "subsection_en": "Accepted school and study plan",
-          "subsection_zh": "录取学校与学习计划"
+          "subsection_zh": "录取学校与学习计划",
+          "source_refs": [
+            "A1.2"
+          ]
         },
         {
           "id": "1e0b9b41-5a42-43a0-86aa-0dba2c470f30",
@@ -3823,7 +4574,8 @@
           "is_active": true,
           "sort_order": 11,
           "subsection_en": "Accepted school and study plan",
-          "subsection_zh": "录取学校与学习计划"
+          "subsection_zh": "录取学校与学习计划",
+          "source_refs": []
         },
         {
           "id": "72bd3911-cfd0-437c-9d95-7890802c0116",
@@ -3860,7 +4612,10 @@
           "is_active": true,
           "sort_order": 12,
           "subsection_en": "Proof of funds and sponsor",
-          "subsection_zh": "资金证明与资助人"
+          "subsection_zh": "资金证明与资助人",
+          "source_refs": [
+            "A1.3"
+          ]
         },
         {
           "id": "dde4ac18-817b-40d2-841a-6c0bf62ce3db",
@@ -3878,7 +4633,10 @@
           "subsection_en": "Proof of funds and sponsor",
           "subsection_zh": "资金证明与资助人",
           "condition_field": "caq_funds_owner",
-          "condition_value": "Other"
+          "condition_value": "Father|Mother|Other",
+          "source_refs": [
+            "A1.3"
+          ]
         },
         {
           "id": "af90095c-0d16-4bc1-b9da-ff2ac64fd40b",
@@ -3896,7 +4654,10 @@
           "subsection_en": "Proof of funds and sponsor",
           "subsection_zh": "资金证明与资助人",
           "condition_field": "caq_funds_owner",
-          "condition_value": "Other"
+          "condition_value": "Father|Mother|Other",
+          "source_refs": [
+            "A1.3"
+          ]
         },
         {
           "id": "b2f54efa-3304-4a7a-a12d-a17dd19544e3",
@@ -3925,7 +4686,10 @@
           "subsection_en": "Proof of funds and sponsor",
           "subsection_zh": "资金证明与资助人",
           "condition_field": "caq_funds_owner",
-          "condition_value": "Other"
+          "condition_value": "Father|Mother|Other",
+          "source_refs": [
+            "A1.3"
+          ]
         },
         {
           "id": "efd079b1-6d94-413e-8948-de4c86b4b629",
@@ -3943,7 +4707,10 @@
           "subsection_en": "Proof of funds and sponsor",
           "subsection_zh": "资金证明与资助人",
           "condition_field": "sponsor_used_other_name",
-          "condition_value": "Yes"
+          "condition_value": "Yes",
+          "source_refs": [
+            "A1.3"
+          ]
         },
         {
           "id": "f4a22d6d-4347-4478-883b-1d1a0f2794b2",
@@ -3961,7 +4728,10 @@
           "subsection_en": "Proof of funds and sponsor",
           "subsection_zh": "资金证明与资助人",
           "condition_field": "sponsor_used_other_name",
-          "condition_value": "Yes"
+          "condition_value": "Yes",
+          "source_refs": [
+            "A1.3"
+          ]
         },
         {
           "id": "28e91518-6900-4c02-ae9a-a0388d2865a7",
@@ -4000,7 +4770,10 @@
           "subsection_en": "Proof of funds and sponsor",
           "subsection_zh": "资金证明与资助人",
           "condition_field": "caq_funds_owner",
-          "condition_value": "Other"
+          "condition_value": "Father|Mother|Other",
+          "source_refs": [
+            "A1.3"
+          ]
         },
         {
           "id": "75238162-5166-4919-a2c7-c31d0116053d",
@@ -4018,7 +4791,10 @@
           "subsection_en": "Proof of funds and sponsor",
           "subsection_zh": "资金证明与资助人",
           "condition_field": "caq_funds_owner",
-          "condition_value": "Other"
+          "condition_value": "Father|Mother|Other",
+          "source_refs": [
+            "A1.3"
+          ]
         },
         {
           "id": "fa1d79cc-a44c-451e-8aa9-a17c07349895",
@@ -4036,7 +4812,10 @@
           "subsection_en": "Proof of funds and sponsor",
           "subsection_zh": "资金证明与资助人",
           "condition_field": "caq_funds_owner",
-          "condition_value": "Other"
+          "condition_value": "Father|Mother|Other",
+          "source_refs": [
+            "A1.3"
+          ]
         },
         {
           "id": "56c85744-5fdf-4940-9b64-b7d7cde8aef9",
@@ -4065,7 +4844,10 @@
           "subsection_en": "Proof of funds and sponsor",
           "subsection_zh": "资金证明与资助人",
           "condition_field": "caq_funds_owner",
-          "condition_value": "Other"
+          "condition_value": "Father|Mother|Other",
+          "source_refs": [
+            "A1.3"
+          ]
         },
         {
           "id": "28717724-061b-409e-8121-a3d579e79122",
@@ -4114,7 +4896,10 @@
           "subsection_en": "Proof of funds and sponsor",
           "subsection_zh": "资金证明与资助人",
           "condition_field": "sponsor_lives_canada",
-          "condition_value": "Yes"
+          "condition_value": "Yes",
+          "source_refs": [
+            "A1.3"
+          ]
         },
         {
           "id": "c50cb787-3057-458d-93d4-8022b8f696cf",
@@ -4132,7 +4917,10 @@
           "subsection_en": "Proof of funds and sponsor",
           "subsection_zh": "资金证明与资助人",
           "condition_field": "sponsor_canada_status",
-          "condition_value": "Other"
+          "condition_value": "Other",
+          "source_refs": [
+            "A1.3"
+          ]
         },
         {
           "id": "be0a7f0d-a94d-4367-b44a-505145b0daa7",
@@ -4150,7 +4938,10 @@
           "subsection_en": "Proof of funds and sponsor",
           "subsection_zh": "资金证明与资助人",
           "condition_field": "caq_funds_owner",
-          "condition_value": "Other"
+          "condition_value": "Father|Mother|Other",
+          "source_refs": [
+            "A1.3"
+          ]
         },
         {
           "id": "f9c862e4-5b1e-4054-aa54-4825a453ba8f",
@@ -4168,7 +4959,10 @@
           "subsection_en": "Proof of funds and sponsor",
           "subsection_zh": "资金证明与资助人",
           "condition_field": "caq_funds_owner",
-          "condition_value": "Other"
+          "condition_value": "Father|Mother|Other",
+          "source_refs": [
+            "A1.3"
+          ]
         },
         {
           "id": "4c5109ca-64ee-4f12-af70-dee7a7ef624e",
@@ -4186,7 +4980,10 @@
           "subsection_en": "Proof of funds and sponsor",
           "subsection_zh": "资金证明与资助人",
           "condition_field": "caq_funds_owner",
-          "condition_value": "Other"
+          "condition_value": "Father|Mother|Other",
+          "source_refs": [
+            "A1.3"
+          ]
         },
         {
           "id": "a2c14a73-96c8-4362-b92e-95df821758c7",
@@ -4204,7 +5001,10 @@
           "subsection_en": "Proof of funds and sponsor",
           "subsection_zh": "资金证明与资助人",
           "condition_field": "caq_funds_owner",
-          "condition_value": "Other"
+          "condition_value": "Father|Mother|Other",
+          "source_refs": [
+            "A1.3"
+          ]
         },
         {
           "id": "b1115913-b504-4152-a541-6d5a19b14450",
@@ -4222,7 +5022,10 @@
           "subsection_en": "Proof of funds and sponsor",
           "subsection_zh": "资金证明与资助人",
           "condition_field": "caq_funds_owner",
-          "condition_value": "Other"
+          "condition_value": "Father|Mother|Other",
+          "source_refs": [
+            "A1.3"
+          ]
         },
         {
           "id": "00c5236c-071e-4c64-a206-53add552d069",
@@ -4249,7 +5052,10 @@
           "is_active": true,
           "sort_order": 29,
           "subsection_en": "Accompanying family in Canada",
-          "subsection_zh": "在加拿大的随行家庭成员"
+          "subsection_zh": "在加拿大的随行家庭成员",
+          "source_refs": [
+            "A1.4"
+          ]
         },
         {
           "id": "55ca798a-a67d-48eb-b776-632b49ab5347",
@@ -4304,7 +5110,10 @@
           "repeat_label_zh": "家庭成员",
           "repeat_base_key": "relationship",
           "repeat_min": 1,
-          "repeat_max": 10
+          "repeat_max": 10,
+          "source_refs": [
+            "A1.4"
+          ]
         },
         {
           "id": "e6eb1e48-3c41-4223-a7df-511de2ee3ea0",
@@ -4359,7 +5168,10 @@
           "repeat_label_zh": "家庭成员",
           "repeat_base_key": "status",
           "repeat_min": 1,
-          "repeat_max": 10
+          "repeat_max": 10,
+          "source_refs": [
+            "A1.4"
+          ]
         },
         {
           "id": "9cb86390-3777-461b-a6d6-56a93a30d242",
@@ -4385,7 +5197,10 @@
           "repeat_min": 1,
           "repeat_max": 10,
           "repeat_condition_base_key": "status",
-          "repeat_condition_value": "Other"
+          "repeat_condition_value": "Other",
+          "source_refs": [
+            "A1.4"
+          ]
         },
         {
           "id": "fa49e8e3-c1c0-4b68-9037-9c409d474d9e",
@@ -4409,7 +5224,10 @@
           "repeat_label_zh": "家庭成员",
           "repeat_base_key": "dob",
           "repeat_min": 1,
-          "repeat_max": 10
+          "repeat_max": 10,
+          "source_refs": [
+            "A1.4"
+          ]
         },
         {
           "id": "929b59c8-044f-4d18-876a-4885e41a00fb",
@@ -4433,7 +5251,10 @@
           "repeat_label_zh": "家庭成员",
           "repeat_base_key": "address",
           "repeat_min": 1,
-          "repeat_max": 10
+          "repeat_max": 10,
+          "source_refs": [
+            "A1.4"
+          ]
         },
         {
           "id": "6c6e8bbb-06ea-41f6-bb5a-c1dc4170ec46",
@@ -4460,7 +5281,10 @@
           "is_active": true,
           "sort_order": 35,
           "subsection_en": "Minor applicant",
-          "subsection_zh": "未成年申请人"
+          "subsection_zh": "未成年申请人",
+          "source_refs": [
+            "A1.6"
+          ]
         },
         {
           "id": "d51a17d4-9ff5-45ec-a2ba-212fbd64f7b6",
@@ -4489,7 +5313,10 @@
           "subsection_en": "Minor applicant",
           "subsection_zh": "未成年申请人",
           "condition_field": "applicant_18_or_older",
-          "condition_value": "No"
+          "condition_value": "No",
+          "source_refs": [
+            "A1.6"
+          ]
         },
         {
           "id": "b3515c77-e479-4da7-b08f-95a56ec52be3",
@@ -4507,7 +5334,10 @@
           "subsection_en": "Minor applicant",
           "subsection_zh": "未成年申请人",
           "condition_field": "minor_has_family_canada",
-          "condition_value": "Yes"
+          "condition_value": "Yes",
+          "source_refs": [
+            "A1.6"
+          ]
         },
         {
           "id": "0bee25cd-6c87-434a-912b-c19e4484daf1",
@@ -4525,7 +5355,10 @@
           "subsection_en": "Minor applicant",
           "subsection_zh": "未成年申请人",
           "condition_field": "minor_has_family_canada",
-          "condition_value": "Yes"
+          "condition_value": "Yes",
+          "source_refs": [
+            "A1.6"
+          ]
         },
         {
           "id": "c8632028-88f0-4e6b-9d44-f55bb13312e5",
@@ -4543,7 +5376,10 @@
           "subsection_en": "Minor applicant",
           "subsection_zh": "未成年申请人",
           "condition_field": "minor_has_family_canada",
-          "condition_value": "Yes"
+          "condition_value": "Yes",
+          "source_refs": [
+            "A1.6"
+          ]
         },
         {
           "id": "a8037e8d-c504-441a-8dd3-032e3d38b3f3",
@@ -4592,7 +5428,10 @@
           "subsection_en": "Minor applicant",
           "subsection_zh": "未成年申请人",
           "condition_field": "minor_has_family_canada",
-          "condition_value": "Yes"
+          "condition_value": "Yes",
+          "source_refs": [
+            "A1.6"
+          ]
         },
         {
           "id": "a533d289-eeb1-4e6f-8e13-cb94394ba857",
@@ -4610,7 +5449,10 @@
           "subsection_en": "Minor applicant",
           "subsection_zh": "未成年申请人",
           "condition_field": "minor_has_family_canada",
-          "condition_value": "Yes"
+          "condition_value": "Yes",
+          "source_refs": [
+            "A1.6"
+          ]
         },
         {
           "id": "85994ae7-776a-4f10-90fe-81afca87d1e7",
@@ -4628,7 +5470,10 @@
           "subsection_en": "Minor applicant",
           "subsection_zh": "未成年申请人",
           "condition_field": "minor_has_family_canada",
-          "condition_value": "No"
+          "condition_value": "No",
+          "source_refs": [
+            "A1.6"
+          ]
         },
         {
           "id": "83026e41-778d-4e30-9a2e-7abb97a59008",
@@ -4657,7 +5502,10 @@
           "subsection_en": "Non-accompanying parent",
           "subsection_zh": "未陪同家长",
           "condition_field": "applicant_18_or_older",
-          "condition_value": "No"
+          "condition_value": "No",
+          "source_refs": [
+            "A1.5"
+          ]
         },
         {
           "id": "f9f91717-4d78-425f-a51f-e8ebd3b18931",
@@ -4675,7 +5523,10 @@
           "subsection_en": "Non-accompanying parent",
           "subsection_zh": "未陪同家长",
           "condition_field": "parent_outside_quebec",
-          "condition_value": "Yes"
+          "condition_value": "Yes",
+          "source_refs": [
+            "A1.5"
+          ]
         },
         {
           "id": "6989564d-b079-4a8f-be96-d5f4afa4c323",
@@ -4693,7 +5544,10 @@
           "subsection_en": "Non-accompanying parent",
           "subsection_zh": "未陪同家长",
           "condition_field": "parent_outside_quebec",
-          "condition_value": "Yes"
+          "condition_value": "Yes",
+          "source_refs": [
+            "A1.5"
+          ]
         },
         {
           "id": "0ff51ba8-5831-4b38-bcd2-76c0a322c74c",
@@ -4722,7 +5576,10 @@
           "subsection_en": "Non-accompanying parent",
           "subsection_zh": "未陪同家长",
           "condition_field": "parent_outside_quebec",
-          "condition_value": "Yes"
+          "condition_value": "Yes",
+          "source_refs": [
+            "A1.5"
+          ]
         },
         {
           "id": "76d770ce-ffce-4e47-8682-b1f03cbab15e",
@@ -4740,7 +5597,10 @@
           "subsection_en": "Non-accompanying parent",
           "subsection_zh": "未陪同家长",
           "condition_field": "non_accompanying_parent_used_other_name",
-          "condition_value": "Yes"
+          "condition_value": "Yes",
+          "source_refs": [
+            "A1.5"
+          ]
         },
         {
           "id": "d76a2f0e-ff71-42eb-9a7a-b68bb77d7507",
@@ -4758,7 +5618,10 @@
           "subsection_en": "Non-accompanying parent",
           "subsection_zh": "未陪同家长",
           "condition_field": "non_accompanying_parent_used_other_name",
-          "condition_value": "Yes"
+          "condition_value": "Yes",
+          "source_refs": [
+            "A1.5"
+          ]
         },
         {
           "id": "55d1a903-8c00-40ef-bbdd-a07b3a416fe0",
@@ -4797,7 +5660,10 @@
           "subsection_en": "Non-accompanying parent",
           "subsection_zh": "未陪同家长",
           "condition_field": "parent_outside_quebec",
-          "condition_value": "Yes"
+          "condition_value": "Yes",
+          "source_refs": [
+            "A1.5"
+          ]
         },
         {
           "id": "599a3731-90bd-4f29-8560-6c05ccd0e704",
@@ -4815,7 +5681,10 @@
           "subsection_en": "Non-accompanying parent",
           "subsection_zh": "未陪同家长",
           "condition_field": "parent_outside_quebec",
-          "condition_value": "Yes"
+          "condition_value": "Yes",
+          "source_refs": [
+            "A1.5"
+          ]
         },
         {
           "id": "c57a1dca-d8d9-4d03-bee7-a7fa7f135400",
@@ -4833,7 +5702,10 @@
           "subsection_en": "Non-accompanying parent",
           "subsection_zh": "未陪同家长",
           "condition_field": "parent_outside_quebec",
-          "condition_value": "Yes"
+          "condition_value": "Yes",
+          "source_refs": [
+            "A1.5"
+          ]
         },
         {
           "id": "4da025ba-5ae6-40a2-accb-fa6bb92add73",
@@ -4851,7 +5723,10 @@
           "subsection_en": "Non-accompanying parent",
           "subsection_zh": "未陪同家长",
           "condition_field": "parent_outside_quebec",
-          "condition_value": "Yes"
+          "condition_value": "Yes",
+          "source_refs": [
+            "A1.5"
+          ]
         },
         {
           "id": "5367980a-0911-4221-af3a-b024b3f4c37e",
@@ -4869,7 +5744,10 @@
           "subsection_en": "Non-accompanying parent",
           "subsection_zh": "未陪同家长",
           "condition_field": "parent_outside_quebec",
-          "condition_value": "Yes"
+          "condition_value": "Yes",
+          "source_refs": [
+            "A1.5"
+          ]
         },
         {
           "id": "9f99d9eb-b034-4550-b16b-dfa3fe8b48e8",
@@ -4887,7 +5765,10 @@
           "subsection_en": "Non-accompanying parent",
           "subsection_zh": "未陪同家长",
           "condition_field": "parent_outside_quebec",
-          "condition_value": "Yes"
+          "condition_value": "Yes",
+          "source_refs": [
+            "A1.5"
+          ]
         },
         {
           "id": "206e845a-6ead-4f7b-a71a-2db1d760ca4b",
@@ -4905,7 +5786,10 @@
           "subsection_en": "Non-accompanying parent",
           "subsection_zh": "未陪同家长",
           "condition_field": "parent_outside_quebec",
-          "condition_value": "Yes"
+          "condition_value": "Yes",
+          "source_refs": [
+            "A1.5"
+          ]
         },
         {
           "id": "5d594415-8cfe-4073-b9d1-6c77dcfc767c",
@@ -4923,7 +5807,10 @@
           "subsection_en": "Non-accompanying parent",
           "subsection_zh": "未陪同家长",
           "condition_field": "parent_outside_quebec",
-          "condition_value": "Yes"
+          "condition_value": "Yes",
+          "source_refs": [
+            "A1.5"
+          ]
         },
         {
           "id": "fca8be65-0191-4855-be76-2e3e2f45809c",
@@ -4941,7 +5828,10 @@
           "subsection_en": "Non-accompanying parent",
           "subsection_zh": "未陪同家长",
           "condition_field": "parent_outside_quebec",
-          "condition_value": "Yes"
+          "condition_value": "Yes",
+          "source_refs": [
+            "A1.5"
+          ]
         },
         {
           "id": "dfdb8188-fa8c-4e58-902e-ae53f052087f",
@@ -4959,7 +5849,10 @@
           "subsection_en": "Non-accompanying parent",
           "subsection_zh": "未陪同家长",
           "condition_field": "parent_outside_quebec",
-          "condition_value": "Yes"
+          "condition_value": "Yes",
+          "source_refs": [
+            "A1.5"
+          ]
         },
         {
           "id": "56c523c6-9dd0-4b16-b171-5662e3e5d69e",
@@ -4977,7 +5870,10 @@
           "subsection_en": "Non-accompanying parent",
           "subsection_zh": "未陪同家长",
           "condition_field": "parent_outside_quebec",
-          "condition_value": "Yes"
+          "condition_value": "Yes",
+          "source_refs": [
+            "A1.5"
+          ]
         }
       ],
       "category_code": "caq-special",
@@ -5025,7 +5921,10 @@
           "is_active": true,
           "sort_order": 1,
           "subsection_en": "Spouse or common-law partner",
-          "subsection_zh": "配偶或同居伴侣"
+          "subsection_zh": "配偶或同居伴侣",
+          "source_refs": [
+            "5.1"
+          ]
         },
         {
           "id": "5a7607ee-cc04-4806-8055-c1de55f0ab64",
@@ -5043,7 +5942,10 @@
           "subsection_en": "Spouse or common-law partner",
           "subsection_zh": "配偶或同居伴侣",
           "condition_field": "has_spouse_partner",
-          "condition_value": "Yes"
+          "condition_value": "Yes",
+          "source_refs": [
+            "5.1"
+          ]
         },
         {
           "id": "3276b793-6e11-474c-a06e-9e1b8c9d2d66",
@@ -5061,7 +5963,10 @@
           "subsection_en": "Spouse or common-law partner",
           "subsection_zh": "配偶或同居伴侣",
           "condition_field": "has_spouse_partner",
-          "condition_value": "Yes"
+          "condition_value": "Yes",
+          "source_refs": [
+            "5.1"
+          ]
         },
         {
           "id": "f1c7defc-fc31-47b0-8fbe-ec7a5472ab00",
@@ -5079,7 +5984,10 @@
           "subsection_en": "Spouse or common-law partner",
           "subsection_zh": "配偶或同居伴侣",
           "condition_field": "has_spouse_partner",
-          "condition_value": "Yes"
+          "condition_value": "Yes",
+          "source_refs": [
+            "5.1"
+          ]
         },
         {
           "id": "9814ac94-1f7c-4933-8459-5d6b7b8172fa",
@@ -5108,7 +6016,10 @@
           "subsection_en": "Spouse or common-law partner",
           "subsection_zh": "配偶或同居伴侣",
           "condition_field": "has_spouse_partner",
-          "condition_value": "Yes"
+          "condition_value": "Yes",
+          "source_refs": [
+            "5.1"
+          ]
         },
         {
           "id": "7a64158d-d411-4046-8e8f-a9e2f143b0a3",
@@ -5126,7 +6037,10 @@
           "subsection_en": "Spouse or common-law partner",
           "subsection_zh": "配偶或同居伴侣",
           "condition_field": "has_spouse_partner",
-          "condition_value": "Yes"
+          "condition_value": "Yes",
+          "source_refs": [
+            "5.1"
+          ]
         },
         {
           "id": "d389f372-9985-4ed4-b72b-40418f0d2e28",
@@ -5185,7 +6099,10 @@
           "subsection_en": "Spouse or common-law partner",
           "subsection_zh": "配偶或同居伴侣",
           "condition_field": "has_spouse_partner",
-          "condition_value": "Yes"
+          "condition_value": "Yes",
+          "source_refs": [
+            "5.1"
+          ]
         },
         {
           "id": "7e71bd42-4b17-46ad-ab8b-bd5318f463ce",
@@ -5201,7 +6118,10 @@
           "is_active": true,
           "sort_order": 7,
           "subsection_en": "Mother",
-          "subsection_zh": "母亲"
+          "subsection_zh": "母亲",
+          "source_refs": [
+            "5.2"
+          ]
         },
         {
           "id": "c0b605ff-e11b-471b-a0b0-1a90749c00ef",
@@ -5217,7 +6137,10 @@
           "is_active": true,
           "sort_order": 8,
           "subsection_en": "Mother",
-          "subsection_zh": "母亲"
+          "subsection_zh": "母亲",
+          "source_refs": [
+            "5.2"
+          ]
         },
         {
           "id": "142fb06c-d82e-4211-ae75-be3cb32d7777",
@@ -5233,7 +6156,10 @@
           "is_active": true,
           "sort_order": 9,
           "subsection_en": "Mother",
-          "subsection_zh": "母亲"
+          "subsection_zh": "母亲",
+          "source_refs": [
+            "5.2"
+          ]
         },
         {
           "id": "088c3b19-47c7-4bb7-bc49-540566ab87e2",
@@ -5249,7 +6175,10 @@
           "is_active": true,
           "sort_order": 10,
           "subsection_en": "Mother",
-          "subsection_zh": "母亲"
+          "subsection_zh": "母亲",
+          "source_refs": [
+            "5.2"
+          ]
         },
         {
           "id": "602dee3f-59c9-4b17-bc51-4dd1ef1ae402",
@@ -5265,7 +6194,10 @@
           "is_active": true,
           "sort_order": 11,
           "subsection_en": "Mother",
-          "subsection_zh": "母亲"
+          "subsection_zh": "母亲",
+          "source_refs": [
+            "5.2"
+          ]
         },
         {
           "id": "fa4fbdd6-1cb7-448d-9a73-77b6573b5c9b",
@@ -5322,7 +6254,10 @@
           "is_active": true,
           "sort_order": 12,
           "subsection_en": "Mother",
-          "subsection_zh": "母亲"
+          "subsection_zh": "母亲",
+          "source_refs": [
+            "5.2"
+          ]
         },
         {
           "id": "e7916f1c-105e-46c9-8ccd-eecdbe8d2757",
@@ -5338,7 +6273,10 @@
           "is_active": true,
           "sort_order": 13,
           "subsection_en": "Father",
-          "subsection_zh": "父亲"
+          "subsection_zh": "父亲",
+          "source_refs": [
+            "5.3"
+          ]
         },
         {
           "id": "83f56a8e-b6fc-42b2-b877-7cb38e9f9096",
@@ -5354,7 +6292,10 @@
           "is_active": true,
           "sort_order": 14,
           "subsection_en": "Father",
-          "subsection_zh": "父亲"
+          "subsection_zh": "父亲",
+          "source_refs": [
+            "5.3"
+          ]
         },
         {
           "id": "c5eb3cce-37d2-44ed-b36f-e28accf6aca3",
@@ -5370,7 +6311,10 @@
           "is_active": true,
           "sort_order": 15,
           "subsection_en": "Father",
-          "subsection_zh": "父亲"
+          "subsection_zh": "父亲",
+          "source_refs": [
+            "5.3"
+          ]
         },
         {
           "id": "9f452777-6e22-4be2-bb6f-ef3873957e86",
@@ -5386,7 +6330,10 @@
           "is_active": true,
           "sort_order": 16,
           "subsection_en": "Father",
-          "subsection_zh": "父亲"
+          "subsection_zh": "父亲",
+          "source_refs": [
+            "5.3"
+          ]
         },
         {
           "id": "21614a7b-bc4b-47dc-af99-3f212fc644e5",
@@ -5402,7 +6349,10 @@
           "is_active": true,
           "sort_order": 17,
           "subsection_en": "Father",
-          "subsection_zh": "父亲"
+          "subsection_zh": "父亲",
+          "source_refs": [
+            "5.3"
+          ]
         },
         {
           "id": "3d0ee4a6-3655-4192-93cc-e29d9d28131f",
@@ -5459,7 +6409,10 @@
           "is_active": true,
           "sort_order": 18,
           "subsection_en": "Father",
-          "subsection_zh": "父亲"
+          "subsection_zh": "父亲",
+          "source_refs": [
+            "5.3"
+          ]
         },
         {
           "id": "cba22fe6-47ee-427a-ace5-40ebfaa9c38d",
@@ -5486,7 +6439,10 @@
           "is_active": true,
           "sort_order": 19,
           "subsection_en": "Children",
-          "subsection_zh": "子女"
+          "subsection_zh": "子女",
+          "source_refs": [
+            "5.4"
+          ]
         },
         {
           "id": "55a77105-7e13-4e67-ab83-9b2f8995f2f3",
@@ -5510,7 +6466,10 @@
           "repeat_label_zh": "子女",
           "repeat_base_key": "last_name",
           "repeat_min": 1,
-          "repeat_max": 12
+          "repeat_max": 12,
+          "source_refs": [
+            "5.4"
+          ]
         },
         {
           "id": "4c4ea169-2870-49c8-9831-5627828967d5",
@@ -5534,7 +6493,10 @@
           "repeat_label_zh": "子女",
           "repeat_base_key": "first_name",
           "repeat_min": 1,
-          "repeat_max": 12
+          "repeat_max": 12,
+          "source_refs": [
+            "5.4"
+          ]
         },
         {
           "id": "9c1971a0-b695-48ba-a062-f18f014461fc",
@@ -5579,7 +6541,10 @@
           "repeat_label_zh": "子女",
           "repeat_base_key": "relationship",
           "repeat_min": 1,
-          "repeat_max": 12
+          "repeat_max": 12,
+          "source_refs": [
+            "5.4"
+          ]
         },
         {
           "id": "eaca6590-a65d-4a1d-8d82-aa8705ddd078",
@@ -5603,7 +6568,10 @@
           "repeat_label_zh": "子女",
           "repeat_base_key": "dob",
           "repeat_min": 1,
-          "repeat_max": 12
+          "repeat_max": 12,
+          "source_refs": [
+            "5.4"
+          ]
         },
         {
           "id": "a50a6c65-c062-47c0-be25-23950ac71fda",
@@ -5627,7 +6595,10 @@
           "repeat_label_zh": "子女",
           "repeat_base_key": "birth_country",
           "repeat_min": 1,
-          "repeat_max": 12
+          "repeat_max": 12,
+          "source_refs": [
+            "5.4"
+          ]
         },
         {
           "id": "e20776c9-9732-47b9-84f6-a7f66410968a",
@@ -5651,7 +6622,10 @@
           "repeat_label_zh": "子女",
           "repeat_base_key": "present_address",
           "repeat_min": 1,
-          "repeat_max": 12
+          "repeat_max": 12,
+          "source_refs": [
+            "5.4"
+          ]
         },
         {
           "id": "c1f1e91a-fc66-4872-9b39-3055c4e7e09d",
@@ -5716,7 +6690,10 @@
           "repeat_label_zh": "子女",
           "repeat_base_key": "marital_status",
           "repeat_min": 1,
-          "repeat_max": 12
+          "repeat_max": 12,
+          "source_refs": [
+            "5.4"
+          ]
         },
         {
           "id": "d9f7c8df-ab1f-42c7-a137-eb40b78199b8",
@@ -5743,7 +6720,10 @@
           "is_active": true,
           "sort_order": 27,
           "subsection_en": "Siblings",
-          "subsection_zh": "兄弟姐妹"
+          "subsection_zh": "兄弟姐妹",
+          "source_refs": [
+            "5.5"
+          ]
         },
         {
           "id": "b0f877ea-8df3-472e-9e87-dab726ab5809",
@@ -5767,7 +6747,10 @@
           "repeat_label_zh": "兄弟姐妹",
           "repeat_base_key": "last_name",
           "repeat_min": 1,
-          "repeat_max": 20
+          "repeat_max": 20,
+          "source_refs": [
+            "5.5"
+          ]
         },
         {
           "id": "957c2739-a5d8-4677-b2ae-92feda38717d",
@@ -5791,7 +6774,10 @@
           "repeat_label_zh": "兄弟姐妹",
           "repeat_base_key": "first_name",
           "repeat_min": 1,
-          "repeat_max": 20
+          "repeat_max": 20,
+          "source_refs": [
+            "5.5"
+          ]
         },
         {
           "id": "17a34f1a-0767-4f9b-9e42-71f249c8e182",
@@ -5846,7 +6832,10 @@
           "repeat_label_zh": "兄弟姐妹",
           "repeat_base_key": "relationship",
           "repeat_min": 1,
-          "repeat_max": 20
+          "repeat_max": 20,
+          "source_refs": [
+            "5.5"
+          ]
         },
         {
           "id": "93eae1a4-be97-4fc0-8965-88be996ca1a3",
@@ -5870,7 +6859,10 @@
           "repeat_label_zh": "兄弟姐妹",
           "repeat_base_key": "dob",
           "repeat_min": 1,
-          "repeat_max": 20
+          "repeat_max": 20,
+          "source_refs": [
+            "5.5"
+          ]
         },
         {
           "id": "277d3989-3531-47c0-b871-74b8d7a62dec",
@@ -5894,7 +6886,10 @@
           "repeat_label_zh": "兄弟姐妹",
           "repeat_base_key": "birth_country",
           "repeat_min": 1,
-          "repeat_max": 20
+          "repeat_max": 20,
+          "source_refs": [
+            "5.5"
+          ]
         },
         {
           "id": "c442785c-255b-47f0-95f2-6875c2675479",
@@ -5918,7 +6913,10 @@
           "repeat_label_zh": "兄弟姐妹",
           "repeat_base_key": "present_address",
           "repeat_min": 1,
-          "repeat_max": 20
+          "repeat_max": 20,
+          "source_refs": [
+            "5.5"
+          ]
         },
         {
           "id": "b859a7de-ca83-419a-adc6-dcfc4666ba85",
@@ -5983,7 +6981,10 @@
           "repeat_label_zh": "兄弟姐妹",
           "repeat_base_key": "marital_status",
           "repeat_min": 1,
-          "repeat_max": 20
+          "repeat_max": 20,
+          "source_refs": [
+            "5.5"
+          ]
         },
         {
           "id": "28b9e982-c8a1-4b2d-9505-12e7caea5e97",
@@ -6010,7 +7011,10 @@
           "is_active": true,
           "sort_order": 35,
           "subsection_en": "Parent status in Canada",
-          "subsection_zh": "父母在加拿大的身份"
+          "subsection_zh": "父母在加拿大的身份",
+          "source_refs": [
+            "5.6.2"
+          ]
         },
         {
           "id": "77a38712-cb71-4785-a9b3-66e252da40e4",
@@ -6059,7 +7063,10 @@
           "subsection_en": "Parent status in Canada",
           "subsection_zh": "父母在加拿大的身份",
           "condition_field": "mother_in_canada",
-          "condition_value": "Yes"
+          "condition_value": "Yes",
+          "source_refs": [
+            "5.6.2"
+          ]
         },
         {
           "id": "a6e1420d-4085-46a5-805d-692ec4db1179",
@@ -6086,7 +7093,10 @@
           "is_active": true,
           "sort_order": 37,
           "subsection_en": "Parent status in Canada",
-          "subsection_zh": "父母在加拿大的身份"
+          "subsection_zh": "父母在加拿大的身份",
+          "source_refs": [
+            "5.6.1"
+          ]
         },
         {
           "id": "7241324c-55b3-4205-8787-ccd139a7c877",
@@ -6135,7 +7145,10 @@
           "subsection_en": "Parent status in Canada",
           "subsection_zh": "父母在加拿大的身份",
           "condition_field": "father_in_canada",
-          "condition_value": "Yes"
+          "condition_value": "Yes",
+          "source_refs": [
+            "5.6.1"
+          ]
         }
       ]
     }
@@ -7683,7 +8696,48 @@
           "document_ids": [
             "doc-letter-of-acceptance"
           ],
-          "reason_zh": "首次 CAQ：需要学校录取通知书。"
+          "reason_zh": "首次 CAQ：需要学校录取通知书。",
+          "information_field_keys": [
+            "last_name",
+            "first_name",
+            "used_other_name",
+            "other_last_name",
+            "other_first_name",
+            "sex",
+            "date_of_birth",
+            "birth_city",
+            "birth_country",
+            "citizenship",
+            "marital_status",
+            "residential_apt",
+            "residential_street_no",
+            "residential_street_name",
+            "residential_city",
+            "residential_country",
+            "residential_province",
+            "residential_post_code",
+            "residential_district",
+            "mailing_same_as_residential",
+            "mailing_apt",
+            "mailing_street_no",
+            "mailing_street_name",
+            "mailing_city",
+            "mailing_country",
+            "mailing_province",
+            "mailing_post_code",
+            "mailing_district",
+            "phone_type",
+            "phone_number",
+            "has_fax",
+            "fax_number",
+            "email",
+            "caq_school_name",
+            "caq_study_level",
+            "caq_study_field",
+            "caq_study_from",
+            "caq_study_to",
+            "caq_tuition_cost"
+          ]
         },
         "No": {
           "document_ids": [
@@ -7693,7 +8747,52 @@
             "doc-insurance-caq-renewal",
             "doc-insurance-previous"
           ],
-          "reason_zh": "CAQ 续签：需要在读、成绩、现有 CAQ 及新旧保险材料。"
+          "reason_zh": "CAQ 续签：需要在读、成绩、现有 CAQ 及新旧保险材料。",
+          "information_field_keys": [
+            "last_name",
+            "first_name",
+            "used_other_name",
+            "other_last_name",
+            "other_first_name",
+            "sex",
+            "date_of_birth",
+            "birth_city",
+            "birth_country",
+            "citizenship",
+            "marital_status",
+            "residential_apt",
+            "residential_street_no",
+            "residential_street_name",
+            "residential_city",
+            "residential_country",
+            "residential_province",
+            "residential_post_code",
+            "residential_district",
+            "mailing_same_as_residential",
+            "mailing_apt",
+            "mailing_street_no",
+            "mailing_street_name",
+            "mailing_city",
+            "mailing_country",
+            "mailing_province",
+            "mailing_post_code",
+            "mailing_district",
+            "phone_type",
+            "phone_number",
+            "has_fax",
+            "fax_number",
+            "email",
+            "caq_applied_before",
+            "caq_previous_level",
+            "caq_studied_quebec_six_months",
+            "caq_changed_program_school",
+            "caq_school_name",
+            "caq_study_level",
+            "caq_study_field",
+            "caq_study_from",
+            "caq_study_to",
+            "caq_tuition_cost"
+          ]
         }
       },
       "is_active": true,
@@ -7751,7 +8850,8 @@
           "document_ids": [
             "doc-insurance-caq-initial"
           ],
-          "reason_zh": "首次申请且客户目前在加拿大：需要覆盖新学习期间的保险。"
+          "reason_zh": "首次申请且客户目前在加拿大：需要覆盖新学习期间的保险。",
+          "information_field_keys": []
         }
       },
       "is_active": true,
@@ -7783,7 +8883,8 @@
           "document_ids": [
             "doc-letter-of-acceptance"
           ],
-          "reason_zh": "续签时更换专业或学校：需要新的录取通知书。"
+          "reason_zh": "续签时更换专业或学校：需要新的录取通知书。",
+          "information_field_keys": []
         }
       },
       "is_active": true,
@@ -7817,7 +8918,8 @@
             "doc-mother-passport",
             "doc-birth-certificate-translation"
           ],
-          "reason_zh": "未成年申请人基础材料。"
+          "reason_zh": "未成年申请人基础材料。",
+          "information_field_keys": []
         }
       },
       "is_active": true,
@@ -7857,20 +8959,58 @@
           "document_ids": [
             "doc-father-canada-status"
           ],
-          "reason_zh": "由父亲监护：需要父亲的加拿大身份材料。"
+          "reason_zh": "由父亲监护：需要父亲的加拿大身份材料。",
+          "information_field_keys": [
+            "father_last_name",
+            "father_first_name",
+            "father_dob",
+            "father_birth_country",
+            "father_present_address",
+            "father_marital_status",
+            "father_in_canada",
+            "father_canada_status"
+          ]
         },
         "Mother": {
           "document_ids": [
             "doc-mother-canada-status"
           ],
-          "reason_zh": "由母亲监护：需要母亲的加拿大身份材料。"
+          "reason_zh": "由母亲监护：需要母亲的加拿大身份材料。",
+          "information_field_keys": [
+            "mother_last_name",
+            "mother_first_name",
+            "mother_dob",
+            "mother_birth_country",
+            "mother_present_address",
+            "mother_marital_status",
+            "mother_in_canada",
+            "mother_canada_status"
+          ]
         },
         "Both": {
           "document_ids": [
             "doc-father-canada-status",
             "doc-mother-canada-status"
           ],
-          "reason_zh": "由父母双方监护：需要父母双方的加拿大身份材料。"
+          "reason_zh": "由父母双方监护：需要父母双方的加拿大身份材料。",
+          "information_field_keys": [
+            "mother_last_name",
+            "mother_first_name",
+            "mother_dob",
+            "mother_birth_country",
+            "mother_present_address",
+            "mother_marital_status",
+            "father_last_name",
+            "father_first_name",
+            "father_dob",
+            "father_birth_country",
+            "father_present_address",
+            "father_marital_status",
+            "mother_in_canada",
+            "mother_canada_status",
+            "father_in_canada",
+            "father_canada_status"
+          ]
         },
         "Other": {
           "document_ids": [
@@ -7880,7 +9020,17 @@
             "doc-custodian-other-adult-police",
             "doc-custodian-criminal-record"
           ],
-          "reason_zh": "由其他人员监护：需要监护人身份及背景材料。"
+          "reason_zh": "由其他人员监护：需要监护人身份及背景材料。",
+          "information_field_keys": [
+            "applicant_18_or_older",
+            "minor_has_family_canada",
+            "minor_relative_last_name",
+            "minor_relative_first_name",
+            "minor_relative_dob",
+            "minor_relative_status",
+            "minor_relative_relationship",
+            "minor_custodian_plan"
+          ]
         }
       },
       "is_active": true,
@@ -7912,7 +9062,26 @@
           "document_ids": [
             "doc-non-accompanying-parent-proof"
           ],
-          "reason_zh": "只有一位家长陪同：需要未陪同家长同意或相关证明。"
+          "reason_zh": "只有一位家长陪同：需要未陪同家长同意或相关证明。",
+          "information_field_keys": [
+            "parent_outside_quebec",
+            "non_accompanying_parent_last_name",
+            "non_accompanying_parent_first_name",
+            "non_accompanying_parent_used_other_name",
+            "non_accompanying_parent_other_last_name",
+            "non_accompanying_parent_other_first_name",
+            "non_accompanying_parent_sex",
+            "non_accompanying_parent_dob",
+            "non_accompanying_parent_birth_city",
+            "non_accompanying_parent_birth_country",
+            "non_accompanying_parent_citizenship",
+            "non_accompanying_parent_passport",
+            "non_accompanying_parent_passport_from",
+            "non_accompanying_parent_passport_expiry",
+            "non_accompanying_parent_address",
+            "non_accompanying_parent_phone",
+            "non_accompanying_parent_email"
+          ]
         }
       },
       "is_active": true,
@@ -7944,7 +9113,8 @@
           "document_ids": [
             "doc-household-register-translation"
           ],
-          "reason_zh": "出生证明姓名与护照不一致：需要户籍或姓名关系证明及翻译。"
+          "reason_zh": "出生证明姓名与护照不一致：需要户籍或姓名关系证明及翻译。",
+          "information_field_keys": []
         }
       },
       "is_active": true,
@@ -7978,7 +9148,15 @@
             "doc-relative-passport",
             "doc-relationship-proof"
           ],
-          "reason_zh": "有直系亲属在加拿大：需要亲属身份、护照及关系证明。"
+          "reason_zh": "有直系亲属在加拿大：需要亲属身份、护照及关系证明。",
+          "information_field_keys": [
+            "has_accompanying_family_canada",
+            "caq_family_1_relationship",
+            "caq_family_1_status",
+            "caq_family_1_status_other",
+            "caq_family_1_dob",
+            "caq_family_1_address"
+          ]
         }
       },
       "is_active": true,
@@ -8046,19 +9224,22 @@
           "document_ids": [
             "doc-bank-letter-current-statement"
           ],
-          "reason_zh": "顾问选择银行信及现有流水作为主要资金证明。"
+          "reason_zh": "顾问选择银行信及现有流水作为主要资金证明。",
+          "information_field_keys": []
         },
         "GIC": {
           "document_ids": [
             "doc-gic"
           ],
-          "reason_zh": "顾问选择 GIC 作为主要资金证明。"
+          "reason_zh": "顾问选择 GIC 作为主要资金证明。",
+          "information_field_keys": []
         },
         "Statements6M": {
           "document_ids": [
             "doc-bank-statements-6m"
           ],
-          "reason_zh": "顾问选择近 6 个月银行流水作为主要资金证明。"
+          "reason_zh": "顾问选择近 6 个月银行流水作为主要资金证明。",
+          "information_field_keys": []
         }
       },
       "is_active": true,
@@ -8090,7 +9271,8 @@
           "document_ids": [
             "doc-tuition-receipt"
           ],
-          "reason_zh": "客户已支付学费：需要学校正式缴费收据。"
+          "reason_zh": "客户已支付学费：需要学校正式缴费收据。",
+          "information_field_keys": []
         }
       },
       "is_active": true,
@@ -8131,21 +9313,78 @@
             "doc-father-passport",
             "doc-sponsor-declaration-d09a"
           ],
-          "reason_zh": "资金在父亲名下：需要父亲护照及资助声明。"
+          "reason_zh": "资金在父亲名下：需要父亲护照及资助声明。",
+          "information_field_keys": [
+            "caq_funds_owner",
+            "sponsor_last_name",
+            "sponsor_first_name",
+            "sponsor_used_other_name",
+            "sponsor_other_last_name",
+            "sponsor_other_first_name",
+            "sponsor_sex",
+            "sponsor_citizenship",
+            "sponsor_relationship",
+            "sponsor_lives_canada",
+            "sponsor_canada_status",
+            "sponsor_canada_status_other",
+            "sponsor_address",
+            "sponsor_phone",
+            "sponsor_email",
+            "sponsor_previous_people_count",
+            "sponsor_quebec_family_count"
+          ]
         },
         "Mother": {
           "document_ids": [
             "doc-mother-passport",
             "doc-sponsor-declaration-d09a"
           ],
-          "reason_zh": "资金在母亲名下：需要母亲护照及资助声明。"
+          "reason_zh": "资金在母亲名下：需要母亲护照及资助声明。",
+          "information_field_keys": [
+            "caq_funds_owner",
+            "sponsor_last_name",
+            "sponsor_first_name",
+            "sponsor_used_other_name",
+            "sponsor_other_last_name",
+            "sponsor_other_first_name",
+            "sponsor_sex",
+            "sponsor_citizenship",
+            "sponsor_relationship",
+            "sponsor_lives_canada",
+            "sponsor_canada_status",
+            "sponsor_canada_status_other",
+            "sponsor_address",
+            "sponsor_phone",
+            "sponsor_email",
+            "sponsor_previous_people_count",
+            "sponsor_quebec_family_count"
+          ]
         },
         "Other": {
           "document_ids": [
             "doc-sponsor-passport",
             "doc-sponsor-declaration-d09a"
           ],
-          "reason_zh": "资金在其他资助人名下：需要资助人护照及资助声明。"
+          "reason_zh": "资金在其他资助人名下：需要资助人护照及资助声明。",
+          "information_field_keys": [
+            "caq_funds_owner",
+            "sponsor_last_name",
+            "sponsor_first_name",
+            "sponsor_used_other_name",
+            "sponsor_other_last_name",
+            "sponsor_other_first_name",
+            "sponsor_sex",
+            "sponsor_citizenship",
+            "sponsor_relationship",
+            "sponsor_lives_canada",
+            "sponsor_canada_status",
+            "sponsor_canada_status_other",
+            "sponsor_address",
+            "sponsor_phone",
+            "sponsor_email",
+            "sponsor_previous_people_count",
+            "sponsor_quebec_family_count"
+          ]
         }
       },
       "is_active": true,
@@ -8203,7 +9442,47 @@
           "document_ids": [
             "doc-letter-of-acceptance"
           ],
-          "information_field_keys": [],
+          "information_field_keys": [
+            "last_name",
+            "first_name",
+            "used_other_name",
+            "other_last_name",
+            "other_first_name",
+            "sex",
+            "date_of_birth",
+            "birth_city",
+            "birth_country",
+            "citizenship",
+            "marital_status",
+            "residential_apt",
+            "residential_street_no",
+            "residential_street_name",
+            "residential_city",
+            "residential_country",
+            "residential_province",
+            "residential_post_code",
+            "residential_district",
+            "mailing_same_as_residential",
+            "mailing_apt",
+            "mailing_street_no",
+            "mailing_street_name",
+            "mailing_city",
+            "mailing_country",
+            "mailing_province",
+            "mailing_post_code",
+            "mailing_district",
+            "phone_type",
+            "phone_number",
+            "has_fax",
+            "fax_number",
+            "email",
+            "caq_school_name",
+            "caq_study_level",
+            "caq_study_field",
+            "caq_study_from",
+            "caq_study_to",
+            "caq_tuition_cost"
+          ],
           "reason": "首次 CAQ：需要学校录取通知书。"
         },
         "No": {
@@ -8214,7 +9493,51 @@
             "doc-insurance-caq-renewal",
             "doc-insurance-previous"
           ],
-          "information_field_keys": [],
+          "information_field_keys": [
+            "last_name",
+            "first_name",
+            "used_other_name",
+            "other_last_name",
+            "other_first_name",
+            "sex",
+            "date_of_birth",
+            "birth_city",
+            "birth_country",
+            "citizenship",
+            "marital_status",
+            "residential_apt",
+            "residential_street_no",
+            "residential_street_name",
+            "residential_city",
+            "residential_country",
+            "residential_province",
+            "residential_post_code",
+            "residential_district",
+            "mailing_same_as_residential",
+            "mailing_apt",
+            "mailing_street_no",
+            "mailing_street_name",
+            "mailing_city",
+            "mailing_country",
+            "mailing_province",
+            "mailing_post_code",
+            "mailing_district",
+            "phone_type",
+            "phone_number",
+            "has_fax",
+            "fax_number",
+            "email",
+            "caq_applied_before",
+            "caq_previous_level",
+            "caq_studied_quebec_six_months",
+            "caq_changed_program_school",
+            "caq_school_name",
+            "caq_study_level",
+            "caq_study_field",
+            "caq_study_from",
+            "caq_study_to",
+            "caq_tuition_cost"
+          ],
           "reason": "CAQ 续签：需要在读、成绩、现有 CAQ 及新旧保险材料。"
         }
       },
@@ -8388,14 +9711,32 @@
           "document_ids": [
             "doc-father-canada-status"
           ],
-          "information_field_keys": [],
+          "information_field_keys": [
+            "father_last_name",
+            "father_first_name",
+            "father_dob",
+            "father_birth_country",
+            "father_present_address",
+            "father_marital_status",
+            "father_in_canada",
+            "father_canada_status"
+          ],
           "reason": "由父亲监护：需要父亲的加拿大身份材料。"
         },
         "Mother": {
           "document_ids": [
             "doc-mother-canada-status"
           ],
-          "information_field_keys": [],
+          "information_field_keys": [
+            "mother_last_name",
+            "mother_first_name",
+            "mother_dob",
+            "mother_birth_country",
+            "mother_present_address",
+            "mother_marital_status",
+            "mother_in_canada",
+            "mother_canada_status"
+          ],
           "reason": "由母亲监护：需要母亲的加拿大身份材料。"
         },
         "Both": {
@@ -8403,7 +9744,24 @@
             "doc-father-canada-status",
             "doc-mother-canada-status"
           ],
-          "information_field_keys": [],
+          "information_field_keys": [
+            "mother_last_name",
+            "mother_first_name",
+            "mother_dob",
+            "mother_birth_country",
+            "mother_present_address",
+            "mother_marital_status",
+            "father_last_name",
+            "father_first_name",
+            "father_dob",
+            "father_birth_country",
+            "father_present_address",
+            "father_marital_status",
+            "mother_in_canada",
+            "mother_canada_status",
+            "father_in_canada",
+            "father_canada_status"
+          ],
           "reason": "由父母双方监护：需要父母双方的加拿大身份材料。"
         },
         "Other": {
@@ -8414,7 +9772,16 @@
             "doc-custodian-other-adult-police",
             "doc-custodian-criminal-record"
           ],
-          "information_field_keys": [],
+          "information_field_keys": [
+            "applicant_18_or_older",
+            "minor_has_family_canada",
+            "minor_relative_last_name",
+            "minor_relative_first_name",
+            "minor_relative_dob",
+            "minor_relative_status",
+            "minor_relative_relationship",
+            "minor_custodian_plan"
+          ],
           "reason": "由其他人员监护：需要监护人身份及背景材料。"
         }
       },
@@ -8449,7 +9816,25 @@
           "document_ids": [
             "doc-non-accompanying-parent-proof"
           ],
-          "information_field_keys": [],
+          "information_field_keys": [
+            "parent_outside_quebec",
+            "non_accompanying_parent_last_name",
+            "non_accompanying_parent_first_name",
+            "non_accompanying_parent_used_other_name",
+            "non_accompanying_parent_other_last_name",
+            "non_accompanying_parent_other_first_name",
+            "non_accompanying_parent_sex",
+            "non_accompanying_parent_dob",
+            "non_accompanying_parent_birth_city",
+            "non_accompanying_parent_birth_country",
+            "non_accompanying_parent_citizenship",
+            "non_accompanying_parent_passport",
+            "non_accompanying_parent_passport_from",
+            "non_accompanying_parent_passport_expiry",
+            "non_accompanying_parent_address",
+            "non_accompanying_parent_phone",
+            "non_accompanying_parent_email"
+          ],
           "reason": "只有一位家长陪同：需要未陪同家长同意或相关证明。"
         }
       },
@@ -8518,7 +9903,14 @@
             "doc-relative-passport",
             "doc-relationship-proof"
           ],
-          "information_field_keys": [],
+          "information_field_keys": [
+            "has_accompanying_family_canada",
+            "caq_family_1_relationship",
+            "caq_family_1_status",
+            "caq_family_1_status_other",
+            "caq_family_1_dob",
+            "caq_family_1_address"
+          ],
           "reason": "有直系亲属在加拿大：需要亲属身份、护照及关系证明。"
         }
       },
@@ -8671,7 +10063,25 @@
             "doc-father-passport",
             "doc-sponsor-declaration-d09a"
           ],
-          "information_field_keys": [],
+          "information_field_keys": [
+            "caq_funds_owner",
+            "sponsor_last_name",
+            "sponsor_first_name",
+            "sponsor_used_other_name",
+            "sponsor_other_last_name",
+            "sponsor_other_first_name",
+            "sponsor_sex",
+            "sponsor_citizenship",
+            "sponsor_relationship",
+            "sponsor_lives_canada",
+            "sponsor_canada_status",
+            "sponsor_canada_status_other",
+            "sponsor_address",
+            "sponsor_phone",
+            "sponsor_email",
+            "sponsor_previous_people_count",
+            "sponsor_quebec_family_count"
+          ],
           "reason": "资金在父亲名下：需要父亲护照及资助声明。"
         },
         "Mother": {
@@ -8679,7 +10089,25 @@
             "doc-mother-passport",
             "doc-sponsor-declaration-d09a"
           ],
-          "information_field_keys": [],
+          "information_field_keys": [
+            "caq_funds_owner",
+            "sponsor_last_name",
+            "sponsor_first_name",
+            "sponsor_used_other_name",
+            "sponsor_other_last_name",
+            "sponsor_other_first_name",
+            "sponsor_sex",
+            "sponsor_citizenship",
+            "sponsor_relationship",
+            "sponsor_lives_canada",
+            "sponsor_canada_status",
+            "sponsor_canada_status_other",
+            "sponsor_address",
+            "sponsor_phone",
+            "sponsor_email",
+            "sponsor_previous_people_count",
+            "sponsor_quebec_family_count"
+          ],
           "reason": "资金在母亲名下：需要母亲护照及资助声明。"
         },
         "Other": {
@@ -8687,7 +10115,25 @@
             "doc-sponsor-passport",
             "doc-sponsor-declaration-d09a"
           ],
-          "information_field_keys": [],
+          "information_field_keys": [
+            "caq_funds_owner",
+            "sponsor_last_name",
+            "sponsor_first_name",
+            "sponsor_used_other_name",
+            "sponsor_other_last_name",
+            "sponsor_other_first_name",
+            "sponsor_sex",
+            "sponsor_citizenship",
+            "sponsor_relationship",
+            "sponsor_lives_canada",
+            "sponsor_canada_status",
+            "sponsor_canada_status_other",
+            "sponsor_address",
+            "sponsor_phone",
+            "sponsor_email",
+            "sponsor_previous_people_count",
+            "sponsor_quebec_family_count"
+          ],
           "reason": "资金在其他资助人名下：需要资助人护照及资助声明。"
         }
       },
@@ -8785,7 +10231,47 @@
             "doc-relative-passport",
             "doc-relationship-proof"
           ],
-          "information_field_keys": [],
+          "information_field_keys": [
+            "has_spouse_partner",
+            "spouse_last_name",
+            "spouse_first_name",
+            "spouse_dob",
+            "spouse_relationship",
+            "spouse_present_address",
+            "spouse_marital_status",
+            "mother_last_name",
+            "mother_first_name",
+            "mother_dob",
+            "mother_birth_country",
+            "mother_present_address",
+            "mother_marital_status",
+            "father_last_name",
+            "father_first_name",
+            "father_dob",
+            "father_birth_country",
+            "father_present_address",
+            "father_marital_status",
+            "has_children",
+            "child_1_last_name",
+            "child_1_first_name",
+            "child_1_relationship",
+            "child_1_dob",
+            "child_1_birth_country",
+            "child_1_present_address",
+            "child_1_marital_status",
+            "has_siblings",
+            "sibling_1_last_name",
+            "sibling_1_first_name",
+            "sibling_1_relationship",
+            "sibling_1_dob",
+            "sibling_1_birth_country",
+            "sibling_1_present_address",
+            "sibling_1_marital_status",
+            "mother_in_canada",
+            "mother_canada_status",
+            "father_in_canada",
+            "father_canada_status"
+          ],
           "reason": "有直系亲属在加拿大"
         }
       },
@@ -8988,7 +10474,47 @@
           "document_ids": [
             "doc-police"
           ],
-          "information_field_keys": [],
+          "information_field_keys": [
+            "has_spouse_partner",
+            "spouse_last_name",
+            "spouse_first_name",
+            "spouse_dob",
+            "spouse_relationship",
+            "spouse_present_address",
+            "spouse_marital_status",
+            "mother_last_name",
+            "mother_first_name",
+            "mother_dob",
+            "mother_birth_country",
+            "mother_present_address",
+            "mother_marital_status",
+            "father_last_name",
+            "father_first_name",
+            "father_dob",
+            "father_birth_country",
+            "father_present_address",
+            "father_marital_status",
+            "has_children",
+            "child_1_last_name",
+            "child_1_first_name",
+            "child_1_relationship",
+            "child_1_dob",
+            "child_1_birth_country",
+            "child_1_present_address",
+            "child_1_marital_status",
+            "has_siblings",
+            "sibling_1_last_name",
+            "sibling_1_first_name",
+            "sibling_1_relationship",
+            "sibling_1_dob",
+            "sibling_1_birth_country",
+            "sibling_1_present_address",
+            "sibling_1_marital_status",
+            "mother_in_canada",
+            "mother_canada_status",
+            "father_in_canada",
+            "father_canada_status"
+          ],
           "reason": "申请人目前在加拿大境外"
         }
       },
@@ -9076,7 +10602,25 @@
             "doc-father-passport",
             "doc-birth-certificate-translation"
           ],
-          "information_field_keys": [],
+          "information_field_keys": [
+            "caq_funds_owner",
+            "sponsor_last_name",
+            "sponsor_first_name",
+            "sponsor_used_other_name",
+            "sponsor_other_last_name",
+            "sponsor_other_first_name",
+            "sponsor_sex",
+            "sponsor_citizenship",
+            "sponsor_relationship",
+            "sponsor_lives_canada",
+            "sponsor_canada_status",
+            "sponsor_canada_status_other",
+            "sponsor_address",
+            "sponsor_phone",
+            "sponsor_email",
+            "sponsor_previous_people_count",
+            "sponsor_quebec_family_count"
+          ],
           "reason": "资金在父亲名下"
         },
         "Mother": {
@@ -9084,7 +10628,25 @@
             "doc-mother-passport",
             "doc-birth-certificate-translation"
           ],
-          "information_field_keys": [],
+          "information_field_keys": [
+            "caq_funds_owner",
+            "sponsor_last_name",
+            "sponsor_first_name",
+            "sponsor_used_other_name",
+            "sponsor_other_last_name",
+            "sponsor_other_first_name",
+            "sponsor_sex",
+            "sponsor_citizenship",
+            "sponsor_relationship",
+            "sponsor_lives_canada",
+            "sponsor_canada_status",
+            "sponsor_canada_status_other",
+            "sponsor_address",
+            "sponsor_phone",
+            "sponsor_email",
+            "sponsor_previous_people_count",
+            "sponsor_quebec_family_count"
+          ],
           "reason": "资金在母亲名下"
         },
         "Other": {
@@ -9092,7 +10654,25 @@
             "doc-sponsor-passport",
             "doc-relationship-proof"
           ],
-          "information_field_keys": [],
+          "information_field_keys": [
+            "caq_funds_owner",
+            "sponsor_last_name",
+            "sponsor_first_name",
+            "sponsor_used_other_name",
+            "sponsor_other_last_name",
+            "sponsor_other_first_name",
+            "sponsor_sex",
+            "sponsor_citizenship",
+            "sponsor_relationship",
+            "sponsor_lives_canada",
+            "sponsor_canada_status",
+            "sponsor_canada_status_other",
+            "sponsor_address",
+            "sponsor_phone",
+            "sponsor_email",
+            "sponsor_previous_people_count",
+            "sponsor_quebec_family_count"
+          ],
           "reason": "资金在其他资助人名下"
         }
       },
@@ -9193,7 +10773,20 @@
             "doc-mother-passport",
             "doc-father-canada-status"
           ],
-          "information_field_keys": [],
+          "information_field_keys": [
+            "mother_last_name",
+            "mother_first_name",
+            "mother_dob",
+            "mother_birth_country",
+            "mother_present_address",
+            "mother_marital_status",
+            "father_last_name",
+            "father_first_name",
+            "father_dob",
+            "father_birth_country",
+            "father_present_address",
+            "father_marital_status"
+          ],
           "reason": "未成年申请人由父亲监护"
         },
         "Mother": {
@@ -9202,7 +10795,20 @@
             "doc-mother-passport",
             "doc-mother-canada-status"
           ],
-          "information_field_keys": [],
+          "information_field_keys": [
+            "mother_last_name",
+            "mother_first_name",
+            "mother_dob",
+            "mother_birth_country",
+            "mother_present_address",
+            "mother_marital_status",
+            "father_last_name",
+            "father_first_name",
+            "father_dob",
+            "father_birth_country",
+            "father_present_address",
+            "father_marital_status"
+          ],
           "reason": "未成年申请人由母亲监护"
         },
         "Both": {
@@ -9212,7 +10818,20 @@
             "doc-father-canada-status",
             "doc-mother-canada-status"
           ],
-          "information_field_keys": [],
+          "information_field_keys": [
+            "mother_last_name",
+            "mother_first_name",
+            "mother_dob",
+            "mother_birth_country",
+            "mother_present_address",
+            "mother_marital_status",
+            "father_last_name",
+            "father_first_name",
+            "father_dob",
+            "father_birth_country",
+            "father_present_address",
+            "father_marital_status"
+          ],
           "reason": "未成年申请人由父母双方监护"
         },
         "CanadianCustodian": {
@@ -9222,7 +10841,16 @@
             "doc-custodian-status-proof",
             "doc-imm-5646"
           ],
-          "information_field_keys": [],
+          "information_field_keys": [
+            "applicant_18_or_older",
+            "minor_has_family_canada",
+            "minor_relative_last_name",
+            "minor_relative_first_name",
+            "minor_relative_dob",
+            "minor_relative_status",
+            "minor_relative_relationship",
+            "minor_custodian_plan"
+          ],
           "reason": "未成年申请人由具有加拿大身份的监护人监护"
         }
       },
@@ -9256,7 +10884,47 @@
             "doc-relative-passport",
             "doc-relationship-proof"
           ],
-          "information_field_keys": [],
+          "information_field_keys": [
+            "has_spouse_partner",
+            "spouse_last_name",
+            "spouse_first_name",
+            "spouse_dob",
+            "spouse_relationship",
+            "spouse_present_address",
+            "spouse_marital_status",
+            "mother_last_name",
+            "mother_first_name",
+            "mother_dob",
+            "mother_birth_country",
+            "mother_present_address",
+            "mother_marital_status",
+            "father_last_name",
+            "father_first_name",
+            "father_dob",
+            "father_birth_country",
+            "father_present_address",
+            "father_marital_status",
+            "has_children",
+            "child_1_last_name",
+            "child_1_first_name",
+            "child_1_relationship",
+            "child_1_dob",
+            "child_1_birth_country",
+            "child_1_present_address",
+            "child_1_marital_status",
+            "has_siblings",
+            "sibling_1_last_name",
+            "sibling_1_first_name",
+            "sibling_1_relationship",
+            "sibling_1_dob",
+            "sibling_1_birth_country",
+            "sibling_1_present_address",
+            "sibling_1_marital_status",
+            "mother_in_canada",
+            "mother_canada_status",
+            "father_in_canada",
+            "father_canada_status"
+          ],
           "reason": "有直系亲属在加拿大"
         }
       },
@@ -9387,7 +11055,25 @@
           "document_ids": [
             "doc-non-accompanying-parent-proof"
           ],
-          "information_field_keys": [],
+          "information_field_keys": [
+            "parent_outside_quebec",
+            "non_accompanying_parent_last_name",
+            "non_accompanying_parent_first_name",
+            "non_accompanying_parent_used_other_name",
+            "non_accompanying_parent_other_last_name",
+            "non_accompanying_parent_other_first_name",
+            "non_accompanying_parent_sex",
+            "non_accompanying_parent_dob",
+            "non_accompanying_parent_birth_city",
+            "non_accompanying_parent_birth_country",
+            "non_accompanying_parent_citizenship",
+            "non_accompanying_parent_passport",
+            "non_accompanying_parent_passport_from",
+            "non_accompanying_parent_passport_expiry",
+            "non_accompanying_parent_address",
+            "non_accompanying_parent_phone",
+            "non_accompanying_parent_email"
+          ],
           "reason": "父母一方不陪同未成年申请人"
         }
       },
@@ -9467,7 +11153,47 @@
           "document_ids": [
             "doc-police"
           ],
-          "information_field_keys": [],
+          "information_field_keys": [
+            "has_spouse_partner",
+            "spouse_last_name",
+            "spouse_first_name",
+            "spouse_dob",
+            "spouse_relationship",
+            "spouse_present_address",
+            "spouse_marital_status",
+            "mother_last_name",
+            "mother_first_name",
+            "mother_dob",
+            "mother_birth_country",
+            "mother_present_address",
+            "mother_marital_status",
+            "father_last_name",
+            "father_first_name",
+            "father_dob",
+            "father_birth_country",
+            "father_present_address",
+            "father_marital_status",
+            "has_children",
+            "child_1_last_name",
+            "child_1_first_name",
+            "child_1_relationship",
+            "child_1_dob",
+            "child_1_birth_country",
+            "child_1_present_address",
+            "child_1_marital_status",
+            "has_siblings",
+            "sibling_1_last_name",
+            "sibling_1_first_name",
+            "sibling_1_relationship",
+            "sibling_1_dob",
+            "sibling_1_birth_country",
+            "sibling_1_present_address",
+            "sibling_1_marital_status",
+            "mother_in_canada",
+            "mother_canada_status",
+            "father_in_canada",
+            "father_canada_status"
+          ],
           "reason": "申请人目前在加拿大境外"
         }
       },
@@ -9555,7 +11281,25 @@
             "doc-father-passport",
             "doc-birth-certificate-translation"
           ],
-          "information_field_keys": [],
+          "information_field_keys": [
+            "caq_funds_owner",
+            "sponsor_last_name",
+            "sponsor_first_name",
+            "sponsor_used_other_name",
+            "sponsor_other_last_name",
+            "sponsor_other_first_name",
+            "sponsor_sex",
+            "sponsor_citizenship",
+            "sponsor_relationship",
+            "sponsor_lives_canada",
+            "sponsor_canada_status",
+            "sponsor_canada_status_other",
+            "sponsor_address",
+            "sponsor_phone",
+            "sponsor_email",
+            "sponsor_previous_people_count",
+            "sponsor_quebec_family_count"
+          ],
           "reason": "资金在父亲名下"
         },
         "Mother": {
@@ -9563,7 +11307,25 @@
             "doc-mother-passport",
             "doc-birth-certificate-translation"
           ],
-          "information_field_keys": [],
+          "information_field_keys": [
+            "caq_funds_owner",
+            "sponsor_last_name",
+            "sponsor_first_name",
+            "sponsor_used_other_name",
+            "sponsor_other_last_name",
+            "sponsor_other_first_name",
+            "sponsor_sex",
+            "sponsor_citizenship",
+            "sponsor_relationship",
+            "sponsor_lives_canada",
+            "sponsor_canada_status",
+            "sponsor_canada_status_other",
+            "sponsor_address",
+            "sponsor_phone",
+            "sponsor_email",
+            "sponsor_previous_people_count",
+            "sponsor_quebec_family_count"
+          ],
           "reason": "资金在母亲名下"
         },
         "Other": {
@@ -9571,7 +11333,25 @@
             "doc-sponsor-passport",
             "doc-relationship-proof"
           ],
-          "information_field_keys": [],
+          "information_field_keys": [
+            "caq_funds_owner",
+            "sponsor_last_name",
+            "sponsor_first_name",
+            "sponsor_used_other_name",
+            "sponsor_other_last_name",
+            "sponsor_other_first_name",
+            "sponsor_sex",
+            "sponsor_citizenship",
+            "sponsor_relationship",
+            "sponsor_lives_canada",
+            "sponsor_canada_status",
+            "sponsor_canada_status_other",
+            "sponsor_address",
+            "sponsor_phone",
+            "sponsor_email",
+            "sponsor_previous_people_count",
+            "sponsor_quebec_family_count"
+          ],
           "reason": "资金在其他资助人名下"
         }
       },
@@ -9646,11 +11426,15 @@
     "caq-only-chinese-admin-v4",
     "configurable-caq-questions-v5",
     "caq-rule-reasons-v6",
+    "staff-chinese-ui-v7",
+    "staff-default-names-zh-v8",
+    "caq-information-routing-v9",
+    "caq-information-routing-fixes-v10",
     "three-case-type-rule-engine-v11"
   ],
   "settings": {
-    "company_name": "Information Collection System",
-    "portal_name": "Information Collection System",
+    "company_name": "信息收集与案件管理系统",
+    "portal_name": "信息收集与案件管理系统",
     "support_email": "support@example.com",
     "support_phone": ""
   }
